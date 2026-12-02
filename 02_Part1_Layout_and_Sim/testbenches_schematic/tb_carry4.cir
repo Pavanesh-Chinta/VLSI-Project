@@ -1,0 +1,163 @@
+* Chinta Pavanesh 2025102080 - tb_carry4.cir -- Carry look-ahead network (carry4): c1..c3 and c4n
+* tb_carry4.cir -- Carry look-ahead network (carry4): c1..c3 and c4n
+* Part I, Step 3
+* Run with: ngspice tb_carry4.cir
+
+* ---- technology model + cell library (swap cells.sp for the extracted netlist for post-layout runs) ----
+.include TSMC_180nm
+.include cells.sp
+
+Vdd vdd 0 1.8
+
+* ---- stimulus: one vector every 2 ns ----
+Vp0 p0 0 PWL(0 1.8 2n 1.8 2.1n 0.0 4n 0.0 4.1n 0.0 6n 0.0 6.1n 1.8 8n 1.8 8.1n 1.8 10n 1.8 10.1n 0.0 12n 0.0 12.1n 1.8 14n 1.8 14.1n 0.0 16n 0.0 16.1n 0.0 18n 0.0 18.1n 0.0 20n 0.0 20.1n 0.0 22n 0.0 22.1n 1.8)
+Vp1 p1 0 PWL(0 1.8 2n 1.8 2.1n 0.0 4n 0.0 4.1n 0.0 6n 0.0 6.1n 1.8 8n 1.8 8.1n 1.8 10n 1.8 10.1n 1.8 12n 1.8 12.1n 1.8 14n 1.8 14.1n 0.0 16n 0.0 16.1n 1.8 18n 1.8 18.1n 0.0 20n 0.0 20.1n 0.0 22n 0.0 22.1n 1.8)
+Vp2 p2 0 PWL(0 1.8 2n 1.8 2.1n 0.0 4n 0.0 4.1n 0.0 6n 0.0 6.1n 1.8 8n 1.8 8.1n 1.8 10n 1.8 10.1n 0.0 12n 0.0 12.1n 1.8 14n 1.8 14.1n 0.0 16n 0.0 16.1n 1.8 18n 1.8 18.1n 0.0 20n 0.0 20.1n 0.0 22n 0.0 22.1n 1.8)
+Vp3 p3 0 PWL(0 1.8 2n 1.8 2.1n 0.0 4n 0.0 4.1n 0.0 6n 0.0 6.1n 1.8 8n 1.8 8.1n 1.8 10n 1.8 10.1n 0.0 12n 0.0 12.1n 1.8 14n 1.8 14.1n 0.0 16n 0.0 16.1n 1.8 18n 1.8 18.1n 0.0 20n 0.0 20.1n 0.0 22n 0.0 22.1n 1.8)
+Vg0 g0 0 PWL(0 0.0 2n 0.0 2.1n 0.0 4n 0.0 4.1n 1.8 6n 1.8 6.1n 0.0 8n 0.0 8.1n 0.0 10n 0.0 10.1n 1.8 12n 1.8 12.1n 0.0 14n 0.0 14.1n 0.0 16n 0.0 16.1n 1.8 18n 1.8 18.1n 1.8 20n 1.8 20.1n 0.0 22n 0.0 22.1n 0.0)
+Vg1 g1 0 PWL(0 0.0 2n 0.0 2.1n 0.0 4n 0.0 4.1n 1.8 6n 1.8 6.1n 0.0 8n 0.0 8.1n 0.0 10n 0.0 10.1n 0.0 12n 0.0 12.1n 0.0 14n 0.0 14.1n 0.0 16n 0.0 16.1n 0.0 18n 0.0 18.1n 1.8 20n 1.8 20.1n 0.0 22n 0.0 22.1n 0.0)
+Vg2 g2 0 PWL(0 0.0 2n 0.0 2.1n 0.0 4n 0.0 4.1n 1.8 6n 1.8 6.1n 0.0 8n 0.0 8.1n 0.0 10n 0.0 10.1n 0.0 12n 0.0 12.1n 0.0 14n 0.0 14.1n 0.0 16n 0.0 16.1n 0.0 18n 0.0 18.1n 1.8 20n 1.8 20.1n 0.0 22n 0.0 22.1n 0.0)
+Vg3 g3 0 PWL(0 0.0 2n 0.0 2.1n 0.0 4n 0.0 4.1n 1.8 6n 1.8 6.1n 0.0 8n 0.0 8.1n 0.0 10n 0.0 10.1n 0.0 12n 0.0 12.1n 0.0 14n 0.0 14.1n 1.8 16n 1.8 16.1n 0.0 18n 0.0 18.1n 1.8 20n 1.8 20.1n 0.0 22n 0.0 22.1n 0.0)
+Vgn0 gn0 0 PWL(0 1.8 2n 1.8 2.1n 1.8 4n 1.8 4.1n 0.0 6n 0.0 6.1n 1.8 8n 1.8 8.1n 1.8 10n 1.8 10.1n 0.0 12n 0.0 12.1n 1.8 14n 1.8 14.1n 1.8 16n 1.8 16.1n 0.0 18n 0.0 18.1n 0.0 20n 0.0 20.1n 1.8 22n 1.8 22.1n 1.8)
+Vgn1 gn1 0 PWL(0 1.8 2n 1.8 2.1n 1.8 4n 1.8 4.1n 0.0 6n 0.0 6.1n 1.8 8n 1.8 8.1n 1.8 10n 1.8 10.1n 1.8 12n 1.8 12.1n 1.8 14n 1.8 14.1n 1.8 16n 1.8 16.1n 1.8 18n 1.8 18.1n 0.0 20n 0.0 20.1n 1.8 22n 1.8 22.1n 1.8)
+Vgn2 gn2 0 PWL(0 1.8 2n 1.8 2.1n 1.8 4n 1.8 4.1n 0.0 6n 0.0 6.1n 1.8 8n 1.8 8.1n 1.8 10n 1.8 10.1n 1.8 12n 1.8 12.1n 1.8 14n 1.8 14.1n 1.8 16n 1.8 16.1n 1.8 18n 1.8 18.1n 0.0 20n 0.0 20.1n 1.8 22n 1.8 22.1n 1.8)
+Vgn3 gn3 0 PWL(0 1.8 2n 1.8 2.1n 1.8 4n 1.8 4.1n 0.0 6n 0.0 6.1n 1.8 8n 1.8 8.1n 1.8 10n 1.8 10.1n 1.8 12n 1.8 12.1n 1.8 14n 1.8 14.1n 0.0 16n 0.0 16.1n 1.8 18n 1.8 18.1n 0.0 20n 0.0 20.1n 1.8 22n 1.8 22.1n 1.8)
+Vc0 c0 0 PWL(0 1.8 2n 1.8 2.1n 1.8 4n 1.8 4.1n 0.0 6n 0.0 6.1n 0.0 8n 0.0 8.1n 1.8 10n 1.8 10.1n 0.0 12n 0.0 12.1n 0.0 14n 0.0 14.1n 0.0 16n 0.0 16.1n 1.8 18n 1.8 18.1n 1.8 20n 1.8 20.1n 0.0 22n 0.0 22.1n 1.8)
+
+Xdut p0 p1 p2 p3 g0 g1 g2 g3 gn0 gn1 gn2 gn3 c0 c1 c2 c3 c4n carry4
+Xld_c1 c1 loadinv
+Xld_c2 c2 loadinv
+Xld_c3 c3 loadinv
+Xld_c4n c4n loadinv
+
+.tran 5p 24n
+
+* ---- automatic check: sample each output at the end of every vector (1.8 ns into the slot) ----
+* error = |measured - expected| in volts; a correct bit gives a few mV, a wrong bit gives ~1.8 V
+.meas tran c1_v0 FIND v(c1) AT=1.8n
+.meas tran e_c1_0 PARAM='abs(c1_v0-1.8)'
+.meas tran c1_v1 FIND v(c1) AT=3.8n
+.meas tran e_c1_1 PARAM='abs(c1_v1-0.0)'
+.meas tran c1_v2 FIND v(c1) AT=5.8n
+.meas tran e_c1_2 PARAM='abs(c1_v2-1.8)'
+.meas tran c1_v3 FIND v(c1) AT=7.8n
+.meas tran e_c1_3 PARAM='abs(c1_v3-0.0)'
+.meas tran c1_v4 FIND v(c1) AT=9.8n
+.meas tran e_c1_4 PARAM='abs(c1_v4-1.8)'
+.meas tran c1_v5 FIND v(c1) AT=11.8n
+.meas tran e_c1_5 PARAM='abs(c1_v5-1.8)'
+.meas tran c1_v6 FIND v(c1) AT=13.8n
+.meas tran e_c1_6 PARAM='abs(c1_v6-0.0)'
+.meas tran c1_v7 FIND v(c1) AT=15.8n
+.meas tran e_c1_7 PARAM='abs(c1_v7-0.0)'
+.meas tran c1_v8 FIND v(c1) AT=17.8n
+.meas tran e_c1_8 PARAM='abs(c1_v8-1.8)'
+.meas tran c1_v9 FIND v(c1) AT=19.8n
+.meas tran e_c1_9 PARAM='abs(c1_v9-1.8)'
+.meas tran c1_v10 FIND v(c1) AT=21.8n
+.meas tran e_c1_10 PARAM='abs(c1_v10-0.0)'
+.meas tran c1_v11 FIND v(c1) AT=23.8n
+.meas tran e_c1_11 PARAM='abs(c1_v11-1.8)'
+.meas tran c2_v0 FIND v(c2) AT=1.8n
+.meas tran e_c2_0 PARAM='abs(c2_v0-1.8)'
+.meas tran c2_v1 FIND v(c2) AT=3.8n
+.meas tran e_c2_1 PARAM='abs(c2_v1-0.0)'
+.meas tran c2_v2 FIND v(c2) AT=5.8n
+.meas tran e_c2_2 PARAM='abs(c2_v2-1.8)'
+.meas tran c2_v3 FIND v(c2) AT=7.8n
+.meas tran e_c2_3 PARAM='abs(c2_v3-0.0)'
+.meas tran c2_v4 FIND v(c2) AT=9.8n
+.meas tran e_c2_4 PARAM='abs(c2_v4-1.8)'
+.meas tran c2_v5 FIND v(c2) AT=11.8n
+.meas tran e_c2_5 PARAM='abs(c2_v5-1.8)'
+.meas tran c2_v6 FIND v(c2) AT=13.8n
+.meas tran e_c2_6 PARAM='abs(c2_v6-0.0)'
+.meas tran c2_v7 FIND v(c2) AT=15.8n
+.meas tran e_c2_7 PARAM='abs(c2_v7-0.0)'
+.meas tran c2_v8 FIND v(c2) AT=17.8n
+.meas tran e_c2_8 PARAM='abs(c2_v8-1.8)'
+.meas tran c2_v9 FIND v(c2) AT=19.8n
+.meas tran e_c2_9 PARAM='abs(c2_v9-1.8)'
+.meas tran c2_v10 FIND v(c2) AT=21.8n
+.meas tran e_c2_10 PARAM='abs(c2_v10-0.0)'
+.meas tran c2_v11 FIND v(c2) AT=23.8n
+.meas tran e_c2_11 PARAM='abs(c2_v11-1.8)'
+.meas tran c3_v0 FIND v(c3) AT=1.8n
+.meas tran e_c3_0 PARAM='abs(c3_v0-1.8)'
+.meas tran c3_v1 FIND v(c3) AT=3.8n
+.meas tran e_c3_1 PARAM='abs(c3_v1-0.0)'
+.meas tran c3_v2 FIND v(c3) AT=5.8n
+.meas tran e_c3_2 PARAM='abs(c3_v2-1.8)'
+.meas tran c3_v3 FIND v(c3) AT=7.8n
+.meas tran e_c3_3 PARAM='abs(c3_v3-0.0)'
+.meas tran c3_v4 FIND v(c3) AT=9.8n
+.meas tran e_c3_4 PARAM='abs(c3_v4-1.8)'
+.meas tran c3_v5 FIND v(c3) AT=11.8n
+.meas tran e_c3_5 PARAM='abs(c3_v5-0.0)'
+.meas tran c3_v6 FIND v(c3) AT=13.8n
+.meas tran e_c3_6 PARAM='abs(c3_v6-0.0)'
+.meas tran c3_v7 FIND v(c3) AT=15.8n
+.meas tran e_c3_7 PARAM='abs(c3_v7-0.0)'
+.meas tran c3_v8 FIND v(c3) AT=17.8n
+.meas tran e_c3_8 PARAM='abs(c3_v8-1.8)'
+.meas tran c3_v9 FIND v(c3) AT=19.8n
+.meas tran e_c3_9 PARAM='abs(c3_v9-1.8)'
+.meas tran c3_v10 FIND v(c3) AT=21.8n
+.meas tran e_c3_10 PARAM='abs(c3_v10-0.0)'
+.meas tran c3_v11 FIND v(c3) AT=23.8n
+.meas tran e_c3_11 PARAM='abs(c3_v11-1.8)'
+.meas tran c4n_v0 FIND v(c4n) AT=1.8n
+.meas tran e_c4n_0 PARAM='abs(c4n_v0-0.0)'
+.meas tran c4n_v1 FIND v(c4n) AT=3.8n
+.meas tran e_c4n_1 PARAM='abs(c4n_v1-1.8)'
+.meas tran c4n_v2 FIND v(c4n) AT=5.8n
+.meas tran e_c4n_2 PARAM='abs(c4n_v2-0.0)'
+.meas tran c4n_v3 FIND v(c4n) AT=7.8n
+.meas tran e_c4n_3 PARAM='abs(c4n_v3-1.8)'
+.meas tran c4n_v4 FIND v(c4n) AT=9.8n
+.meas tran e_c4n_4 PARAM='abs(c4n_v4-0.0)'
+.meas tran c4n_v5 FIND v(c4n) AT=11.8n
+.meas tran e_c4n_5 PARAM='abs(c4n_v5-1.8)'
+.meas tran c4n_v6 FIND v(c4n) AT=13.8n
+.meas tran e_c4n_6 PARAM='abs(c4n_v6-1.8)'
+.meas tran c4n_v7 FIND v(c4n) AT=15.8n
+.meas tran e_c4n_7 PARAM='abs(c4n_v7-0.0)'
+.meas tran c4n_v8 FIND v(c4n) AT=17.8n
+.meas tran e_c4n_8 PARAM='abs(c4n_v8-0.0)'
+.meas tran c4n_v9 FIND v(c4n) AT=19.8n
+.meas tran e_c4n_9 PARAM='abs(c4n_v9-0.0)'
+.meas tran c4n_v10 FIND v(c4n) AT=21.8n
+.meas tran e_c4n_10 PARAM='abs(c4n_v10-1.8)'
+.meas tran c4n_v11 FIND v(c4n) AT=23.8n
+.meas tran e_c4n_11 PARAM='abs(c4n_v11-0.0)'
+.meas tran errtot PARAM='e_c1_0+e_c1_1+e_c1_2+e_c1_3+e_c1_4+e_c1_5+e_c1_6+e_c1_7+e_c1_8+e_c1_9+e_c1_10+e_c1_11+e_c2_0+e_c2_1+e_c2_2+e_c2_3+e_c2_4+e_c2_5+e_c2_6+e_c2_7+e_c2_8+e_c2_9+e_c2_10+e_c2_11+e_c3_0+e_c3_1+e_c3_2+e_c3_3+e_c3_4+e_c3_5+e_c3_6+e_c3_7+e_c3_8+e_c3_9+e_c3_10+e_c3_11+e_c4n_0+e_c4n_1+e_c4n_2+e_c4n_3+e_c4n_4+e_c4n_5+e_c4n_6+e_c4n_7+e_c4n_8+e_c4n_9+e_c4n_10+e_c4n_11'
+
+* expected values (vector k -> time k*2ns .. (k+1)*2ns):
+*   in  p0  : 100110100001
+*   in  p1  : 100111101001
+*   in  p2  : 100110101001
+*   in  p3  : 100110101001
+*   in  g0  : 001001001100
+*   in  g1  : 001000000100
+*   in  g2  : 001000000100
+*   in  g3  : 001000010100
+*   in  gn0 : 110110110011
+*   in  gn1 : 110111111011
+*   in  gn2 : 110111111011
+*   in  gn3 : 110111101011
+*   in  c0  : 110010001101
+*   out c1  : 101011001101
+*   out c2  : 101011001101
+*   out c3  : 101010001101
+*   out c4n : 010101100010
+
+.control
+  run
+  set curplottitle = "Chinta Pavanesh 2025102080 tb_carry4.cir"
+  echo "errtot should be < 0.1 V  (PASS).  Any wrong bit adds about 1.8 V."
+  print errtot
+  set curplottitle = "Chinta Pavanesh 2025102080 Q1-PartI-3-Carry-block"
+  plot v(p0) v(p1)+2 v(p2)+4 v(p3)+6 v(g0)+8 v(g1)+10 v(g2)+12 v(g3)+14 v(gn0)+16 v(gn1)+18 v(gn2)+20 v(gn3)+22 v(c0)+24 v(c1)+26 v(c2)+28 v(c3)+30 v(c4n)+32 title "Chinta Pavanesh 2025102080 tb_carry4.cir (v(p0))"
+.endc
+* vectors (a,b,cin) used: [(15, 0, 1), (0, 0, 1), (15, 15, 0), (5, 10, 0), (5, 10, 1), (3, 1, 0), (15, 0, 0), (8, 8, 0), (7, 9, 1), (15, 15, 1), (0, 0, 0), (1, 14, 1)]
+.end

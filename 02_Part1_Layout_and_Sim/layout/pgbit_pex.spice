@@ -1,0 +1,113 @@
+* NGSPICE file created from pgbit.ext - technology: scmos
+
+.global Vdd Gnd 
+
+.subckt inv a y vdd 0
+M1000 y a vdd vdd pfet w=1.8u l=0.18u
++  ad=1.458p pd=5.22u as=1.458p ps=5.22u
+M1001 y a 0 Gnd nfet w=0.9u l=0.18u
++  ad=0.729p pd=3.42u as=0.729p ps=3.42u
+C0 vdd y 0.06fF
+C1 vdd a 0.18fF
+C2 0 Gnd 0.08fF
+C3 y Gnd 0.06fF
+C4 a Gnd 0.17fF
+C5 vdd Gnd 2.39fF
+.ends
+
+.subckt tgmux d0 d1 s sn y vdd 0
+M1000 y s d0 vdd pfet w=1.8u l=0.18u
++  ad=2.592p pd=6.48u as=1.782p ps=5.58u
+M1001 y sn d0 Gnd nfet w=0.9u l=0.18u
++  ad=1.296p pd=4.68u as=0.891p ps=3.78u
+M1002 d1 sn y vdd pfet w=1.8u l=0.18u
++  ad=1.782p pd=5.58u as=0p ps=0u
+M1003 d1 s y Gnd nfet w=0.9u l=0.18u
++  ad=0.891p pd=3.78u as=0p ps=0u
+C0 vdd d0 0.07fF
+C1 s d0 0.09fF
+C2 vdd d1 0.07fF
+C3 d1 s 0.10fF
+C4 sn y 0.12fF
+C5 vdd sn 0.16fF
+C6 s sn 0.02fF
+C7 vdd y 0.07fF
+C8 sn d0 0.03fF
+C9 s y 0.25fF
+C10 vdd s 0.44fF
+C11 0 Gnd 0.13fF
+C12 d1 Gnd 0.07fF
+C13 y Gnd 0.06fF
+C14 d0 Gnd 0.07fF
+C15 sn Gnd 0.31fF
+C16 s Gnd 0.28fF
+C17 vdd Gnd 3.81fF
+.ends
+
+.subckt nand2 a b y vdd 0 a_20_18#
+M1000 a_20_18# b 0 Gnd nfet w=1.8u l=0.18u
++  ad=2.592p pd=6.48u as=1.782p ps=5.58u
+M1001 y a a_20_18# Gnd nfet w=1.8u l=0.18u
++  ad=1.782p pd=5.58u as=0p ps=0u
+M1002 y b vdd vdd pfet w=1.8u l=0.18u
++  ad=2.592p pd=6.48u as=3.564p ps=11.16u
+M1003 vdd a y vdd pfet w=1.8u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+C0 a y 0.14fF
+C1 a vdd 0.17fF
+C2 y b 0.03fF
+C3 vdd b 0.17fF
+C4 y vdd 0.08fF
+C5 0 Gnd 0.07fF
+C6 y Gnd 0.02fF
+C7 a Gnd 0.08fF
+C8 b Gnd 0.08fF
+C9 vdd Gnd 3.57fF
+.ends
+
+.subckt pgbit a b p pn g gn vdd Gnd
+Xinv_0 a inv_0/y vdd Gnd inv
+Xinv_1 b inv_1/y vdd Gnd inv
+Xinv_2 inv_2/a pn vdd Gnd inv
+Xinv_3 pn p vdd Gnd inv
+Xinv_4 gn g vdd Gnd inv
+Xtgmux_0 a inv_0/y b inv_1/y inv_2/a vdd Gnd tgmux
+Xnand2_0 a b gn vdd Gnd nand2_0/a_20_18# nand2
+C0 inv_1/y a 0.18fF
+C1 a b 0.12fF
+C2 a inv_2/a 0.07fF
+C3 gn vdd 0.03fF
+C4 nand2_0/a_20_18# b 0.01fF
+C5 pn vdd 0.03fF
+C6 inv_0/y vdd 0.66fF
+C7 inv_1/y vdd -0.00fF
+C8 gn b 0.10fF
+C9 b vdd 0.21fF
+C10 pn b 0.11fF
+C11 vdd inv_2/a 0.60fF
+C12 gn a 0.14fF
+C13 a vdd 2.36fF
+C14 p b 0.10fF
+C15 Gnd b 0.34fF
+C16 inv_1/y inv_0/y 0.09fF
+C17 inv_0/y b 0.11fF
+C18 inv_1/y b 0.24fF
+C19 pn a 0.02fF
+C20 inv_0/y inv_2/a 0.27fF
+C21 a p 0.01fF
+C22 inv_1/y inv_2/a 0.11fF
+C23 inv_0/y a 0.46fF
+C24 b inv_2/a 0.14fF
+C25 Gnd 0 0.50fF
+C26 inv_0/y 0 0.00fF
+C27 a 0 0.01fF
+C28 g 0 -0.10fF
+C29 gn 0 0.08fF
+C30 p 0 -0.10fF
+C31 pn 0 0.06fF
+C32 inv_2/a 0 -0.12fF
+C33 inv_1/y 0 0.56fF
+C34 b 0 0.63fF
+C35 vdd 0 5.77fF
+.ends
+

@@ -1,0 +1,26 @@
+
+Subcircuit summary:
+Circuit 1: nand4                           |Circuit 2: nand4                           
+-------------------------------------------|-------------------------------------------
+cmosn (4)                                  |nfet (4)                                   
+cmosp (4)                                  |pfet (4)                                   
+Number of devices: 8                       |Number of devices: 8                       
+Number of nets: 10                         |Number of nets: 10                         
+---------------------------------------------------------------------------------------
+Circuits match uniquely.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: nand4                           |Circuit 2: nand4                           
+-------------------------------------------|-------------------------------------------
+vdd                                        |vdd                                        
+d                                          |d                                          
+a                                          |a                                          
+c                                          |c                                          
+b                                          |b                                          
+0                                          |0                                          
+y                                          |y                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes nand4 and nand4 are equivalent.
+Circuits match uniquely.

@@ -1,0 +1,1068 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: * chinta pavanesh 2025102080 - cla4_tb_step6.cir -- registered 4-bit cla (fig. 1(i)): functional check, fmax check, power
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Checking parameters for BSIM 3.2 model pfet
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model nfet
+Warning: Ps = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model nfet
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model nfet
+Warning: Ps = 0 is less than W.
+Warning: singular matrix:  check node xdut.dff_2/tg_1/i
+
+Note: Starting dynamic gmin stepping
+Warning: singular matrix:  check node xdut.dff_2/tg_1/i
+
+Warning: Dynamic gmin stepping failed
+Note: Starting true gmin stepping
+Warning: singular matrix:  check node xdut.dff_2/tg_1/i
+
+Warning: singular matrix:  check node xdut.dff_2/tg_1/i
+
+Warning: singular matrix:  check node xdut.dff_2/tg_1/i
+
+Warning: singular matrix:  check node xdut.dff_2/tg_1/i
+
+Warning: True gmin stepping failed
+Note: Starting source stepping
+Warning: source stepping failed
+Note: Transient op started
+Note: Transient op finished successfully
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vdd                                        1.8
+clk                                          0
+a0                                           0
+a1                                           0
+a2                                           0
+a3                                           0
+b0                                           0
+b1                                           0
+b2                                           0
+b3                                           0
+cin                                          0
+xdut.cla4_core_0/pgbit_3/gn            1.26799
+xdut.cla4_core_0/pgbit_0/p             1.45325
+xdut.dff_11/d                          1.79998
+sq2                                    1.79991
+xdut.cla4_core_0/pgbit_2/g             1.35215
+xdut.dff_6/q                           1.79999
+xdut.dff_2/q                           1.79997
+xdut.cla4_core_0/pgbit_0/g             1.26983
+xdut.cla4_core_0/pgbit_0/gn            1.33384
+xdut.cla4_core_0/pgbit_2/p             1.18695
+xdut.dff_7/tg_2/i                      1.40305
+xdut.dff_7/tg_1/o                      1.42688
+xdut.dff_7/q                           1.79998
+xdut.cla4_core_0/pgbit_3/p             1.06759
+xdut.cla4_core_0/sumbit_3/c            1.25968
+xdut.dff_2/tg_3/o                      1.58506
+xdut.dff_4/q                           1.79998
+xdut.dff_7/tg_1/i                       1.0776
+xdut.cla4_core_0/carry4_0/nand4_3/y        0.957078
+xdut.cla4_core_0/carry4_0/nand4_3/d         1.08123
+xdut.cla4_core_0/pgbit_1/g             1.29184
+xdut.dff_8/tg_1/o                      1.42688
+xdut.dff_8/tg_3/en                    0.979191
+xdut.dff_12/tg_2/en                    1.55767
+sq3                                    1.79991
+xdut.cla4_core_0/pgbit_1/inv_1/y        0.893923
+xdut.dff_3/q                           1.79997
+xdut.dff_3/tg_3/i                      1.16841
+xdut.dff_3/tg_2/en                     1.51271
+xdut.cla4_core_0/pgbit_3/g             1.30777
+xdut.dff_6/tg_1/i                       1.0776
+xdut.dff_6/tg_3/en                    0.979196
+xdut.cla4_core_0/carry4_0/nand4_1/c         1.25133
+xdut.dff_9/tg_3/en                     1.00607
+xdut.dff_0/q                           1.80001
+xdut.cla4_core_0/pgbit_0/pn            1.02631
+xdut.dff_11/tg_2/i                     1.42936
+xdut.dff_11/tg_3/en                    1.05107
+xdut.cla4_core_0/inv_1/y               1.45068
+xdut.cla4_core_0/carry4_0/nand2_1/b         1.34666
+xdut.cla4_core_0/carry4_0/nand4_3/c         1.17289
+xdut.cla4_core_0/pgbit_2/gn            1.25052
+xdut.dff_9/d                           1.80001
+xdut.cla4_core_0/pgbit_0/inv_1/y        0.893669
+xdut.cla4_core_0/pgbit_0/inv_2/a         1.55174
+xdut.dff_11/tg_3/o                     1.60547
+xdut.dff_13/tg_3/i                     1.20242
+xdut.dff_13/tg_3/o                     1.60065
+xdut.dff_1/q                           1.79998
+xdut.dff_7/tg_2/en                     1.51271
+xdut.dff_8/q                           1.79979
+xdut.dff_5/q                           1.79996
+sq1                                     1.7999
+xdut.dff_10/tg_3/en                    1.05078
+xdut.dff_3/tg_3/en                    0.979196
+xdut.dff_3/tg_3/o                      1.58506
+xdut.dff_9/tg_1/i                      1.09336
+xdut.dff_9/tg_1/o                      1.43796
+xdut.dff_10/tg_2/en                    1.55615
+xdut.dff_10/tg_1/i                     1.11866
+xdut.dff_10/tg_1/o                      1.4553
+xdut.dff_10/d                          1.79998
+xdut.dff_12/d                          1.79998
+xdut.cla4_core_0/pgbit_3/inv_0/y         1.60174
+xdut.dff_6/tg_2/en                     1.51271
+xdut.dff_8/tg_3/i                       1.1684
+xdut.dff_7/tg_3/i                      1.16841
+xdut.dff_13/d                          1.80001
+xdut.cla4_core_0/pgbit_0/inv_0/y         1.59765
+xdut.dff_13/tg_1/i                      1.1184
+xdut.dff_13/tg_2/i                     1.42853
+xdut.cla4_core_0/carry4_0/nand4_1/b         1.26873
+xdut.cla4_core_0/pgbit_1/gn            1.29211
+xdut.dff_6/tg_3/o                      1.58506
+xdut.loadinv_3/inv_0/y                 1.29486
+xdut.cla4_core_0/sumbit_0/inv_0/y         1.12663
+xdut.dff_2/tg_3/en                    0.979196
+xdut.dff_2/tg_2/en                     1.51271
+xdut.cla4_core_0/carry4_0/inv_0/a         1.20141
+xdut.dff_9/tg_2/en                     1.53154
+xdut.dff_1/tg_3/o                      1.58506
+xdut.cla4_core_0/sumbit_3/inv_1/a         1.34956
+xdut.dff_1/tg_2/i                      1.40305
+xdut.dff_1/tg_3/en                    0.979196
+xdut.cla4_core_0/sumbit_2/c            1.33554
+xdut.dff_5/tg_3/o                      1.58084
+xdut.dff_1/tg_1/o                      1.42688
+xdut.dff_8/tg_1/i                      1.07759
+xdut.cla4_core_0/pgbit_1/p             1.34801
+xdut.dff_13/tg_2/en                    1.55555
+xdut.cla4_core_0/sumbit_3/inv_0/y         1.03131
+xdut.dff_0/tg_3/o                      1.58506
+xdut.cla4_core_0/sumbit_1/inv_0/y         1.10835
+xdut.cla4_core_0/pgbit_3/pn            1.07382
+xdut.cla4_core_0/pgbit_1/inv_0/y         1.60174
+xdut.cla4_core_0/pgbit_1/pn           0.996233
+xdut.dff_12/tg_3/en                    1.05107
+xdut.dff_4/tg_3/o                      1.58506
+sq0                               -0.000414452
+xdut.dff_9/tg_3/o                      1.47722
+xdut.dff_0/tg_2/i                      1.40305
+xdut.dff_0/tg_1/o                      1.42688
+xdut.dff_8/tg_2/en                      1.5127
+xdut.dff_2/tg_1/o                      1.42688
+xdut.dff_1/tg_1/i                       1.0776
+xdut.dff_4/tg_2/i                      1.40305
+xdut.cla4_core_0/carry4_0/nand4_1/d            1.21
+xdut.cla4_core_0/carry4_0/nand4_3/b         1.23265
+xdut.dff_7/tg_3/en                    0.979196
+xdut.dff_9/tg_3/i                      1.16293
+xdut.dff_4/tg_2/en                     1.51271
+xdut.dff_4/tg_3/i                      1.16841
+xdut.dff_5/tg_2/i                      1.40236
+xdut.dff_4/tg_3/en                    0.979196
+xdut.loadinv_1/inv_0/y                 1.29486
+xdut.dff_1/tg_3/i                      1.16841
+xdut.loadinv_2/inv_0/y                 1.33232
+xdut.dff_6/tg_3/i                      1.16841
+xdut.dff_2/tg_1/i                       1.0776
+xdut.cla4_core_0/c4n              -0.000518758
+xdut.cla4_core_0/carry4_0/nand3_1/b         1.33201
+xdut.cla4_core_0/pgbit_2/inv_0/y         1.60174
+xdut.dff_3/tg_1/o                      1.42688
+xdut.dff_8/tg_2/i                      1.40305
+xdut.dff_0/tg_2/en                     1.51271
+xdut.dff_0/tg_3/i                      1.16841
+xdut.dff_11/tg_2/en                    1.55766
+xdut.dff_6/tg_2/i                      1.40305
+xdut.loadinv_0/inv_0/y                0.431428
+xdut.cla4_core_0/sumbit_1/c            1.44428
+xdut.cla4_core_0/carry4_0/nand3_1/c         1.43335
+xdut.dff_13/tg_3/en                    1.05041
+xdut.cla4_core_0/pgbit_2/inv_1/y        0.893921
+xdut.cla4_core_0/pgbit_2/inv_2/a         1.55233
+xdut.dff_1/tg_2/en                     1.51271
+xdut.dff_5/tg_1/o                      1.42643
+xdut.dff_10/tg_3/o                     1.60511
+xdut.dff_10/tg_2/i                      1.4288
+xdut.dff_0/tg_1/i                       1.0776
+xdut.dff_12/tg_1/i                     1.11901
+xdut.dff_12/tg_1/o                     1.45563
+xdut.cla4_core_0/sumbit_2/inv_0/y         1.05528
+xdut.dff_5/tg_2/en                     1.51096
+xdut.cla4_core_0/pgbit_3/inv_2/a         1.55234
+xdut.dff_0/tg_3/en                    0.979197
+xdut.dff_12/tg_3/o                     1.60547
+xdut.dff_7/tg_3/o                      1.58506
+xdut.cla4_core_0/pgbit_2/pn            0.97461
+xdut.cla4_core_0/sumbit_2/inv_1/a         1.35205
+xdut.dff_3/tg_1/i                       1.0776
+xdut.dff_5/tg_3/en                    0.978638
+xdut.dff_5/tg_3/i                      1.16712
+xdut.dff_9/tg_2/i                      1.41359
+coq                                    1.79994
+xdut.dff_5/tg_1/i                      1.07709
+xdut.dff_11/tg_1/i                     1.11901
+xdut.dff_11/tg_1/o                     1.45563
+xdut.cla4_core_0/carry4_0/inv_0/y         1.02648
+xdut.dff_8/tg_3/o                      1.58505
+xdut.cla4_core_0/sumbit_1/inv_1/a         1.38298
+xdut.dff_4/tg_1/i                       1.0776
+xdut.dff_3/tg_2/i                      1.40305
+xdut.dff_2/tg_2/i                      1.40305
+xdut.cla4_core_0/pgbit_1/inv_2/a         1.55234
+xdut.cla4_core_0/pgbit_3/inv_1/y        0.893925
+xdut.dff_10/tg_3/i                     1.20342
+xdut.dff_12/tg_2/i                     1.42936
+xdut.cla4_core_0/sumbit_0/inv_1/a         1.40288
+xdut.dff_13/tg_1/o                     1.45509
+xdut.dff_12/tg_3/i                     1.20393
+xdut.dff_4/tg_1/o                      1.42688
+xdut.dff_2/tg_3/i                      1.16841
+xdut.dff_6/tg_1/o                      1.42688
+xdut.cla4_core_0/inv_1/a               1.65141
+xdut.dff_11/tg_3/i                     1.20393
+xdut.xdff_0.tg_3/en                    1.79965
+xdut.xdff_0.tg_2/en               -0.000490172
+xdut.xdff_0.tg_3/o                -4.87397e-05
+xdut.xdff_0.tg_3/i                 -0.00014116
+xdut.xdff_0.tg_2/i                     1.79971
+xdut.xdff_0.tg_1/o                -0.000457298
+xdut.xdff_0.tg_1/i                -0.000557417
+xdut.xdff_1.tg_3/en                    1.79966
+xdut.xdff_1.tg_2/en               -0.000486996
+xdut.xdff_1.tg_3/o                -6.33724e-05
+xdut.xdff_1.tg_3/i                -0.000147452
+xdut.xdff_1.tg_2/i                     1.79971
+xdut.xdff_1.tg_1/o                -0.000456513
+xdut.xdff_1.tg_1/i                -0.000557046
+xdut.xdff_2.tg_3/en                    1.79965
+xdut.xdff_2.tg_2/en               -0.000492119
+xdut.xdff_2.tg_3/o                -5.23429e-05
+xdut.xdff_2.tg_3/i                -0.000145166
+xdut.xdff_2.tg_2/i                     1.79971
+xdut.xdff_2.tg_1/o                -0.000457954
+xdut.xdff_2.tg_1/i                -0.000557726
+xdut.xdff_3.tg_3/en                    1.79966
+xdut.xdff_3.tg_2/en               -0.000487411
+xdut.xdff_3.tg_3/o                -6.20443e-05
+xdut.xdff_3.tg_3/i                -0.000146888
+xdut.xdff_3.tg_2/i                     1.79971
+xdut.xdff_3.tg_1/o                -0.000456614
+xdut.xdff_3.tg_1/i                -0.000557088
+xdut.xdff_5.tg_3/en                    1.79965
+xdut.xdff_5.tg_2/en               -0.000488146
+xdut.xdff_5.tg_3/o                -6.28981e-05
+xdut.xdff_5.tg_3/i                -0.000148107
+xdut.xdff_5.tg_2/i                     1.79971
+xdut.xdff_5.tg_1/o                -0.000456854
+xdut.xdff_5.tg_1/i                -0.000557202
+xdut.xdff_4.tg_3/en                    1.79965
+xdut.xdff_4.tg_2/en               -0.000492674
+xdut.xdff_4.tg_3/o                 -5.1012e-05
+xdut.xdff_4.tg_3/i                -0.000144825
+xdut.xdff_4.tg_2/i                     1.79971
+xdut.xdff_4.tg_1/o                -0.000458084
+xdut.xdff_4.tg_1/i                -0.000557785
+xdut.xdff_6.tg_3/en                    1.79965
+xdut.xdff_6.tg_2/en               -0.000492799
+xdut.xdff_6.tg_3/o                -5.01656e-05
+xdut.xdff_6.tg_3/i                -0.000144439
+xdut.xdff_6.tg_2/i                     1.79971
+xdut.xdff_6.tg_1/o                -0.000458089
+xdut.xdff_6.tg_1/i                -0.000557787
+xdut.xdff_7.tg_3/en                    1.79966
+xdut.xdff_7.tg_2/en               -0.000487252
+xdut.xdff_7.tg_3/o                -5.61891e-05
+xdut.xdff_7.tg_3/i                -0.000143237
+xdut.xdff_7.tg_2/i                     1.79971
+xdut.xdff_7.tg_1/o                 -0.00045667
+xdut.xdff_7.tg_1/i                -0.000557131
+xdut.xdff_8.tg_3/en                    1.79967
+xdut.xdff_8.tg_2/en               -0.000483616
+xdut.xdff_8.tg_3/o                -6.81515e-06
+xdut.xdff_8.tg_3/i                -0.000110659
+xdut.xdff_8.tg_2/i                     1.79971
+xdut.xdff_8.tg_1/o                -0.000458118
+xdut.xdff_8.tg_1/i                -0.000558122
+xdut.xdff_9.tg_3/en                    1.79973
+xdut.xdff_9.tg_2/en               -0.000361938
+xdut.xdff_9.tg_3/o                     1.79984
+xdut.xdff_9.tg_3/i                         1.8
+xdut.xdff_9.tg_2/i                -0.000458062
+xdut.xdff_9.tg_1/o                     1.79987
+xdut.xdff_9.tg_1/i                     1.80007
+xdut.xloadinv_0.inv_0/y                1.80025
+xdut.xloadinv_1.inv_0/y           -0.000319693
+xdut.xloadinv_2.inv_0/y           -0.000322218
+xdut.xcla4_core_0.inv_1/a         -0.000533449
+xdut.xcla4_core_0.inv_1/y                  1.8
+xdut.xcla4_core_0.pgbit_2/p       -3.06004e-06
+xdut.xcla4_core_0.carry4_0/nand4_3/y        0.497797
+xdut.xcla4_core_0.pgbit_0/pn           1.79988
+xdut.xcla4_core_0.pgbit_0/gn      -6.61828e-05
+xdut.xcla4_core_0.pgbit_3/gn      -4.29137e-05
+xdut.xcla4_core_0.pgbit_1/inv_0/y         1.59553
+xdut.xcla4_core_0.pgbit_1/pn           1.79991
+xdut.xcla4_core_0.pgbit_0/p         6.0017e-05
+xdut.xcla4_core_0.carry4_0/nand2_1/b         1.07998
+xdut.xcla4_core_0.carry4_0/inv_0/a        0.501668
+xdut.xcla4_core_0.pgbit_1/p       -4.15308e-06
+xdut.xcla4_core_0.pgbit_1/g            1.79992
+xdut.xcla4_core_0.pgbit_3/inv_0/y         1.59553
+xdut.xcla4_core_0.pgbit_3/inv_2/a         1.55142
+xdut.xcla4_core_0.carry4_0/nand4_1/d         0.76185
+xdut.xcla4_core_0.carry4_0/nand4_3/b        0.616111
+xdut.xcla4_core_0.sumbit_1/inv_1/a         1.35786
+xdut.xcla4_core_0.pgbit_3/p        0.000100533
+xdut.xcla4_core_0.carry4_0/nand3_1/c        0.987056
+xdut.xcla4_core_0.pgbit_1/inv_1/y        0.893528
+xdut.xcla4_core_0.carry4_0/nand4_1/b        0.806136
+xdut.xcla4_core_0.carry4_0/nand4_3/d        0.481177
+xdut.xcla4_core_0.sumbit_3/inv_1/a         1.35788
+xdut.xcla4_core_0.pgbit_0/g            1.80006
+xdut.xcla4_core_0.pgbit_2/gn      -4.87632e-05
+xdut.xcla4_core_0.sumbit_3/c           1.80001
+xdut.xcla4_core_0.pgbit_1/gn      -8.88167e-05
+xdut.xcla4_core_0.pgbit_0/inv_0/y         1.59554
+xdut.xcla4_core_0.pgbit_2/g            1.80002
+xdut.xcla4_core_0.pgbit_2/pn           1.79991
+xdut.xcla4_core_0.pgbit_1/inv_2/a         1.55142
+xdut.xcla4_core_0.pgbit_2/inv_2/a         1.55142
+xdut.xcla4_core_0.pgbit_2/inv_0/y         1.59553
+xdut.xcla4_core_0.sumbit_0/inv_1/a         1.35787
+xdut.xcla4_core_0.pgbit_0/inv_1/y        0.893534
+xdut.xcla4_core_0.carry4_0/nand4_1/c        0.830427
+xdut.xcla4_core_0.pgbit_3/g            1.80029
+xdut.xcla4_core_0.pgbit_3/pn           1.79989
+xdut.xcla4_core_0.sumbit_2/c           1.79996
+xdut.xcla4_core_0.sumbit_1/c           1.79991
+xdut.xcla4_core_0.sumbit_3/inv_0/y         1.14314
+xdut.xcla4_core_0.pgbit_3/inv_1/y        0.893531
+xdut.xcla4_core_0.sumbit_2/inv_0/y         1.14311
+xdut.xcla4_core_0.carry4_0/nand4_3/c         0.62883
+xdut.xcla4_core_0.pgbit_2/inv_1/y        0.893526
+xdut.xcla4_core_0.carry4_0/nand3_1/b         1.01522
+xdut.xcla4_core_0.sumbit_1/inv_0/y          1.1431
+xdut.xcla4_core_0.pgbit_0/inv_2/a         1.55142
+xdut.xcla4_core_0.carry4_0/inv_0/y         1.02359
+xdut.xcla4_core_0.sumbit_0/inv_0/y         1.14313
+xdut.xcla4_core_0.sumbit_2/inv_1/a         1.35786
+xdut.xcla4_core_0.xpgbit_0.inv_0/y    -0.000148805
+xdut.xcla4_core_0.xpgbit_0.inv_2/a    -2.60799e-05
+xdut.xcla4_core_0.xpgbit_0.inv_1/y    -0.000572811
+xdut.xcla4_core_0.xpgbit_1.inv_0/y    -0.000150058
+xdut.xcla4_core_0.xpgbit_1.inv_2/a    -2.01725e-05
+xdut.xcla4_core_0.xpgbit_1.inv_1/y    -0.000580046
+xdut.xcla4_core_0.xpgbit_2.inv_0/y    -0.000151313
+xdut.xcla4_core_0.xpgbit_2.inv_2/a    -2.08512e-05
+xdut.xcla4_core_0.xpgbit_2.inv_1/y    -0.000585983
+xdut.xcla4_core_0.xpgbit_3.inv_0/y     -0.00014943
+xdut.xcla4_core_0.xpgbit_3.inv_2/a    -1.88402e-05
+xdut.xcla4_core_0.xpgbit_3.inv_1/y    -0.000579405
+xdut.xcla4_core_0.xcarry4_0.nand3_1/c         1.80024
+xdut.xcla4_core_0.xcarry4_0.nand4_3/d         1.80036
+xdut.xcla4_core_0.xcarry4_0.nand4_1/b         1.79993
+xdut.xcla4_core_0.xcarry4_0.nand4_3/y         1.79986
+xdut.xcla4_core_0.xcarry4_0.inv_0/a         1.80035
+xdut.xcla4_core_0.xcarry4_0.nand4_3/b         1.79995
+xdut.xcla4_core_0.xcarry4_0.nand4_1/d         1.80036
+xdut.xcla4_core_0.xcarry4_0.nand4_1/c         1.80015
+xdut.xcla4_core_0.xcarry4_0.nand4_3/c         1.80015
+xdut.xcla4_core_0.xcarry4_0.nand3_1/b         1.79994
+xdut.xcla4_core_0.xcarry4_0.inv_0/y    -0.000493051
+xdut.xcla4_core_0.xcarry4_0.nand2_1/b         1.80007
+xdut.xcla4_core_0.xsumbit_0.inv_1/a     0.000130718
+xdut.xcla4_core_0.xsumbit_0.inv_0/y    -9.88519e-06
+xdut.xcla4_core_0.xsumbit_1.inv_1/a     0.000135179
+xdut.xcla4_core_0.xsumbit_1.inv_0/y    -1.23902e-05
+xdut.xcla4_core_0.xsumbit_2.inv_1/a     0.000134339
+xdut.xcla4_core_0.xsumbit_2.inv_0/y    -1.43649e-05
+xdut.xcla4_core_0.xsumbit_3.inv_1/a     0.000125276
+xdut.xcla4_core_0.xsumbit_3.inv_0/y    -2.10058e-05
+xdut.xloadinv_3.inv_0/y           -0.000288285
+xdut.xdff_10.tg_3/en                   1.79972
+xdut.xdff_10.tg_2/en              -0.000529742
+xdut.xdff_10.tg_3/o                3.07232e-05
+xdut.xdff_10.tg_3/i               -7.78887e-05
+xdut.xdff_10.tg_2/i               -0.000515358
+xdut.xdff_10.tg_1/o                    1.79986
+xdut.xdff_10.tg_1/i                    1.80006
+xdut.xdff_12.tg_3/en                   1.79972
+xdut.xdff_12.tg_2/en              -0.000528734
+xdut.xdff_12.tg_3/o                3.38896e-05
+xdut.xdff_12.tg_3/i               -7.59652e-05
+xdut.xdff_12.tg_2/i               -0.000514896
+xdut.xdff_12.tg_1/o                    1.79985
+xdut.xdff_12.tg_1/i                    1.80006
+xdut.xdff_11.tg_3/en                   1.79972
+xdut.xdff_11.tg_2/en              -0.000530216
+xdut.xdff_11.tg_3/o                3.24749e-05
+xdut.xdff_11.tg_3/i               -7.72962e-05
+xdut.xdff_11.tg_2/i               -0.000515448
+xdut.xdff_11.tg_1/o                    1.79985
+xdut.xdff_11.tg_1/i                    1.80006
+xdut.xdff_13.tg_3/en                   1.79972
+xdut.xdff_13.tg_2/en               -0.00051794
+xdut.xdff_13.tg_3/o                 4.4277e-05
+xdut.xdff_13.tg_3/i               -7.00449e-05
+xdut.xdff_13.tg_2/i                -0.00051302
+xdut.xdff_13.tg_1/o                    1.79977
+xdut.xdff_13.tg_1/i                    1.80006
+xlco.inv_0/y                       -0.00029018
+ina                                          0
+inb                                          0
+inc                                          0
+wout                                        30
+wexp                                         0
+bout#branch                                  0
+binc#branch                                  0
+binb#branch                                  0
+bina#branch                                  0
+vexp#branch                                  0
+vcin#branch                        -6.0719e-07
+vb3#branch                         -6.0426e-07
+vb2#branch                          -6.043e-07
+vb1#branch                        -6.04071e-07
+vb0#branch                        -6.03993e-07
+va3#branch                        -6.05751e-07
+va2#branch                        -6.05723e-07
+va1#branch                        -6.05575e-07
+va0#branch                        -6.05028e-07
+vclk#branch                        7.52929e-07
+vdd#branch                         2.30877e-05
+
+
+No. of Data Rows : 2381
+
+  Measurements for Transient Analysis
+
+w0                  =  0.000000e+00
+e0                  =  0.00000e+00
+w1                  =  0.000000e+00
+e1                  =  1.60000e+01
+w2                  =  3.100000e+01
+e2                  =  3.10010e-11
+w3                  =  3.000000e+00
+e3                  =  1.00000e+00
+w4                  =  2.000000e+00
+e4                  =  1.30000e+01
+w5                  =  1.400000e+01
+e5                  =  2.00000e+00
+w6                  =  1.600000e+01
+e6                  =  1.60014e-11
+w7                  =  2.200000e+01
+e7                  =  6.00000e+00
+w8                  =  0.000000e+00
+e8                  =  1.60000e+01
+w9                  =  1.800000e+01
+e9                  =  2.00000e+00
+w10                 =  2.700000e+01
+e10                 =  1.40000e+01
+w11                 =  1.300000e+01
+e11                 =  3.00000e+00
+w12                 =  2.800000e+01
+e12                 =  2.00000e+00
+w13                 =  1.400000e+01
+e13                 =  2.00000e+00
+w14                 =  1.000000e+00
+e14                 =  1.40000e+01
+w15                 =  1.500000e+01
+e15                 =  1.50013e-11
+w16                 =  1.500000e+01
+e16                 =  1.00000e+00
+w17                 =  1.400000e+01
+e17                 =  1.40000e+01
+w18                 =  0.000000e+00
+e18                 =  1.60000e+01
+w19                 =  1.600000e+01
+e19                 =  1.60014e-11
+errtot              =  1.22000e+02
+iavg                =  -4.311737e-03 from=  1.654600e-09 to=  9.928600e-09
+pavg                =  7.76113e-03
+pdp                 =  6.42078e-12
+edp                 =  5.31191e-21
+
+errtot should be < 0.5 (PASS). A wrong sum adds >= 1 to errtot.
+Warning from checkvalid: vector errtot is not available or has zero length.
+Warning from checkvalid: vector pavg is not available or has zero length.
+
+Warning: command 'plot' is not available during batch simulation, ignored!
+    You may use Gnuplot instead.
+
+
+Warning: command 'plot' is not available during batch simulation, ignored!
+    You may use Gnuplot instead.
+
+
+Warning: command 'plot' is not available during batch simulation, ignored!
+    You may use Gnuplot instead.
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Checking parameters for BSIM 3.2 model pfet
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model nfet
+Warning: Ps = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model nfet
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model nfet
+Warning: Ps = 0 is less than W.
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vdd                                        1.8
+clk                                          0
+a0                                           0
+a1                                           0
+a2                                           0
+a3                                           0
+b0                                           0
+b1                                           0
+b2                                           0
+b3                                           0
+cin                                          0
+xdut.cla4_core_0/pgbit_3/gn                  0
+xdut.cla4_core_0/pgbit_0/p                   0
+xdut.dff_11/d                              1.8
+sq2                                7.11611e-09
+xdut.cla4_core_0/pgbit_2/g                   0
+xdut.dff_6/q                               1.8
+xdut.dff_2/q                               1.8
+xdut.cla4_core_0/pgbit_0/g                   0
+xdut.cla4_core_0/pgbit_0/gn                  0
+xdut.cla4_core_0/pgbit_2/p                   0
+xdut.dff_7/tg_2/i                            0
+xdut.dff_7/tg_1/o                            0
+xdut.dff_7/q                               1.8
+xdut.cla4_core_0/pgbit_3/p                   0
+xdut.cla4_core_0/sumbit_3/c                  0
+xdut.dff_2/tg_3/o                            0
+xdut.dff_4/q                               1.8
+xdut.dff_7/tg_1/i                            0
+xdut.cla4_core_0/carry4_0/nand4_3/y               0
+xdut.cla4_core_0/carry4_0/nand4_3/d               0
+xdut.cla4_core_0/pgbit_1/g                   0
+xdut.dff_8/tg_1/o                            0
+xdut.dff_8/tg_3/en                           0
+xdut.dff_12/tg_2/en                          0
+sq3                                   0.849362
+xdut.cla4_core_0/pgbit_1/inv_1/y               0
+xdut.dff_3/q                               1.8
+xdut.dff_3/tg_3/i                            0
+xdut.dff_3/tg_2/en                           0
+xdut.cla4_core_0/pgbit_3/g                   0
+xdut.dff_6/tg_1/i                            0
+xdut.dff_6/tg_3/en                           0
+xdut.cla4_core_0/carry4_0/nand4_1/c               0
+xdut.dff_9/tg_3/en                           0
+xdut.dff_0/q                               1.8
+xdut.cla4_core_0/pgbit_0/pn                  0
+xdut.dff_11/tg_2/i                           0
+xdut.dff_11/tg_3/en                          0
+xdut.cla4_core_0/inv_1/y                     0
+xdut.cla4_core_0/carry4_0/nand2_1/b               0
+xdut.cla4_core_0/carry4_0/nand4_3/c               0
+xdut.cla4_core_0/pgbit_2/gn                  0
+xdut.dff_9/d                               1.8
+xdut.cla4_core_0/pgbit_0/inv_1/y               0
+xdut.cla4_core_0/pgbit_0/inv_2/a               0
+xdut.dff_11/tg_3/o                           0
+xdut.dff_13/tg_3/i                           0
+xdut.dff_13/tg_3/o                           0
+xdut.dff_1/q                               1.8
+xdut.dff_7/tg_2/en                           0
+xdut.dff_8/q                               1.8
+xdut.dff_5/q                               1.8
+sq1                                7.11611e-09
+xdut.dff_10/tg_3/en                          0
+xdut.dff_3/tg_3/en                           0
+xdut.dff_3/tg_3/o                            0
+xdut.dff_9/tg_1/i                            0
+xdut.dff_9/tg_1/o                            0
+xdut.dff_10/tg_2/en                          0
+xdut.dff_10/tg_1/i                           0
+xdut.dff_10/tg_1/o                           0
+xdut.dff_10/d                              1.8
+xdut.dff_12/d                              1.8
+xdut.cla4_core_0/pgbit_3/inv_0/y               0
+xdut.dff_6/tg_2/en                           0
+xdut.dff_8/tg_3/i                            0
+xdut.dff_7/tg_3/i                            0
+xdut.dff_13/d                              1.8
+xdut.cla4_core_0/pgbit_0/inv_0/y               0
+xdut.dff_13/tg_1/i                           0
+xdut.dff_13/tg_2/i                           0
+xdut.cla4_core_0/carry4_0/nand4_1/b               0
+xdut.cla4_core_0/pgbit_1/gn                  0
+xdut.dff_6/tg_3/o                            0
+xdut.loadinv_3/inv_0/y                       0
+xdut.cla4_core_0/sumbit_0/inv_0/y               0
+xdut.dff_2/tg_3/en                           0
+xdut.dff_2/tg_2/en                           0
+xdut.cla4_core_0/carry4_0/inv_0/a               0
+xdut.dff_9/tg_2/en                           0
+xdut.dff_1/tg_3/o                            0
+xdut.cla4_core_0/sumbit_3/inv_1/a               0
+xdut.dff_1/tg_2/i                            0
+xdut.dff_1/tg_3/en                           0
+xdut.cla4_core_0/sumbit_2/c                  0
+xdut.dff_5/tg_3/o                            0
+xdut.dff_1/tg_1/o                            0
+xdut.dff_8/tg_1/i                            0
+xdut.cla4_core_0/pgbit_1/p                   0
+xdut.dff_13/tg_2/en                          0
+xdut.cla4_core_0/sumbit_3/inv_0/y               0
+xdut.dff_0/tg_3/o                            0
+xdut.cla4_core_0/sumbit_1/inv_0/y               0
+xdut.cla4_core_0/pgbit_3/pn                  0
+xdut.cla4_core_0/pgbit_1/inv_0/y               0
+xdut.cla4_core_0/pgbit_1/pn                  0
+xdut.dff_12/tg_3/en                          0
+xdut.dff_4/tg_3/o                            0
+sq0                                  7.215e-09
+xdut.dff_9/tg_3/o                            0
+xdut.dff_0/tg_2/i                            0
+xdut.dff_0/tg_1/o                            0
+xdut.dff_8/tg_2/en                           0
+xdut.dff_2/tg_1/o                            0
+xdut.dff_1/tg_1/i                            0
+xdut.dff_4/tg_2/i                            0
+xdut.cla4_core_0/carry4_0/nand4_1/d               0
+xdut.cla4_core_0/carry4_0/nand4_3/b               0
+xdut.dff_7/tg_3/en                           0
+xdut.dff_9/tg_3/i                            0
+xdut.dff_4/tg_2/en                           0
+xdut.dff_4/tg_3/i                            0
+xdut.dff_5/tg_2/i                            0
+xdut.dff_4/tg_3/en                           0
+xdut.loadinv_1/inv_0/y                       0
+xdut.dff_1/tg_3/i                            0
+xdut.loadinv_2/inv_0/y                       0
+xdut.dff_6/tg_3/i                            0
+xdut.dff_2/tg_1/i                            0
+xdut.cla4_core_0/c4n                6.6335e-09
+xdut.cla4_core_0/carry4_0/nand3_1/b               0
+xdut.cla4_core_0/pgbit_2/inv_0/y               0
+xdut.dff_3/tg_1/o                            0
+xdut.dff_8/tg_2/i                            0
+xdut.dff_0/tg_2/en                           0
+xdut.dff_0/tg_3/i                            0
+xdut.dff_11/tg_2/en                          0
+xdut.dff_6/tg_2/i                            0
+xdut.loadinv_0/inv_0/y                       0
+xdut.cla4_core_0/sumbit_1/c                  0
+xdut.cla4_core_0/carry4_0/nand3_1/c               0
+xdut.dff_13/tg_3/en                          0
+xdut.cla4_core_0/pgbit_2/inv_1/y               0
+xdut.cla4_core_0/pgbit_2/inv_2/a               0
+xdut.dff_1/tg_2/en                           0
+xdut.dff_5/tg_1/o                            0
+xdut.dff_10/tg_3/o                           0
+xdut.dff_10/tg_2/i                           0
+xdut.dff_0/tg_1/i                            0
+xdut.dff_12/tg_1/i                           0
+xdut.dff_12/tg_1/o                           0
+xdut.cla4_core_0/sumbit_2/inv_0/y               0
+xdut.dff_5/tg_2/en                           0
+xdut.cla4_core_0/pgbit_3/inv_2/a               0
+xdut.dff_0/tg_3/en                           0
+xdut.dff_12/tg_3/o                           0
+xdut.dff_7/tg_3/o                            0
+xdut.cla4_core_0/pgbit_2/pn                  0
+xdut.cla4_core_0/sumbit_2/inv_1/a               0
+xdut.dff_3/tg_1/i                            0
+xdut.dff_5/tg_3/en                           0
+xdut.dff_5/tg_3/i                            0
+xdut.dff_9/tg_2/i                            0
+coq                                        1.8
+xdut.dff_5/tg_1/i                            0
+xdut.dff_11/tg_1/i                           0
+xdut.dff_11/tg_1/o                           0
+xdut.cla4_core_0/carry4_0/inv_0/y               0
+xdut.dff_8/tg_3/o                            0
+xdut.cla4_core_0/sumbit_1/inv_1/a               0
+xdut.dff_4/tg_1/i                            0
+xdut.dff_3/tg_2/i                            0
+xdut.dff_2/tg_2/i                            0
+xdut.cla4_core_0/pgbit_1/inv_2/a               0
+xdut.cla4_core_0/pgbit_3/inv_1/y               0
+xdut.dff_10/tg_3/i                           0
+xdut.dff_12/tg_2/i                           0
+xdut.cla4_core_0/sumbit_0/inv_1/a               0
+xdut.dff_13/tg_1/o                           0
+xdut.dff_12/tg_3/i                           0
+xdut.dff_4/tg_1/o                            0
+xdut.dff_2/tg_3/i                            0
+xdut.dff_6/tg_1/o                            0
+xdut.cla4_core_0/inv_1/a                     0
+xdut.dff_11/tg_3/i                           0
+xdut.xdff_0.tg_3/en                        1.8
+xdut.xdff_0.tg_2/en                7.21499e-09
+xdut.xdff_0.tg_3/o                 3.79512e-08
+xdut.xdff_0.tg_3/i                 2.32352e-08
+xdut.xdff_0.tg_2/i                         1.8
+xdut.xdff_0.tg_1/o                 2.60846e-09
+xdut.xdff_0.tg_1/i                 8.51923e-09
+xdut.xdff_1.tg_3/en                        1.8
+xdut.xdff_1.tg_2/en                7.21499e-09
+xdut.xdff_1.tg_3/o                 3.79512e-08
+xdut.xdff_1.tg_3/i                 2.32352e-08
+xdut.xdff_1.tg_2/i                         1.8
+xdut.xdff_1.tg_1/o                 2.60846e-09
+xdut.xdff_1.tg_1/i                 8.51923e-09
+xdut.xdff_2.tg_3/en                        1.8
+xdut.xdff_2.tg_2/en                7.21499e-09
+xdut.xdff_2.tg_3/o                 3.79512e-08
+xdut.xdff_2.tg_3/i                 2.32352e-08
+xdut.xdff_2.tg_2/i                         1.8
+xdut.xdff_2.tg_1/o                 2.60846e-09
+xdut.xdff_2.tg_1/i                 8.51923e-09
+xdut.xdff_3.tg_3/en                        1.8
+xdut.xdff_3.tg_2/en                7.21499e-09
+xdut.xdff_3.tg_3/o                 3.79512e-08
+xdut.xdff_3.tg_3/i                 2.32352e-08
+xdut.xdff_3.tg_2/i                         1.8
+xdut.xdff_3.tg_1/o                 2.60846e-09
+xdut.xdff_3.tg_1/i                 8.51923e-09
+xdut.xdff_5.tg_3/en                        1.8
+xdut.xdff_5.tg_2/en                7.21499e-09
+xdut.xdff_5.tg_3/o                 3.79512e-08
+xdut.xdff_5.tg_3/i                 2.32352e-08
+xdut.xdff_5.tg_2/i                         1.8
+xdut.xdff_5.tg_1/o                 2.60846e-09
+xdut.xdff_5.tg_1/i                 8.51923e-09
+xdut.xdff_4.tg_3/en                        1.8
+xdut.xdff_4.tg_2/en                7.21499e-09
+xdut.xdff_4.tg_3/o                 3.79512e-08
+xdut.xdff_4.tg_3/i                 2.32352e-08
+xdut.xdff_4.tg_2/i                         1.8
+xdut.xdff_4.tg_1/o                 2.60846e-09
+xdut.xdff_4.tg_1/i                 8.51923e-09
+xdut.xdff_6.tg_3/en                        1.8
+xdut.xdff_6.tg_2/en                7.21499e-09
+xdut.xdff_6.tg_3/o                 3.79512e-08
+xdut.xdff_6.tg_3/i                 2.32352e-08
+xdut.xdff_6.tg_2/i                         1.8
+xdut.xdff_6.tg_1/o                 2.60846e-09
+xdut.xdff_6.tg_1/i                 8.51923e-09
+xdut.xdff_7.tg_3/en                        1.8
+xdut.xdff_7.tg_2/en                7.21499e-09
+xdut.xdff_7.tg_3/o                 3.79512e-08
+xdut.xdff_7.tg_3/i                 2.32352e-08
+xdut.xdff_7.tg_2/i                         1.8
+xdut.xdff_7.tg_1/o                 2.60846e-09
+xdut.xdff_7.tg_1/i                 8.51923e-09
+xdut.xdff_8.tg_3/en                        1.8
+xdut.xdff_8.tg_2/en                7.21499e-09
+xdut.xdff_8.tg_3/o                 3.79512e-08
+xdut.xdff_8.tg_3/i                 2.32352e-08
+xdut.xdff_8.tg_2/i                         1.8
+xdut.xdff_8.tg_1/o                 2.60846e-09
+xdut.xdff_8.tg_1/i                 8.51923e-09
+xdut.xdff_9.tg_3/en                        1.8
+xdut.xdff_9.tg_2/en                7.21499e-09
+xdut.xdff_9.tg_3/o                         1.8
+xdut.xdff_9.tg_3/i                         1.8
+xdut.xdff_9.tg_2/i                 2.06267e-08
+xdut.xdff_9.tg_1/o                         1.8
+xdut.xdff_9.tg_1/i                         1.8
+xdut.xloadinv_0.inv_0/y                    1.8
+xdut.xloadinv_1.inv_0/y                    1.8
+xdut.xloadinv_2.inv_0/y                    1.8
+xdut.xcla4_core_0.inv_1/a          7.21499e-09
+xdut.xcla4_core_0.inv_1/y                  1.8
+xdut.xcla4_core_0.pgbit_2/p        7.21499e-09
+xdut.xcla4_core_0.carry4_0/nand4_3/y               0
+xdut.xcla4_core_0.pgbit_0/pn               1.8
+xdut.xcla4_core_0.pgbit_0/gn       1.48018e-08
+xdut.xcla4_core_0.pgbit_3/gn       1.48018e-08
+xdut.xcla4_core_0.pgbit_1/inv_0/y               0
+xdut.xcla4_core_0.pgbit_1/pn               1.8
+xdut.xcla4_core_0.pgbit_0/p        7.21499e-09
+xdut.xcla4_core_0.carry4_0/nand2_1/b               0
+xdut.xcla4_core_0.carry4_0/inv_0/a               0
+xdut.xcla4_core_0.pgbit_1/p        7.21499e-09
+xdut.xcla4_core_0.pgbit_1/g                1.8
+xdut.xcla4_core_0.pgbit_3/inv_0/y               0
+xdut.xcla4_core_0.pgbit_3/inv_2/a               0
+xdut.xcla4_core_0.carry4_0/nand4_1/d               0
+xdut.xcla4_core_0.carry4_0/nand4_3/b               0
+xdut.xcla4_core_0.sumbit_1/inv_1/a               0
+xdut.xcla4_core_0.pgbit_3/p        7.21499e-09
+xdut.xcla4_core_0.carry4_0/nand3_1/c               0
+xdut.xcla4_core_0.pgbit_1/inv_1/y               0
+xdut.xcla4_core_0.carry4_0/nand4_1/b               0
+xdut.xcla4_core_0.carry4_0/nand4_3/d               0
+xdut.xcla4_core_0.sumbit_3/inv_1/a               0
+xdut.xcla4_core_0.pgbit_0/g                1.8
+xdut.xcla4_core_0.pgbit_2/gn       1.48018e-08
+xdut.xcla4_core_0.sumbit_3/c               1.8
+xdut.xcla4_core_0.pgbit_1/gn       1.48018e-08
+xdut.xcla4_core_0.pgbit_0/inv_0/y               0
+xdut.xcla4_core_0.pgbit_2/g                1.8
+xdut.xcla4_core_0.pgbit_2/pn               1.8
+xdut.xcla4_core_0.pgbit_1/inv_2/a               0
+xdut.xcla4_core_0.pgbit_2/inv_2/a               0
+xdut.xcla4_core_0.pgbit_2/inv_0/y               0
+xdut.xcla4_core_0.sumbit_0/inv_1/a               0
+xdut.xcla4_core_0.pgbit_0/inv_1/y               0
+xdut.xcla4_core_0.carry4_0/nand4_1/c               0
+xdut.xcla4_core_0.pgbit_3/g                1.8
+xdut.xcla4_core_0.pgbit_3/pn               1.8
+xdut.xcla4_core_0.sumbit_2/c               1.8
+xdut.xcla4_core_0.sumbit_1/c               1.8
+xdut.xcla4_core_0.sumbit_3/inv_0/y               0
+xdut.xcla4_core_0.pgbit_3/inv_1/y               0
+xdut.xcla4_core_0.sumbit_2/inv_0/y               0
+xdut.xcla4_core_0.carry4_0/nand4_3/c               0
+xdut.xcla4_core_0.pgbit_2/inv_1/y               0
+xdut.xcla4_core_0.carry4_0/nand3_1/b               0
+xdut.xcla4_core_0.sumbit_1/inv_0/y               0
+xdut.xcla4_core_0.pgbit_0/inv_2/a               0
+xdut.xcla4_core_0.carry4_0/inv_0/y               0
+xdut.xcla4_core_0.sumbit_0/inv_0/y               0
+xdut.xcla4_core_0.sumbit_2/inv_1/a               0
+xdut.xcla4_core_0.xpgbit_0.inv_0/y     2.32424e-08
+xdut.xcla4_core_0.xpgbit_0.inv_2/a     3.79655e-08
+xdut.xcla4_core_0.xpgbit_0.inv_1/y     7.21499e-09
+xdut.xcla4_core_0.xpgbit_1.inv_0/y     2.32424e-08
+xdut.xcla4_core_0.xpgbit_1.inv_2/a     3.79655e-08
+xdut.xcla4_core_0.xpgbit_1.inv_1/y     7.21499e-09
+xdut.xcla4_core_0.xpgbit_2.inv_0/y     2.32424e-08
+xdut.xcla4_core_0.xpgbit_2.inv_2/a     3.79655e-08
+xdut.xcla4_core_0.xpgbit_2.inv_1/y     7.21499e-09
+xdut.xcla4_core_0.xpgbit_3.inv_0/y     2.32424e-08
+xdut.xcla4_core_0.xpgbit_3.inv_2/a     3.79655e-08
+xdut.xcla4_core_0.xpgbit_3.inv_1/y     7.21499e-09
+xdut.xcla4_core_0.xcarry4_0.nand3_1/c             1.8
+xdut.xcla4_core_0.xcarry4_0.nand4_3/d             1.8
+xdut.xcla4_core_0.xcarry4_0.nand4_1/b             1.8
+xdut.xcla4_core_0.xcarry4_0.nand4_3/y             1.8
+xdut.xcla4_core_0.xcarry4_0.inv_0/a             1.8
+xdut.xcla4_core_0.xcarry4_0.nand4_3/b             1.8
+xdut.xcla4_core_0.xcarry4_0.nand4_1/d             1.8
+xdut.xcla4_core_0.xcarry4_0.nand4_1/c             1.8
+xdut.xcla4_core_0.xcarry4_0.nand4_3/c             1.8
+xdut.xcla4_core_0.xcarry4_0.nand3_1/b             1.8
+xdut.xcla4_core_0.xcarry4_0.inv_0/y      7.8454e-09
+xdut.xcla4_core_0.xcarry4_0.nand2_1/b             1.8
+xdut.xcla4_core_0.xsumbit_0.inv_1/a      4.0063e-08
+xdut.xcla4_core_0.xsumbit_0.inv_0/y     2.41878e-08
+xdut.xcla4_core_0.xsumbit_1.inv_1/a     4.00629e-08
+xdut.xcla4_core_0.xsumbit_1.inv_0/y     2.41878e-08
+xdut.xcla4_core_0.xsumbit_2.inv_1/a     4.00629e-08
+xdut.xcla4_core_0.xsumbit_2.inv_0/y     2.41878e-08
+xdut.xcla4_core_0.xsumbit_3.inv_1/a     4.00629e-08
+xdut.xcla4_core_0.xsumbit_3.inv_0/y     2.41878e-08
+xdut.xloadinv_3.inv_0/y               0.849363
+xdut.xdff_10.tg_3/en                       1.8
+xdut.xdff_10.tg_2/en               7.11609e-09
+xdut.xdff_10.tg_3/o                        1.8
+xdut.xdff_10.tg_3/i                        1.8
+xdut.xdff_10.tg_2/i                2.17881e-08
+xdut.xdff_10.tg_1/o                        1.8
+xdut.xdff_10.tg_1/i                        1.8
+xdut.xdff_12.tg_3/en                       1.8
+xdut.xdff_12.tg_2/en               7.11609e-09
+xdut.xdff_12.tg_3/o                   0.849362
+xdut.xdff_12.tg_3/i                   0.849362
+xdut.xdff_12.tg_2/i                 1.2484e-08
+xdut.xdff_12.tg_1/o                        1.8
+xdut.xdff_12.tg_1/i                        1.8
+xdut.xdff_11.tg_3/en                       1.8
+xdut.xdff_11.tg_2/en               7.11609e-09
+xdut.xdff_11.tg_3/o                        1.8
+xdut.xdff_11.tg_3/i                        1.8
+xdut.xdff_11.tg_2/i                2.17881e-08
+xdut.xdff_11.tg_1/o                        1.8
+xdut.xdff_11.tg_1/i                        1.8
+xdut.xdff_13.tg_3/en                       1.8
+xdut.xdff_13.tg_2/en               7.11609e-09
+xdut.xdff_13.tg_3/o                 1.3099e-08
+xdut.xdff_13.tg_3/i                1.07058e-08
+xdut.xdff_13.tg_2/i                8.31267e-09
+xdut.xdff_13.tg_1/o                        1.8
+xdut.xdff_13.tg_1/i                        1.8
+xlco.inv_0/y                       7.11609e-09
+ina                                          0
+inb                                          0
+inc                                          0
+wout                                        16
+wexp                                         0
+bout#branch                                  0
+binc#branch                                  0
+binb#branch                                  0
+bina#branch                                  0
+vexp#branch                                  0
+vcin#branch                        5.40054e-12
+vb3#branch                         5.40054e-12
+vb2#branch                         5.40054e-12
+vb1#branch                         5.40054e-12
+vb0#branch                         5.40054e-12
+va3#branch                         5.40054e-12
+va2#branch                         5.40054e-12
+va1#branch                         5.40054e-12
+va0#branch                         5.40054e-12
+vclk#branch                                  0
+vdd#branch                        -0.000252192
+
+
+No. of Data Rows : 2381
+
+  Measurements for Transient Analysis
+
+w0                  =  0.000000e+00
+Netlist line no. 195:
+insertnumber: fails.
+  s = ".meas tran e0 param=    0.000000000000000e+00   " u="  0.000000000000000e+00  " id=0
+e0                  =   failed
+w1                  =  0.000000e+00
+Netlist line no. 197:
+insertnumber: fails.
+  s = ".meas tran e1 param=    1.600000000000000e+01   " u="  1.600000000000000e+01  " id=0
+e1                  =   failed
+w2                  =  3.100000e+01
+Netlist line no. 199:
+insertnumber: fails.
+  s = ".meas tran e2 param=    3.100097956121317e-11   " u="  3.100097956121317e-11  " id=0
+e2                  =   failed
+w3                  =  3.000000e+00
+Netlist line no. 201:
+insertnumber: fails.
+  s = ".meas tran e3 param=    9.999999999969997e-01   " u="  9.999999999969997e-01  " id=0
+e3                  =   failed
+w4                  =  2.000000e+00
+Netlist line no. 203:
+insertnumber: fails.
+  s = ".meas tran e4 param=    1.300000000000200e+01   " u="  1.300000000000200e+01  " id=0
+e4                  =   failed
+w5                  =  1.400000e+01
+Netlist line no. 205:
+insertnumber: fails.
+  s = ".meas tran e5 param=    2.000000000014001e+00   " u="  2.000000000014001e+00  " id=0
+e5                  =   failed
+w6                  =  1.600000e+01
+Netlist line no. 207:
+insertnumber: fails.
+  s = ".meas tran e6 param=    1.600142240931746e-11   " u="  1.600142240931746e-11  " id=0
+e6                  =   failed
+w7                  =  2.200000e+01
+Netlist line no. 209:
+insertnumber: fails.
+  s = ".meas tran e7 param=    5.999999999977998e+00   " u="  5.999999999977998e+00  " id=0
+e7                  =   failed
+w8                  =  0.000000e+00
+Netlist line no. 211:
+insertnumber: fails.
+  s = ".meas tran e8 param=    1.600000000000000e+01   " u="  1.600000000000000e+01  " id=0
+e8                  =   failed
+w9                  =  1.800000e+01
+Netlist line no. 213:
+insertnumber: fails.
+  s = ".meas tran e9 param=    1.999999999981998e+00   " u="  1.999999999981998e+00  " id=0
+e9                  =   failed
+w10                 =  2.700000e+01
+Netlist line no. 215:
+insertnumber: fails.
+  s = ".meas tran e10 param=    1.399999999997300e+01   " u="  1.399999999997300e+01  " id=0
+e10                 =   failed
+w11                 =  1.300000e+01
+Netlist line no. 217:
+insertnumber: fails.
+  s = ".meas tran e11 param=    3.000000000013001e+00   " u="  3.000000000013001e+00  " id=0
+e11                 =   failed
+w12                 =  2.800000e+01
+Netlist line no. 219:
+insertnumber: fails.
+  s = ".meas tran e12 param=    2.000000000028002e+00   " u="  2.000000000028002e+00  " id=0
+e12                 =   failed
+w13                 =  1.400000e+01
+Netlist line no. 221:
+insertnumber: fails.
+  s = ".meas tran e13 param=    2.000000000014001e+00   " u="  2.000000000014001e+00  " id=0
+e13                 =   failed
+w14                 =  1.000000e+00
+Netlist line no. 223:
+insertnumber: fails.
+  s = ".meas tran e14 param=    1.400000000000100e+01   " u="  1.400000000000100e+01  " id=0
+e14                 =   failed
+w15                 =  1.500000e+01
+Netlist line no. 225:
+insertnumber: fails.
+  s = ".meas tran e15 param=    1.500133350873512e-11   " u="  1.500133350873512e-11  " id=0
+e15                 =   failed
+w16                 =  1.500000e+01
+Netlist line no. 227:
+insertnumber: fails.
+  s = ".meas tran e16 param=    1.000000000015001e+00   " u="  1.000000000015001e+00  " id=0
+e16                 =   failed
+w17                 =  1.400000e+01
+Netlist line no. 229:
+insertnumber: fails.
+  s = ".meas tran e17 param=    1.399999999998600e+01   " u="  1.399999999998600e+01  " id=0
+e17                 =   failed
+w18                 =  0.000000e+00
+Netlist line no. 231:
+insertnumber: fails.
+  s = ".meas tran e18 param=    1.600000000000000e+01   " u="  1.600000000000000e+01  " id=0
+e18                 =   failed
+w19                 =  1.600000e+01
+Netlist line no. 233:
+insertnumber: fails.
+  s = ".meas tran e19 param=    1.600142240931746e-11   " u="  1.600142240931746e-11  " id=0
+e19                 =   failed
+Netlist line no. 234:
+insertnumber: fails.
+  s = ".meas tran errtot param=    1.220000000000810e+02   " u="  1.220000000000810e+02  " id=0
+errtot              =   failed
+iavg                =  -4.311643e-03 from=  1.654600e-09 to=  9.928600e-09
+Netlist line no. 238:
+insertnumber: fails.
+  s = ".meas tran pavg param=    7.761126584859017e-03   " u="  7.760958148164166e-03  " id=0
+pavg                =   failed
+Netlist line no. 239:
+insertnumber: fails.
+  s = ".meas tran pdp param=    6.420780023653865e-12   " u="  6.420780023653865e-12  " id=0
+pdp                 =   failed
+Netlist line no. 240:
+insertnumber: fails.
+  s = ".meas tran edp param=    5.311911313568842e-21   " u="  5.311911313568842e-21  " id=0
+edp                 =   failed
+
+
+Total analysis time (seconds) = 88.208
+
+Total elapsed time (seconds) = 88.453 
+
+Total DRAM available = 5925.625 MB.
+DRAM currently available = 4235.492 MB.
+Maximum ngspice program size =   45.992 MB.
+Current ngspice program size =   29.969 MB.
+
+Shared ngspice pages =   11.426 MB.
+Text (code) pages =    6.156 MB.
+Stack = 0 bytes.
+Library pages =   26.730 MB.
+

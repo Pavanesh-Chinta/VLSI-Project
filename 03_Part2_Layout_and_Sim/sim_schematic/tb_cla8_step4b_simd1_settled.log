@@ -1,0 +1,264 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: * chinta pavanesh 2025102080 - tb_cla8_step4b_simd1_settled.cir (schematic) -- step 4(b) 10-cycle pavg at 578.03 mhz (tclk=1730p) for cla8_simd (mode 1)
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vdd                                        1.8
+a0                                           0
+a1                                           0
+a2                                           0
+a3                                           0
+a4                                           0
+a5                                           0
+a6                                           0
+a7                                           0
+b0                                           0
+b1                                           0
+b2                                           0
+b3                                           0
+b4                                           0
+b5                                           0
+b6                                           0
+b7                                           0
+cin                                          0
+simd                                       1.8
+xdut.xlo.cbn                               1.8
+xdut.xlo.c0                        9.83154e-09
+xdut.xlo.xpg0.an                           1.8
+xdut.xlo.xpg0.bn                           1.8
+xdut.xlo.xpg0.x                    1.43541e-08
+xdut.xlo.pn0                               1.8
+xdut.xlo.p0                        6.51393e-09
+xdut.xlo.gn0                               1.8
+xdut.xlo.xpg0.xg1.n1                  0.037592
+xdut.xlo.g0                        7.12302e-09
+xdut.xlo.xpg1.an                           1.8
+xdut.xlo.xpg1.bn                           1.8
+xdut.xlo.xpg1.x                    1.43541e-08
+xdut.xlo.pn1                               1.8
+xdut.xlo.p1                        6.51393e-09
+xdut.xlo.gn1                               1.8
+xdut.xlo.xpg1.xg1.n1                  0.037592
+xdut.xlo.g1                        7.12302e-09
+xdut.xlo.xpg2.an                           1.8
+xdut.xlo.xpg2.bn                           1.8
+xdut.xlo.xpg2.x                    1.43541e-08
+xdut.xlo.pn2                               1.8
+xdut.xlo.p2                        6.51393e-09
+xdut.xlo.gn2                               1.8
+xdut.xlo.xpg2.xg1.n1                  0.037592
+xdut.xlo.g2                        7.12302e-09
+xdut.xlo.xpg3.an                           1.8
+xdut.xlo.xpg3.bn                           1.8
+xdut.xlo.xpg3.x                    1.43541e-08
+xdut.xlo.pn3                               1.8
+xdut.xlo.p3                        6.51393e-09
+xdut.xlo.gn3                               1.8
+xdut.xlo.xpg3.xg1.n1                  0.037592
+xdut.xlo.g3                        7.12302e-09
+xdut.xlo.xcy.t1a                           1.8
+xdut.xlo.xcy.xa1.n1                   0.037592
+xdut.xlo.c1                        2.04375e-08
+xdut.xlo.xcy.xc1.n1                1.02187e-08
+xdut.xlo.xcy.t2a                           1.8
+xdut.xlo.xcy.xa2.n1                   0.037592
+xdut.xlo.xcy.t2b                           1.8
+xdut.xlo.xcy.xb2.n1                  0.0520093
+xdut.xlo.xcy.xb2.n2                  0.0150655
+xdut.xlo.c2                        2.81468e-08
+xdut.xlo.xcy.xc2.n1                1.87645e-08
+xdut.xlo.xcy.xc2.n2                9.38227e-09
+xdut.xlo.xcy.t3a                           1.8
+xdut.xlo.xcy.xa3.n1                   0.037592
+xdut.xlo.xcy.t3b                           1.8
+xdut.xlo.xcy.xb3.n1                  0.0520093
+xdut.xlo.xcy.xb3.n2                  0.0150655
+xdut.xlo.xcy.t3c                           1.8
+xdut.xlo.xcy.xd3.n1                  0.0611915
+xdut.xlo.xcy.xd3.n2                   0.024626
+xdut.xlo.xcy.xd3.n3                 0.00968889
+xdut.xlo.c3                        3.63134e-08
+xdut.xlo.xcy.xc3.n1                2.72351e-08
+xdut.xlo.xcy.xc3.n2                1.81567e-08
+xdut.xlo.xcy.xc3.n3                9.07835e-09
+xdut.xlo.xcy.t4a                           1.8
+xdut.xlo.xcy.xa4.n1                   0.037592
+xdut.xlo.xcy.t4b                           1.8
+xdut.xlo.xcy.xb4.n1                  0.0520093
+xdut.xlo.xcy.xb4.n2                  0.0150655
+xdut.xlo.xcy.t4c                           1.8
+xdut.xlo.xcy.xd4.n1                  0.0611915
+xdut.xlo.xcy.xd4.n2                   0.024626
+xdut.xlo.xcy.xd4.n3                 0.00968889
+xdut.xlo.xcy.g30                   3.02672e-08
+xdut.xlo.xcy.xg30.n1               2.27004e-08
+xdut.xlo.xcy.xg30.n2               1.51336e-08
+xdut.xlo.xcy.xg30.n3               7.56681e-09
+xdut.xlo.xcy.p30n                          1.8
+xdut.xlo.xcy.xpn.n1                  0.0611915
+xdut.xlo.xcy.xpn.n2                   0.024626
+xdut.xlo.xcy.xpn.n3                 0.00968889
+xdut.xlo.xcy.p30                   7.12302e-09
+xdut.c4lon                                 1.8
+xdut.xlo.xcy.xc4.n1                  0.0374421
+xdut.xlo.xcy.xc4.p1                        1.8
+c4lo                               6.51393e-09
+xdut.xlo.xs0.cn                            1.8
+xdut.xlo.xs0.sx                            1.8
+s0                                 6.51393e-09
+xdut.xlo.xs1.cn                            1.8
+xdut.xlo.xs1.sx                            1.8
+s1                                 6.51393e-09
+xdut.xlo.xs2.cn                            1.8
+xdut.xlo.xs2.sx                            1.8
+s2                                 6.51393e-09
+xdut.xlo.xs3.cn                            1.8
+xdut.xlo.xs3.sx                            1.8
+s3                                 6.51393e-09
+xdut.cin1                          1.51788e-09
+xdut.xgate.p1                          1.75594
+xdut.xhi.cbn                               1.8
+xdut.xhi.c0                        1.01442e-08
+xdut.xhi.xpg0.an                           1.8
+xdut.xhi.xpg0.bn                           1.8
+xdut.xhi.xpg0.x                    1.43541e-08
+xdut.xhi.pn0                               1.8
+xdut.xhi.p0                        6.51393e-09
+xdut.xhi.gn0                               1.8
+xdut.xhi.xpg0.xg1.n1                  0.037592
+xdut.xhi.g0                        7.12302e-09
+xdut.xhi.xpg1.an                           1.8
+xdut.xhi.xpg1.bn                           1.8
+xdut.xhi.xpg1.x                    1.43541e-08
+xdut.xhi.pn1                               1.8
+xdut.xhi.p1                        6.51393e-09
+xdut.xhi.gn1                               1.8
+xdut.xhi.xpg1.xg1.n1                  0.037592
+xdut.xhi.g1                        7.12302e-09
+xdut.xhi.xpg2.an                           1.8
+xdut.xhi.xpg2.bn                           1.8
+xdut.xhi.xpg2.x                    1.43541e-08
+xdut.xhi.pn2                               1.8
+xdut.xhi.p2                        6.51393e-09
+xdut.xhi.gn2                               1.8
+xdut.xhi.xpg2.xg1.n1                  0.037592
+xdut.xhi.g2                        7.12302e-09
+xdut.xhi.xpg3.an                           1.8
+xdut.xhi.xpg3.bn                           1.8
+xdut.xhi.xpg3.x                    1.43541e-08
+xdut.xhi.pn3                               1.8
+xdut.xhi.p3                        6.51393e-09
+xdut.xhi.gn3                               1.8
+xdut.xhi.xpg3.xg1.n1                  0.037592
+xdut.xhi.g3                        7.12302e-09
+xdut.xhi.xcy.t1a                           1.8
+xdut.xhi.xcy.xa1.n1                   0.037592
+xdut.xhi.c1                        2.10629e-08
+xdut.xhi.xcy.xc1.n1                1.05314e-08
+xdut.xhi.xcy.t2a                           1.8
+xdut.xhi.xcy.xa2.n1                   0.037592
+xdut.xhi.xcy.t2b                           1.8
+xdut.xhi.xcy.xb2.n1                  0.0520093
+xdut.xhi.xcy.xb2.n2                  0.0150655
+xdut.xhi.c2                         2.8794e-08
+xdut.xhi.xcy.xc2.n1                 1.9196e-08
+xdut.xhi.xcy.xc2.n2                9.59801e-09
+xdut.xhi.xcy.t3a                           1.8
+xdut.xhi.xcy.xa3.n1                  0.0375502
+xdut.xhi.xcy.t3b                           1.8
+xdut.xhi.xcy.xb3.n1                   0.051958
+xdut.xhi.xcy.xb3.n2                  0.0150584
+xdut.xhi.xcy.t3c                           1.8
+xdut.xhi.xcy.xd3.n1                  0.0611331
+xdut.xhi.xcy.xd3.n2                  0.0246131
+xdut.xhi.xcy.xd3.n3                 0.00968459
+xdut.xhi.c3                        3.71557e-08
+xdut.xhi.xcy.xc3.n1                2.78667e-08
+xdut.xhi.xcy.xc3.n2                1.85778e-08
+xdut.xhi.xcy.xc3.n3                9.28892e-09
+xdut.xhi.xcy.t4a                           1.8
+xdut.xhi.xcy.xa4.n1                  0.0377554
+xdut.xhi.xcy.t4b                           1.8
+xdut.xhi.xcy.xb4.n1                  0.0522095
+xdut.xhi.xcy.xb4.n2                  0.0150934
+xdut.xhi.xcy.t4c                           1.8
+xdut.xhi.xcy.xd4.n1                  0.0613067
+xdut.xhi.xcy.xd4.n2                  0.0246513
+xdut.xhi.xcy.xd4.n3                 0.00969731
+xdut.xhi.xcy.g30                   2.99651e-08
+xdut.xhi.xcy.xg30.n1               2.24738e-08
+xdut.xhi.xcy.xg30.n2               1.49825e-08
+xdut.xhi.xcy.xg30.n3               7.49127e-09
+xdut.xhi.xcy.p30n                          1.8
+xdut.xhi.xcy.xpn.n1                  0.0613066
+xdut.xhi.xcy.xpn.n2                  0.0246513
+xdut.xhi.xcy.xpn.n3                 0.00969731
+xdut.xhi.xcy.p30                   7.04103e-09
+xdut.c4hin                                 1.8
+xdut.xhi.xcy.xc4.n1                  0.0375171
+xdut.xhi.xcy.xc4.p1                        1.8
+cout                               6.49778e-09
+xdut.xhi.xs0.cn                            1.8
+xdut.xhi.xs0.sx                            1.8
+s4                                 6.49779e-09
+xdut.xhi.xs1.cn                            1.8
+xdut.xhi.xs1.sx                            1.8
+s5                                 6.49779e-09
+xdut.xhi.xs2.cn                            1.8
+xdut.xhi.xs2.sx                            1.8
+s6                                 6.49779e-09
+xdut.xhi.xs3.cn                            1.8
+xdut.xhi.xs3.sx                            1.8
+s7                                 6.49779e-09
+xl0.lo                                     1.8
+xl1.lo                                     1.8
+xl2.lo                                     1.8
+xl3.lo                                     1.8
+xl4.lo                                     1.8
+xl5.lo                                     1.8
+xl6.lo                                     1.8
+xl7.lo                                     1.8
+xlc.lo                                     1.8
+xlc4.lo                                    1.8
+vsimd#branch                                 0
+vcin#branch                                  0
+vb7#branch                                   0
+vb6#branch                                   0
+vb5#branch                                   0
+vb4#branch                                   0
+vb3#branch                                   0
+vb2#branch                                   0
+vb1#branch                                   0
+vb0#branch                                   0
+va7#branch                          2.1162e-11
+va6#branch                          2.1162e-11
+va5#branch                          2.1162e-11
+va4#branch                          2.1162e-11
+va3#branch                          2.1162e-11
+va2#branch                          2.1162e-11
+va1#branch                          2.1162e-11
+va0#branch                          2.1162e-11
+vdd#branch                        -1.95722e-09
+
+
+No. of Data Rows : 11325
+
+  Measurements for Transient Analysis
+
+iavg                =  -8.544890e-04 from=  3.460000e-09 to=  2.076020e-08
+pavg_simd_m1        =  1.53808e-03
+pdp_simd_m1         =  1.02405e-12
+edp_simd_m1         =  6.81815e-22
+
+Warning from checkvalid: vector pavg_simd_m1 is not available or has zero length.
+ngspice-42 done

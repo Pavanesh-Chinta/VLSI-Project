@@ -1,0 +1,369 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: * chinta pavanesh 2025102080 - critical path delay (post-layout pex) -- part i, step 9
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Checking parameters for BSIM 3.2 model nfet
+Warning: Ps = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model nfet
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model nfet
+Warning: Ps = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model pfet
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+Warning: singular matrix:  check node xcore.pgbit_3/inv_1/y
+
+Note: Starting dynamic gmin stepping
+Warning: singular matrix:  check node xcore.xpgbit_3.nand2_0/a_20_18#
+
+Warning: Dynamic gmin stepping failed
+Note: Starting true gmin stepping
+Warning: singular matrix:  check node xcore.xpgbit_3.nand2_0/a_20_18#
+
+Warning: singular matrix:  check node xcore.xpgbit_3.nand2_0/a_20_18#
+
+Warning: singular matrix:  check node xcore.xpgbit_3.nand2_0/a_20_18#
+
+Warning: singular matrix:  check node xcore.xpgbit_3.nand2_0/a_20_18#
+
+Warning: True gmin stepping failed
+Note: Starting source stepping
+Warning: source stepping failed
+Note: Transient op started
+Note: Transient op finished successfully
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vdd                                        1.8
+a0                                         1.8
+a1                                         1.8
+a2                                         1.8
+a3                                         1.8
+b0                                           0
+b1                                           0
+b2                                           0
+b3                                           0
+c0                                           0
+xcore.inv_1/a                          1.80034
+xcore.inv_1/y                     -4.47873e-05
+c4                                -0.000527855
+c4n                                    1.80006
+xcore.pgbit_2/p                        1.79999
+xcore.carry4_0/nand4_3/y               1.39711
+xcore.pgbit_0/pn                  -0.000340736
+xcore.pgbit_0/gn                       1.79992
+xcore.pgbit_3/gn                           1.8
+xcore.pgbit_1/inv_0/y                  1.32849
+xcore.pgbit_1/pn                  -0.000364656
+xcore.pgbit_0/p                            1.8
+xcore.carry4_0/nand2_1/b               1.05597
+xcore.carry4_0/inv_0/a                 1.58558
+xcore.pgbit_1/p                            1.8
+xcore.pgbit_1/g                   -6.60307e-05
+xcore.pgbit_3/inv_0/y                  1.32849
+xcore.pgbit_3/inv_2/a                  1.11413
+xcore.carry4_0/nand4_1/d               1.10412
+xcore.carry4_0/nand4_3/b               1.41987
+xcore.sumbit_1/inv_1/a                 1.19992
+xcore.pgbit_3/p                        1.80001
+xcore.carry4_0/nand3_1/c               1.28625
+xcore.pgbit_1/inv_1/y                 0.589637
+xcore.carry4_0/nand4_1/b               1.14222
+xcore.carry4_0/nand4_3/d               1.32631
+xcore.sumbit_3/inv_1/a                 1.19992
+xcore.pgbit_0/g                    1.97405e-05
+xcore.pgbit_2/gn                       1.79995
+xcore.sumbit_3/c                  -0.000100289
+xcore.pgbit_1/gn                       1.79996
+xcore.pgbit_0/inv_0/y                  1.32849
+xcore.pgbit_2/g                   -0.000412672
+xcore.pgbit_2/pn                  -0.000345358
+xcore.pgbit_1/inv_2/a                  1.11413
+xcore.pgbit_2/inv_2/a                  1.11413
+xcore.pgbit_2/inv_0/y                  1.32849
+xcore.sumbit_0/inv_1/a                 1.19993
+xcore.pgbit_0/inv_1/y                 0.589637
+s2                                     1.80024
+xcore.carry4_0/nand4_1/c               1.16292
+xcore.pgbit_3/g                   -0.000398813
+xcore.pgbit_3/pn                  -0.000346492
+xcore.sumbit_2/c                  -5.48855e-05
+s3                                     1.80025
+xcore.sumbit_1/c                  -1.04947e-05
+xcore.sumbit_3/inv_0/y                0.632304
+xcore.pgbit_3/inv_1/y                 0.589637
+s1                                     1.80021
+xcore.sumbit_2/inv_0/y                0.632315
+xcore.carry4_0/nand4_3/c               1.36707
+xcore.pgbit_2/inv_1/y                 0.589637
+xcore.carry4_0/nand3_1/b               1.02541
+xcore.sumbit_1/inv_0/y                0.632326
+xcore.pgbit_0/inv_2/a                  1.11413
+xcore.carry4_0/inv_0/y                0.998723
+xcore.sumbit_0/inv_0/y                0.632318
+xcore.sumbit_2/inv_1/a                 1.19992
+s0                                     1.80025
+xcore.xpgbit_0.inv_0/y            -0.000607758
+xcore.xpgbit_0.inv_2/a                 1.80011
+xcore.xpgbit_0.inv_1/y                 1.80037
+xcore.xpgbit_1.inv_0/y            -0.000607632
+xcore.xpgbit_1.inv_2/a                 1.80011
+xcore.xpgbit_1.inv_1/y                 1.80038
+xcore.xpgbit_2.inv_0/y             -0.00060768
+xcore.xpgbit_2.inv_2/a                 1.80011
+xcore.xpgbit_2.inv_1/y                 1.80037
+xcore.xpgbit_3.inv_0/y            -0.000607698
+xcore.xpgbit_3.inv_2/a                 1.80011
+xcore.xpgbit_3.inv_1/y                 1.80037
+xcore.xcarry4_0.nand3_1/c              1.79995
+xcore.xcarry4_0.nand4_3/d              1.79995
+xcore.xcarry4_0.nand4_1/b              1.79999
+xcore.xcarry4_0.nand4_3/y          -5.2454e-05
+xcore.xcarry4_0.inv_0/a            1.25919e-05
+xcore.xcarry4_0.nand4_3/b              1.79998
+xcore.xcarry4_0.nand4_1/d              1.79993
+xcore.xcarry4_0.nand4_1/c              1.79998
+xcore.xcarry4_0.nand4_3/c              1.79998
+xcore.xcarry4_0.nand3_1/b              1.80001
+xcore.xcarry4_0.inv_0/y                1.80011
+xcore.xcarry4_0.nand2_1/b              1.80005
+xcore.xsumbit_0.inv_1/a           -2.31426e-05
+xcore.xsumbit_0.inv_0/y                1.80015
+xcore.xsumbit_1.inv_1/a            0.000120569
+xcore.xsumbit_1.inv_0/y                1.80013
+xcore.xsumbit_2.inv_1/a           -6.67178e-06
+xcore.xsumbit_2.inv_0/y                1.80015
+xcore.xsumbit_3.inv_1/a           -0.000155182
+xcore.xsumbit_3.inv_0/y                1.80017
+xl0.inv_0/y                       -0.000306094
+xl1.inv_0/y                       -0.000307425
+xl2.inv_0/y                       -0.000307036
+xl3.inv_0/y                       -0.000304054
+xlc.inv_0/y                            1.80033
+vc0#branch                        -5.39754e-08
+vb3#branch                         6.12937e-08
+vb2#branch                         5.49339e-08
+vb1#branch                         5.42012e-08
+vb0#branch                         5.92346e-08
+va3#branch                         2.40707e-07
+va2#branch                         2.31507e-07
+va1#branch                         2.27569e-07
+va0#branch                         2.38434e-07
+vdd#branch                         5.65331e-06
+
+
+No. of Data Rows : 14020
+
+  Measurements for Transient Analysis
+
+tphl_s0             =  4.320769e-10 targ=  2.457077e-09 trig=  2.025000e-09
+tphl_s1             =  6.224143e-10 targ=  2.647414e-09 trig=  2.025000e-09
+tphl_s2             =  6.991458e-10 targ=  2.724146e-09 trig=  2.025000e-09
+tphl_s3             =  7.923185e-10 targ=  2.817319e-09 trig=  2.025000e-09
+tplh_c4             =  4.853076e-10 targ=  2.510308e-09 trig=  2.025000e-09
+tplh_s0             =  4.193755e-10 targ=  7.494375e-09 trig=  7.075000e-09
+tplh_s1             =  6.428464e-10 targ=  7.717846e-09 trig=  7.075000e-09
+tplh_s2             =  7.334167e-10 targ=  7.808417e-09 trig=  7.075000e-09
+tplh_s3             =  8.272991e-10 targ=  7.902299e-09 trig=  7.075000e-09
+tphl_c4             =  4.859016e-10 targ=  7.560902e-09 trig=  7.075000e-09
+tpd_rise_c0         =  7.92319e-10
+tpd_fall_c0         =  8.27299e-10
+tpd_max             =  8.27299e-10
+
+Warning from checkvalid: vector tphl_s3 is not available or has zero length.
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Checking parameters for BSIM 3.2 model nfet
+Warning: Ps = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model nfet
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model nfet
+Warning: Ps = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model pfet
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vdd                                        1.8
+a0                                         1.8
+a1                                         1.8
+a2                                         1.8
+a3                                         1.8
+b0                                           0
+b1                                           0
+b2                                           0
+b3                                           0
+c0                                           0
+xcore.inv_1/a                              1.8
+xcore.inv_1/y                      2.58228e-08
+c4                                   7.215e-09
+c4n                                        1.8
+xcore.pgbit_2/p                            1.8
+xcore.carry4_0/nand4_3/y                     0
+xcore.pgbit_0/pn                   7.21499e-09
+xcore.pgbit_0/gn                           1.8
+xcore.pgbit_3/gn                           1.8
+xcore.pgbit_1/inv_0/y                        0
+xcore.pgbit_1/pn                   7.21499e-09
+xcore.pgbit_0/p                            1.8
+xcore.carry4_0/nand2_1/b                     0
+xcore.carry4_0/inv_0/a                       0
+xcore.pgbit_1/p                            1.8
+xcore.pgbit_1/g                    7.21499e-09
+xcore.pgbit_3/inv_0/y                        0
+xcore.pgbit_3/inv_2/a                        0
+xcore.carry4_0/nand4_1/d                     0
+xcore.carry4_0/nand4_3/b                     0
+xcore.sumbit_1/inv_1/a                       0
+xcore.pgbit_3/p                            1.8
+xcore.carry4_0/nand3_1/c                     0
+xcore.pgbit_1/inv_1/y                        0
+xcore.carry4_0/nand4_1/b                     0
+xcore.carry4_0/nand4_3/d                     0
+xcore.sumbit_3/inv_1/a                       0
+xcore.pgbit_0/g                    7.21499e-09
+xcore.pgbit_2/gn                           1.8
+xcore.sumbit_3/c                   5.34366e-08
+xcore.pgbit_1/gn                           1.8
+xcore.pgbit_0/inv_0/y                        0
+xcore.pgbit_2/g                    7.21499e-09
+xcore.pgbit_2/pn                   7.21499e-09
+xcore.pgbit_1/inv_2/a                        0
+xcore.pgbit_2/inv_2/a                        0
+xcore.pgbit_2/inv_0/y                        0
+xcore.sumbit_0/inv_1/a                       0
+xcore.pgbit_0/inv_1/y                        0
+s2                                         1.8
+xcore.carry4_0/nand4_1/c                     0
+xcore.pgbit_3/g                    7.21499e-09
+xcore.pgbit_3/pn                   7.21499e-09
+xcore.sumbit_2/c                   4.38172e-08
+s3                                         1.8
+xcore.sumbit_1/c                   3.42738e-08
+xcore.sumbit_3/inv_0/y                       0
+xcore.pgbit_3/inv_1/y                        0
+s1                                         1.8
+xcore.sumbit_2/inv_0/y                       0
+xcore.carry4_0/nand4_3/c                     0
+xcore.pgbit_2/inv_1/y                        0
+xcore.carry4_0/nand3_1/b                     0
+xcore.sumbit_1/inv_0/y                       0
+xcore.pgbit_0/inv_2/a                        0
+xcore.carry4_0/inv_0/y                       0
+xcore.sumbit_0/inv_0/y                       0
+xcore.sumbit_2/inv_1/a                       0
+s0                                         1.8
+xcore.xpgbit_0.inv_0/y             2.06267e-08
+xcore.xpgbit_0.inv_2/a                     1.8
+xcore.xpgbit_0.inv_1/y                     1.8
+xcore.xpgbit_1.inv_0/y             2.06267e-08
+xcore.xpgbit_1.inv_2/a                     1.8
+xcore.xpgbit_1.inv_1/y                     1.8
+xcore.xpgbit_2.inv_0/y             2.06267e-08
+xcore.xpgbit_2.inv_2/a                     1.8
+xcore.xpgbit_2.inv_1/y                     1.8
+xcore.xpgbit_3.inv_0/y             2.06267e-08
+xcore.xpgbit_3.inv_2/a                     1.8
+xcore.xpgbit_3.inv_1/y                     1.8
+xcore.xcarry4_0.nand3_1/c                  1.8
+xcore.xcarry4_0.nand4_3/d                  1.8
+xcore.xcarry4_0.nand4_1/b                  1.8
+xcore.xcarry4_0.nand4_3/y          3.34117e-08
+xcore.xcarry4_0.inv_0/a            3.34117e-08
+xcore.xcarry4_0.nand4_3/b                  1.8
+xcore.xcarry4_0.nand4_1/d                  1.8
+xcore.xcarry4_0.nand4_1/c                  1.8
+xcore.xcarry4_0.nand4_3/c                  1.8
+xcore.xcarry4_0.nand3_1/b                  1.8
+xcore.xcarry4_0.inv_0/y                    1.8
+xcore.xcarry4_0.nand2_1/b                  1.8
+xcore.xsumbit_0.inv_1/a            4.16979e-08
+xcore.xsumbit_0.inv_0/y                    1.8
+xcore.xsumbit_1.inv_1/a             5.0149e-08
+xcore.xsumbit_1.inv_0/y                    1.8
+xcore.xsumbit_2.inv_1/a            5.96923e-08
+xcore.xsumbit_2.inv_0/y                    1.8
+xcore.xsumbit_3.inv_1/a            6.93118e-08
+xcore.xsumbit_3.inv_0/y                    1.8
+xl0.inv_0/y                        7.11609e-09
+xl1.inv_0/y                        7.11609e-09
+xl2.inv_0/y                        7.11609e-09
+xl3.inv_0/y                        7.11609e-09
+xlc.inv_0/y                                1.8
+vc0#branch                                   0
+vb3#branch                                   0
+vb2#branch                                   0
+vb1#branch                                   0
+vb0#branch                                   0
+va3#branch                        -3.47216e-11
+va2#branch                        -3.47216e-11
+va1#branch                        -3.47216e-11
+va0#branch                        -3.47216e-11
+vdd#branch                        -1.53241e-09
+
+
+No. of Data Rows : 14020
+
+  Measurements for Transient Analysis
+
+tphl_s0             =  4.323543e-10 targ=  2.457354e-09 trig=  2.025000e-09
+tphl_s1             =  6.226673e-10 targ=  2.647667e-09 trig=  2.025000e-09
+tphl_s2             =  6.997239e-10 targ=  2.724724e-09 trig=  2.025000e-09
+tphl_s3             =  7.935051e-10 targ=  2.818505e-09 trig=  2.025000e-09
+tplh_c4             =  4.855132e-10 targ=  2.510513e-09 trig=  2.025000e-09
+tplh_s0             =  4.193755e-10 targ=  7.494375e-09 trig=  7.075000e-09
+tplh_s1             =  6.428464e-10 targ=  7.717846e-09 trig=  7.075000e-09
+tplh_s2             =  7.334166e-10 targ=  7.808417e-09 trig=  7.075000e-09
+tplh_s3             =  8.272987e-10 targ=  7.902299e-09 trig=  7.075000e-09
+tphl_c4             =  4.859015e-10 targ=  7.560902e-09 trig=  7.075000e-09
+Netlist line no. 38:
+insertnumber: fails.
+  s = ".meas tran tpd_rise_c0 param=    7.923185492376368e-10   " u="  7.935051038183379e-10  " id=0
+tpd_rise_c0         =   failed
+Netlist line no. 39:
+insertnumber: fails.
+  s = ".meas tran tpd_fall_c0 param=    8.272990973747851e-10   " u="  8.272986947978312e-10  " id=0
+tpd_fall_c0         =   failed
+Netlist line no. 40:
+insertnumber: fails.
+  s = ".meas tran tpd_max param=    8.272990973747851e-10   " u="  8.272990973747851e-10  " id=0
+tpd_max             =   failed
+
+
+Total analysis time (seconds) = 23.13
+
+Total elapsed time (seconds) = 23.322 
+
+Total DRAM available = 5925.625 MB.
+DRAM currently available = 4231.246 MB.
+Maximum ngspice program size =   55.809 MB.
+Current ngspice program size =   39.965 MB.
+
+Shared ngspice pages =   11.605 MB.
+Text (code) pages =    6.156 MB.
+Stack = 0 bytes.
+Library pages =   36.547 MB.
+

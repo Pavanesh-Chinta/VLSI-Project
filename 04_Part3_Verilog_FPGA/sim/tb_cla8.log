@@ -1,0 +1,7 @@
+VCD info: dumpfile tb_cla8.vcd opened for output.
+Test 1 exhaustive combinational (262144 vectors): errors so far = 0
+Test 2 directed registered vectors done: errors so far = 0
+Test 3 random registered vectors done
+Registered vectors applied = 2010, total errors = 0
+RESULT: PASS
+../tb_cla8.v:134: $finish called at 302346000 (1ps)

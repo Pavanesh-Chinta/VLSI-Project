@@ -1,0 +1,357 @@
+% Chinta Pavanesh, 2025102080 -- VLSI Design course project report (Monsoon 2026, IIIT Hyderabad)
+% Every number below is taken from a log/output file listed in sources.md.
+\documentclass[conference,10pt]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx,booktabs,amsmath,xcolor,listings,multicol,tikz,url}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage{placeins}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{../../Figures/}}
+\newcommand{\TODO}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}
+% \plotspace[width=width]{file}{height}: include the figure if the file exists, else a labelled empty box.
+\newcommand{\plotspace}[3][width=\columnwidth]{%
+  \IfFileExists{../../Figures/#2}{\includegraphics[#1]{#2}}{%
+    \setlength{\fboxsep}{2pt}\fbox{\parbox[c][#3][c]{0.44\columnwidth}{\centering\scriptsize
+    \textcolor{red}{PLACEHOLDER}\\\url{Figures/#2}}}}}
+\lstset{basicstyle=\ttfamily\scriptsize,breaklines=true,columns=fullflexible,frame=single,
+  keepspaces=true,showstringspaces=false}
+\newcommand{\lam}{\ensuremath{\lambda}}
+\setlength{\textfloatsep}{6pt plus 2pt}
+\setlength{\floatsep}{5pt plus 2pt}
+
+\begin{document}
+\title{Registered 4-bit CLA and SIMD-Reconfigurable 8-bit Adder in 180\,nm CMOS: Design, Layout, Post-Layout Analysis and FPGA Validation}
+\author{\IEEEauthorblockN{Chinta Pavanesh (Roll No. 2025102080)}
+\IEEEauthorblockA{VLSI Design Course Project, Monsoon 2026, IIIT Hyderabad}}
+\maketitle
+
+\begin{abstract}
+A registered static-CMOS 4-bit carry look-ahead adder (\texttt{cla4\_reg}, 490 transistors) and an 8-bit SIMD-reconfigurable adder (\texttt{cla8\_simd}) were designed in the given 180\,nm models, laid out in Magic (SCN6M\_DEEP, $\lambda=0.09\,\mu$m), checked by DRC/LVS, and simulated in ngspice before and after extraction. Post-layout $t_{pd,max}=827.3$\,ps and 0-error operation at $T_{clk}=1.460$\,ns (684.9\,MHz) are obtained for Part~I; the SIMD gate costs $+50.61$\,ps ($+3.89\%$) delay and $+2.79\%$ power in Part~II. Both designs are verified in Verilog (iverilog) and mapped to the Boolean Board (XC7S50). All source files (SPICE netlists, testbenches, Magic layouts, Verilog and FPGA files) are at \url{https://github.com/Pavanesh-Chinta/VLSI-Project}.
+\end{abstract}
+
+%=====================================================================
+\section{Part I: Registered 4-bit CLA}
+\subsection{Q1. Proposed structure}
+Fig.~\ref{fig:arch} follows handout Fig.~1: 9 input DFFs ($a,b,c_{in}$), a combinational core (\texttt{cla4\_core}: $c_{in}$ buffer, 4$\times$\texttt{pgbit}, \texttt{carry4}, 4$\times$\texttt{sumbit}), 5 output DFFs and 4 load inverters \texttt{loadinv} ($W_p/W_n=20\lam{}/10\lam{}$, $L=2\lam{}$). Carries $C_1..C_3$ are fully expanded two-level NAND--NAND; $\overline{C_4}=\mathrm{AOI21}(P_{3:0},c_0,G_{3:0})$. XORs ($p_i$, $S_i$) are TG multiplexers restored by inverters. Static CMOS was chosen for robustness; the output appears one cycle after capture (2-cycle latency from input apply).
+
+\textit{Theory.} With $p_i=a_i\oplus b_i$ and $g_i=a_ib_i$, the recursion $c_{i+1}=g_i+p_ic_i$ is expanded so that every carry is a two-level sum of products of $p$, $g$ and $c_0$ only (e.g.\ $C_2=g_1+p_1g_0+p_1p_0c_0$). A ripple adder needs $n$ carry stages in series; the look-ahead network evaluates all carries in parallel in two gate levels (NAND--NAND here), at the cost of wider fan-in gates, so its delay grows much more slowly with $n$.
+
+\textit{Why registered, and one clock cycle.} Handout Fig.~1(iii) requires the inputs to be valid before a rising edge and the result to be present at the next rising edge, so the adder sits between two register banks and its whole combinational delay must fit in one period. At edge $k$ the 9 input DFFs capture $a$, $b$, $c_{in}$; during the following period the values flow through pgbit ($p_i$, $g_i$), carry4 ($C_1$--$C_3$, $\overline{C_4}$) and sumbit ($S_i$); at edge $k{+}1$ the 5 output DFFs capture $S_{3:0}$ and $C_4$. The two register banks are the only pipeline boundaries, so the latency is one cycle from capture (two from the moment a vector is applied half a cycle earlier, as in the testbenches) and the throughput is one addition per cycle.
+
+\textit{Logic style.} Static CMOS gives full-swing outputs, no precharge phase and no charge-sharing problems, which suits a clocked datapath that must work at any frequency up to $f_{max}$. The XORs are built as TG multiplexers ($b$ selects $a$ or $\bar a$) followed by restoring inverters: this needs fewer transistors than a static CMOS XOR and the inverters restore the level lost through the pass devices. In general the price of TG logic is that both polarities of the select signal are needed and the TG adds series resistance, which is why every TG output in this design is buffered.
+
+\begin{figure}[!t]\centering
+\begin{tikzpicture}[font=\scriptsize,node distance=3mm,b/.style={draw,rounded corners=1pt,minimum height=6mm,align=center}]
+\node[b,fill=blue!10](din){9$\times$DFF\\$a_{3:0},b_{3:0},c_{in}$};
+\node[b,fill=orange!20,right=of din](pg){4$\times$pgbit\\$p_i,g_i$};
+\node[b,fill=orange!30,right=of pg](cy){carry4\\$C_1..C_3,\overline{C_4}$};
+\node[b,fill=orange!20,right=of cy](sb){4$\times$sumbit\\$S_i=p_i\oplus C_i$};
+\node[b,fill=blue!10,right=of sb](dout){5$\times$DFF\\+4 loadinv};
+\draw[-{Latex}](din)--(pg); \draw[-{Latex}](pg)--(cy); \draw[-{Latex}](cy)--(sb); \draw[-{Latex}](sb)--(dout);
+\draw[dashed] ([xshift=-1mm,yshift=-1mm]pg.south west) rectangle ([xshift=1mm,yshift=4mm]sb.north east);
+\node[above=0mm of cy,yshift=3.5mm]{\texttt{cla4\_core} (202 T)};
+\node[below=2mm of cy]{clk to all 14 DFFs (\texttt{cla4\_reg}, 490 T)};
+\end{tikzpicture}
+\caption{Architecture of \texttt{cla4\_reg} (hierarchy from \texttt{cells.sp}).}\label{fig:arch}
+\end{figure}
+
+\subsection{Q2. Topology and sizing}
+Table~\ref{tab:size} lists every block ($L=0.18\,\mu$m for all devices; widths from \texttt{cells.sp}; device counts from the Netgen reports \texttt{comp\_*.out}).
+\textit{Sizing logic.} The reference inverter is $W_n/W_p=0.9/1.8\,\mu$m ($10\lambda/20\lambda$), with the PMOS twice as wide to give roughly equal rise and fall drive. In series stacks each device is widened so that the stack drives like the reference inverter: nand2/3/4 use $W_n=1.8/2.7/3.6\,\mu$m for 2/3/4 series NMOS, and the aoi21 uses $W_p=3.6\,\mu$m for its two-high PMOS stack. Gates on the carry path and the final stages that drive wiring or the load inverter are wider still (carry4 up to $7.2\,\mu$m, $c_{in}$ buffer $3.6/7.2\,\mu$m, sum output inverter $1.8/3.6\,\mu$m). The DFF keepers ($0.45/0.9\,\mu$m inverters and $0.45\,\mu$m TGs) are deliberately weak so that the input TG can overwrite the stored node.
+
+\textit{Device count.} From \texttt{cells.sp}: \texttt{cla4\_core} $=4\times18$ (pgbit) $+\,92$ (carry4) $+\,4\times8$ (sumbit) $+\,6$ (two $c_{in}$ buffer inverters and the $C_4$ inverter) $=72+92+32+6=202$; \texttt{cla4\_reg} $=14\times20$ (DFF) $+\,202+4\times2$ (loadinv) $=280+202+8=490$, matching the LVS device counts.
+\begin{table}[!t]\centering\caption{Block topology, sizing ($W_n/W_p$ in $\mu$m) and transistor count}\label{tab:size}
+\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llrr@{}}\toprule
+Block & Topology & $W_n/W_p$ & T\\\midrule
+inv & static & 0.9/1.8 & 2\\
+nand2 / nand3 / nand4 & static, series N & 1.8, 2.7, 3.6 / 1.8 & 4/6/8\\
+aoi21 & $\overline{ab+c}$ & 1.8/3.6 & 6\\
+tg / tgmux & transmission gate / 2:1 TG mux & 0.9/1.8 & 2/4\\
+pgbit & TG-XOR+2 inv; nand2+inv ($g$) & cells.sp & 18\\
+sumbit & inv+TG-XNOR+inv & cells.sp & 8\\
+dff & master--slave TG, keepers 0.45/0.9 & 0.9/1.8 & 20\\
+carry4 & NAND--NAND, AOI21 $\overline{C_4}$ & $\le$7.2/3.6 & 92\\
+cla4\_core & buf+4 pg+carry4+4 sum & -- & 202\\
+cla4\_reg & 14 dff + core + 4 loadinv & -- & 490\\\bottomrule
+\end{tabular}\end{table}
+
+\subsection{Q3. Block-level simulation}
+\begin{table}[!t]\centering\caption{Block-level ngspice checks (errtot = summed $|V-V_{ideal}|$ at sample points)}\label{tab:block}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llll@{}}\toprule
+Block (testbench) & Metric & Schematic & Post-layout\\\midrule
+pgbit (\texttt{tb\_pgbit}) & errtot, 8 vectors & 3.176e-4\,V & 3.109e-4\,V\\
+sumbit (\texttt{tb\_sumbit}) & errtot, 8 vectors & 2.060e-7\,V & 1.785e-7\,V\\
+carry4 (\texttt{tb\_carry4}) & errtot & 6.178e-3\,V & 5.950e-3\,V\\
+cla4\_core (exhaustive) & maxerr, 512 vectors & 0\,V & 3.10e-11\,V\\
+nor2 (Part II gate) & errtot & 2.592e-4\,V & 2.555e-4\,V\\\bottomrule
+\end{tabular}\end{table}
+All blocks are functionally correct (Table~\ref{tab:block}, Fig.~\ref{fig:blk}); errors are at the $\mu$V--mV level, far below the 0.9\,V logic threshold.
+\textit{What the metrics mean.} Each block testbench applies a sequence of input vectors (pgbit and sumbit: 8 transitions covering all input combinations; carry4: a directed set of $p$/$g$/$c_0$ patterns) and, at a sample point late in each vector slot, adds $|V_{out}-V_{ideal}|$ over all outputs; this sum is errtot. For \texttt{cla4\_core} all $2^9=512$ $(A,B,c_{in})$ combinations are applied and maxerr is the largest single deviation. A logic error would add about 1.8\,V, so values of $10^{-11}$--$10^{-3}$\,V show that every output settled to the correct rail. Fig.~\ref{fig:blk} shows the same runs: each trace is offset by 2\,V, inputs at the bottom and outputs above, so each output can be checked against the input pattern directly below it.
+\begin{figure*}[!t]\centering
+\plotspace[width=0.245\textwidth]{part1/P1_Q3_ngspice_pgbit_pex.png}{2.5cm}\hfill
+\plotspace[width=0.245\textwidth]{part1/P1_Q3_ngspice_sumbit_pex.png}{2.5cm}\hfill
+\plotspace[width=0.245\textwidth]{part1/P1_Q3_ngspice_carry4_pex.png}{2.5cm}\hfill
+\plotspace[width=0.245\textwidth]{part2/P2_Q2_ngspice_nor2_pex.png}{2.5cm}
+\caption{ngspice plot windows of the post-layout block testbenches (traces offset by 2\,V). Left to right: pgbit ($a$, $b$, $p$, $\bar p$, $g$, $\bar g$), sumbit ($p$, $\bar p$, $c$, $s$), carry4 ($c_0$, $p_0$, $g_0$, $C_1$, $C_2$, $C_3$, $\overline{C_4}$), and the Part~II nor2 gate ($a$, $b$, $y$). errtot values equal Table~\ref{tab:block}.}\label{fig:blk}
+\end{figure*}
+
+\subsection{Q4. DFF setup, hold and clock-to-Q}
+\textit{Theory.} The DFF is a master--slave pair of TG latches: the master is transparent while clk is low, and the slave copies it on the rising edge, with weak feedback keepers holding each stored node. Setup (hold) time is the smallest time $D$ may change before (after) the clock edge and still be captured correctly; $t_{cq}$ is the clock-to-output delay. Because $D$ and clk travel through different internal paths (clk passes two inverters before the TGs switch), the effective sampling instant is offset from the external clock edge, so a measured setup or hold time can be negative.
+Criterion: a trial passes if $Q$ is captured rail-to-rail and $t_{cq}\le1.10\,t_{cq,nom}$; the data offset is bisected with 1\,ps resolution. Table~\ref{tab:dff}, Fig.~\ref{fig:dff}. An earlier estimate of about 60\,ps was read visually from the knee of a coarse sweep; it was replaced by this 1\,ps bisection against an explicit criterion, so only the measured values are reported.
+\textit{Phase by phase.} While clk is low, the master TG is on and node $m$ follows $D$; the slave TG is off and the slave keeper holds $Q$. On the rising edge the master TG turns off and its keeper closes the loop, freezing the value sampled at the edge, while the slave TG turns on and passes it to $Q$ through the output inverter. Setup is therefore the time the master needs to settle before its input TG closes, hold is how long $D$ must stay so that the closing TG does not pass the new value, and $t_{cq}$ is the slave path delay.
+
+\textit{Worked bisection.} The data edge is moved towards the clock edge in 1\,ps steps until $t_{cq}$ exceeds $1.10\,t_{cq,nom}$. Post-layout, $1.10\times295.89=325.48$\,ps; at the setup limit (+2\,ps) $t_{cq}=324.91$\,ps and at the hold limit ($-2$\,ps) $t_{cq}=319.80$\,ps, both below 325.48\,ps. Schematic: $1.10\times185.18=203.70$\,ps against 203.25\,ps (setup, $-9$\,ps) and 203.67\,ps (hold, +8\,ps). Post-layout $t_{cq,LH}$ is $295.89/185.18=1.598$, i.e.\ about 60\% larger than in the schematic, which is expected from the extracted diffusion and wiring capacitance on the internal clock and storage nodes; the setup+hold window stays within a few ps in both cases.
+\begin{table}[!t]\centering\caption{DFF timing (load: loadinv)}\label{tab:dff}
+\footnotesize\begin{tabular}{@{}lrr@{}}\toprule
+Quantity & Schematic & Post-layout\\\midrule
+$t_{cq,LH}$ / $t_{cq,HL}$ (ps) & 185.2 / 184.5 & 295.9 / 242.4\\
+$t_{setup}$ (ps) & $-9$ & $+2$\\
+$t_{hold}$ (ps) & $+8$ & $-2$\\
+$t_{cq}$ at the limit (ps) & 203.3 / 203.7 & 324.9 / 319.8\\\bottomrule
+\end{tabular}\end{table}
+\begin{figure*}[!t]\centering
+\plotspace[width=0.325\textwidth]{part1/P1_Q4_ngspice_dff_nominal_pex.png}{3cm}\hfill
+\plotspace[width=0.325\textwidth]{part1/P1_Q4_ngspice_dff_setup_pex.png}{3cm}\hfill
+\plotspace[width=0.325\textwidth]{part1/P1_Q4_ngspice_dff_hold_pex.png}{3cm}
+\caption{ngspice plot windows, post-layout DFF (traces offset: clk, $d$+2\,V, $q$+4\,V). Left: nominal ($t_{cq,LH}=295.9$\,ps). Middle: setup limit, $D\!\uparrow$ 2\,ps before clk ($t_{cq}=324.9$\,ps). Right: hold limit, $D\!\downarrow$ 2\,ps before clk ($t_{cq}=319.8$\,ps).}\label{fig:dff}\end{figure*}
+
+\subsection{Q5. Block layouts, DRC and LVS}
+All 14 Part~I cells use one 104\lam{} row (Fig.~\ref{fig:leaf}). Magic DRC reports 0 errors for every cell and Netgen reports ``Circuits match uniquely'' for every cell (Table~\ref{tab:drc}).
+\begin{figure*}[!t]\centering
+\includegraphics[width=0.245\textwidth]{part1/P1_stick_inv.png}\hfill
+\includegraphics[width=0.245\textwidth]{part1/P1_stick_nand2.png}\hfill
+\includegraphics[width=0.245\textwidth]{part1/P1_stick_nand3.png}\hfill
+\includegraphics[width=0.245\textwidth]{part1/P1_stick_nand4.png}\\[1mm]
+\includegraphics[width=0.245\textwidth]{part1/P1_stick_aoi21.png}\hspace{1mm}
+\includegraphics[width=0.245\textwidth]{part1/P1_stick_tg.png}\hspace{1mm}
+\includegraphics[width=0.245\textwidth]{part1/P1_stick_tgmux.png}
+\caption{Stick diagrams of the Part~I basic gates (Euler-path ordering, $104\lambda$ cell height). Row 1: inv, nand2, nand3, nand4. Row 2: aoi21, tg, tgmux.}\label{fig:stick}
+\end{figure*}
+\textit{Methodology.} Before drawing, each basic gate was planned as a stick diagram (Fig.~\ref{fig:stick}) with an Euler path so that the PMOS and NMOS diffusions run unbroken. Every cell is drawn on one $104\lambda$ row with VDD (top) and GND (bottom) rails in metal1 that abut between neighbours, an n-well over the PMOS half with substrate and well taps, and PMOS above NMOS so that cells can be placed side by side without extra spacing. Devices wider than $40\lambda$ are folded into parallel fingers. DRC checks the drawn geometry against the SCN6M\_DEEP rules; extraction (PEX) turns the layout into a netlist with device sizes, diffusion areas and parasitic capacitances; LVS (Netgen) compares that netlist with \texttt{cells.sp}. ``Circuits match uniquely'' proves that the transistors and their connections are the same as the schematic, with no ambiguous permutations; it does not prove timing, signal integrity or that the schematic itself is correct, which is why the extracted netlists are simulated again.
+\begin{figure*}[!t]\centering
+\plotspace[width=0.245\textwidth,trim=0 45 68 0,clip]{part1/P1_inv_magic.png}{2.5cm}\hfill
+\plotspace[width=0.245\textwidth,trim=0 45 68 0,clip]{part1/P1_nand2_magic.png}{2.5cm}\hfill
+\plotspace[width=0.245\textwidth,trim=0 45 68 0,clip]{part1/P1_nand3_magic.png}{2.5cm}\hfill
+\plotspace[width=0.245\textwidth,trim=0 45 68 0,clip]{part1/P1_nand4_magic.png}{2.5cm}\\[1mm]
+\plotspace[width=0.245\textwidth,trim=0 45 68 0,clip]{part1/P1_aoi21_magic.png}{2.5cm}\hfill
+\plotspace[width=0.245\textwidth,trim=0 45 68 0,clip]{part1/P1_tg_magic.png}{2.5cm}\hfill
+\plotspace[width=0.245\textwidth,trim=0 45 68 0,clip]{part1/P1_tgmux_magic.png}{2.5cm}\hfill
+\plotspace[width=0.245\textwidth,trim=0 45 68 0,clip]{part1/P1_loadinv_magic.png}{2.5cm}\\[1mm]
+\plotspace[width=0.245\textwidth]{part1/P1_pgbit_magic_crop.png}{2.5cm}\hfill
+\plotspace[width=0.245\textwidth,trim=0 45 68 0,clip]{part1/P1_sumbit_magic.png}{2.5cm}\hfill
+\plotspace[width=0.245\textwidth]{part1/P1_dff_magic_crop.png}{2.5cm}\hfill
+\plotspace[width=0.245\textwidth]{part1/P1_carry4_magic_crop.png}{2.5cm}\\[1mm]
+\caption{Magic (WSLg) screenshots of the final Part~I cells, all DRC=0. Row 1: inv, nand2, nand3, nand4. Row 2: aoi21, tg, tgmux, loadinv. Row 3: pgbit, sumbit, dff (with name/roll text), carry4.}\label{fig:leaf}
+\end{figure*}
+\begin{table}[!t]\centering\caption{Cell size, DRC and LVS (Magic \texttt{drc count}, Netgen)}\label{tab:drc}
+\footnotesize\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lrrcc@{}}\toprule
+Cell & $W\times H$ ($\lambda$) & Devices & DRC & LVS\\\midrule
+inv, loadinv & 40$\times$104 & 2 & 0 & match\\
+nand2 / nand3 / nand4 & 60/78/96$\times$104 & 4/6/8 & 0 & match\\
+aoi21 & 80$\times$104 & 6 & 0 & match\\
+tg / tgmux & 44/64$\times$104 & 2/4 & 0 & match\\
+pgbit / sumbit & 324/144$\times$104 & 18/8 & 0 & match\\
+dff & 416$\times$104 & 20 & 0 & match\\
+carry4 & 1212$\times$104 & 92 & 0 & match\\
+cla4\_core & 3204$\times$334 & 202 & 0 & match\\
+cla4\_reg & 9188$\times$544 & 490 & 0 & match\\
+nor2 (Part II) & 96$\times$104 & 4 & 0 & match\\
+cla8\_base / cla8\_simd & 6408$\times$354 / 6504$\times$364 & 404/408 & 0 & match\\\bottomrule
+\end{tabular}\end{table}
+
+\subsection{Q6. Full-circuit functional verification}
+The registered adder is driven with 20 vectors at $T_{clk}=4$\,ns; post-layout errtot $=2.97\times10^{-10}$\,V (0 bit errors) and schematic errtot $=0$ (\texttt{cla4\_tb\_step6\_*.log}). Fig.~\ref{fig:func}.
+Each of the 20 vectors is applied at $(k+0.5)T_{clk}$, captured by the input DFFs at $(k+1)T_{clk}$, and its result is captured by the output DFFs one cycle later and checked just before $(k+3)T_{clk}$. The testbench rebuilds the 5-bit output word from the registered outputs and compares it with the expected sum; errtot is the summed difference over all 20 checks. A single wrong bit would contribute at least 1 (one LSB of the word), so $2.97\times10^{-10}$ means every vector is correct and every output is at its rail.
+\begin{figure}[!t]\centering\plotspace[width=0.95\columnwidth]{part1/P1_Q6_ngspice_cla4_reg_functional_pex.png}{2.5cm}
+\caption{ngspice plot window, post-layout \texttt{cla4\_reg}, $T_{clk}=4$\,ns, 20 vectors (\texttt{cla4\_tb\_step6\_pex.cir}; traces offset by 2\,V: clk, cin, sq0..sq3, coq). Registered outputs change one cycle after capture; errtot $=2.97\times10^{-10}$\,V.}\label{fig:func}\end{figure}
+
+\subsection{Q7. Floor plan and pitches}
+Fig.~\ref{fig:fp}: a single standard-cell row of height 104\lam{} (vertical pitch, VDD/GND rails shared). Horizontal pitches: DFF 416\lam{}; output slice dff+loadinv 456\lam{}; core bit slice pgbit+sumbit 468\lam{}; carry4 gate pitches 60/78/96/80\lam{} (nand2/3/4, aoi21). Routing (M3/M4) occupies the area above the row up to 544\lam{}.
+The design is bit-sliced: each bit position (pgbit + sumbit, 468\lam{}) is a repeated slice, and the carry4 block and registers are placed in the same row. The vertical pitch is the cell height, set by the rail widths, the n-well and the tallest stacked devices; the horizontal pitch of a slice is the sum of its cells' widths, set by the number of devices in series (contacts and poly pitch) and the folding. A regular slice keeps the $p_i$ and carry wiring short and repeated, so all four bits see similar parasitics.
+\begin{figure*}[!t]\centering
+\plotspace[width=0.49\textwidth]{part1/P1_cla4_reg_floorplan_annotated.png}{5cm}\hfill
+\begin{minipage}[b]{0.49\textwidth}\centering
+\plotspace[width=\textwidth]{part1/P1_cla4_core_magic_crop.png}{2cm}\\[1mm]
+\plotspace[width=\textwidth]{part1/P1_cla4_reg_magic_zoom_core_crop.png}{2cm}\end{minipage}
+\caption{Left: floor plan of \texttt{cla4\_reg}, \texttt{cla4\_core} and \texttt{carry4} drawn from the instance boxes in the .mag files, with pitches in $\lambda$. Right: Magic screenshots of \texttt{cla4\_core} (3204$\times$334\lam{}) and \texttt{cla4\_reg} zoomed on the core and name text (full 9188$\times$544\lam{} view: \url{Figures/part1/P1_cla4_reg_magic.png}).}\label{fig:fp}
+\end{figure*}
+
+\subsection{Q8--Q9. Extraction and critical path}
+The full layout was extracted (\texttt{cla4\_reg\_pex.spice}) and all simulations were repeated on extracted netlists. Worst-case vector $A=1111$, $B=0000$, $C_0$ toggling; Table~\ref{tab:crit} lists the slowest outputs, Fig.~\ref{fig:crit}. $t_{pd,max}$ is the larger of the $C_0\!\uparrow$ and $C_0\!\downarrow$ worst outputs (handout step 9): 607.8\,ps (schematic) and 827.3\,ps (post-layout, $S_3\!\uparrow$). A second vector ($B_0$ toggling) gives 665.8\,ps (sch) / 755.6\,ps (PEX) on $C_4\!\downarrow$.
+With $A=1111$, $B=0000$ every $p_i=1$ and every $g_i=0$, so a change of $C_0$ must propagate through every look-ahead term and flips every sum bit ($S$: 1111$\to$0000, $C_4$: 0$\to$1); no other vector exercises a longer chain from $C_0$. Post-layout, the extra delay comes from extracted wiring and diffusion capacitance on the $p_i$ nets and carry nodes, which the schematic netlist does not contain.
+Each delay is measured with \texttt{.meas tran} from the 50\% point (0.9\,V) of the $C_0$ edge to the 50\% point of the output edge; both $C_0$ edges are applied in one run, and the larger of the worst outputs is $t_{pd,max}$. In a ripple adder the delay grows linearly with the number of bits; here $C_1$--$C_3$ are produced in two gate levels, so the sum bits differ mainly by the size of the gates that make their carries ($S_0$ 432.1\,ps to $S_3$ 792.3\,ps for $C_0\!\uparrow$ in \texttt{cla4\_tb\_step9\_pex.log}). The post-layout increases in Table~\ref{tab:crit} are $792.3/607.8=+30.4\%$, $827.3/589.1=+40.4\%$ and $827.3/607.8=+36.1\%$.
+\begin{table}[!t]\centering\caption{Critical path, $A=1111$, $B=0000$ (ps)}\label{tab:crit}
+\footnotesize\begin{tabular}{@{}lrrr@{}}\toprule
+Transition & Sch. & PEX & $\Delta$\\\midrule
+$C_0\!\uparrow\to S_3\!\downarrow$ ($t_{pHL}$) & 607.8 & 792.3 & +30.4\%\\
+$C_0\!\downarrow\to S_3\!\uparrow$ ($t_{pLH}$) & 589.1 & 827.3 & +40.4\%\\
+$C_0\!\uparrow\to C_4\!\uparrow$ & -- & 485.3 & --\\
+$t_{pd,max}$ (both $C_0$ edges) & \textbf{607.8} & \textbf{827.3} & +36.1\%\\\bottomrule
+\end{tabular}\end{table}
+\begin{figure}[!t]\centering\plotspace[width=0.95\columnwidth]{part1/P1_Q9_ngspice_critical_path_pex.png}{5cm}
+\caption{ngspice plot window, post-layout critical path (\texttt{cla4\_tb\_step9\_pex.cir}; traces: $C_0$, $S_0$+2, $S_1$+4, $S_2$+6, $S_3$+8, $C_4$+10\,V). Measurements identical to the original log.}\label{fig:crit}\end{figure}
+
+\subsection{Q10--Q11. $f_{max}$, power and PDP}
+Handout formula, post-layout: $f_{max}=1/(t_{pd,max}+t_{setup}+t_{hold})=1/(827.3+2-2)\,\text{ps}=1208.8$\,MHz. The formula omits the launching flip-flop's $t_{cq}$ (295.9\,ps), so at $T_{clk}=0.8273$\,ns the output registers sample before the sum settles and the run fails (errtot $=122$ in \texttt{cla4\_pex\_formula\_fmax\_slowest.log}). Table~\ref{tab:fmax} therefore reports the clock with 0 errors, $T_{clk}=1.460$\,ns (684.9\,MHz), as the reliable $f_{max}$; $P_{avg}=\frac{V_{DD}}{T}\int I_{VDD}dt$ over the run, PDP $=P_{avg}t_{pd,max}$, EDP $=P_{avg}t_{pd,max}^2$ with $t_{pd,max}$ as defined in Q9 for each column.
+\textit{Assumptions and a worked check.} The handout formula assumes the period only has to cover the combinational delay plus the flip-flop setup and hold windows. Schematic: $1/(607.8-9+8)\,\text{ps}=1/606.8\,\text{ps}=1648.0$\,MHz; post-layout: $1/(827.3+2-2)\,\text{ps}=1208.8$\,MHz. A synchronous path really needs $T_{clk}\ge t_{cq}+t_{pd,max}+t_{setup}$, which post-layout is $295.9+827.3+2=1125.2$\,ps (888.7\,MHz). The 0-error clock of 1.460\,ns is above this bound, so it is consistent with it; it is the shortest period that was shown to work in simulation, not a derived value. Power is the average supply current over the run times $V_{DD}$; PDP is the energy per operation at that delay and EDP additionally penalises slow circuits, so it is the fairer single figure when comparing designs with different speeds.
+\begin{table}[!t]\centering\caption{Schematic vs post-layout, full \texttt{cla4\_reg}}\label{tab:fmax}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Metric & Sch. & PEX & $\Delta$\\\midrule
+$t_{pd,max}$ (ps) & 607.8 & 827.3 & +36.1\%\\
+Formula $f_{max}$ (MHz) & 1648.0 & 1208.8 & fails\\
+0-error clock $T_{clk}$ (ns) / $f$ (MHz) & 0.980 / 1020.4 & 1.460 / 684.9 & $-32.9\%$\\
+$P_{avg}$ at own 0-error clock (mW) & 4.4724 & 4.4691 & $-0.07\%$\\
+PDP at own clock (pJ) & 2.7183 & 3.6973 & +36.0\%\\
+EDP at own clock (zJ$\cdot$s) & 1.6522 & 3.0588 & +85.1\%\\
+$P_{avg}$ at common 1.460\,ns (mW) & 2.9434 & 4.4691 & +51.8\%\\
+PDP at common 1.460\,ns (pJ) & 1.7890 & 3.6973 & +106.7\%\\
+$P_{avg}$ at 4\,ns, Q6 run (mW) & 1.0754 & 1.5995 & +48.7\%\\\bottomrule
+\end{tabular}\end{table}
+At the same clock, post-layout power is about 50\% above schematic. A plausible cause, not confirmed by a separate experiment, is the extracted wiring and diffusion capacitance switched every cycle in the 14 flip-flops and the clock network; the clock toggles every cycle even when data do not.
+
+%=====================================================================
+\section{Part II: SIMD-Reconfigurable 8-bit Adder}
+\subsection{Q1--Q2. Architecture and carry-gating cell}
+\texttt{cla8\_base} chains two \texttt{cla4\_core} blocks directly. \texttt{cla8\_simd} inserts one \texttt{nor2} between them: $C_{in,1}=\mathrm{NOR}(\overline{C_{4,lo}},\textit{SIMD})=C_{4,lo}\cdot\overline{\textit{SIMD}}$, which reuses the core's existing $\overline{C_4}$ output, so no extra inverter is needed (Fig.~\ref{fig:p2arch}). The nor2 ($W_n=1.8$, $W_p=7.2\,\mu$m series PMOS) is laid out in 96$\times$104\lam{} with each 80\lam{} PMOS folded into two 40\lam{} fingers; post-layout $t_{pd}$ of the gate is 69.3\,ps (sch. 64.3\,ps).
+\textit{How the gating works.} Gating the single inter-block carry is enough to split the adder, because CLA1 depends on CLA0 only through $C_{in,1}$; with $C_{in,1}=0$ the two nibbles are two independent 4-bit adders sharing nothing else. The nor2 truth table gives the required behaviour directly:
+\begin{center}\footnotesize\begin{tabular}{cc|c|l}\toprule
+$\overline{C_{4,lo}}$ & SIMD & $C_{in,1}$ & meaning\\\midrule
+1 & 0 & 0 & mode 0, $C_{4,lo}=0$ passed\\
+0 & 0 & 1 & mode 0, $C_{4,lo}=1$ passed\\
+x & 1 & 0 & mode 1, carry blocked\\\bottomrule
+\end{tabular}\end{center}
+A textbook gate would be AND($C_{4,lo}$, $\overline{\textit{SIMD}}$), which needs an inverter on SIMD and is itself a NAND plus an inverter. Because \texttt{cla4\_core} already produces $\overline{C_4}$ from its AOI21, the single nor2 implements the same function with no extra inverter and only one gate on the carry path. Its two PMOS are in series, so each is made 4$\times$ the NMOS width ($W_p=7.2\,\mu$m $=80\lambda$ vs $W_n=1.8\,\mu$m) to keep the rising output comparable to the falling one; the $80\lambda$ devices are folded into two $40\lambda$ fingers to fit the $104\lambda$ row. Stick diagram: Fig.~\ref{fig:stick2}; layouts: Fig.~\ref{fig:p2lay}; DRC/LVS in Table~\ref{tab:drc}.
+\begin{figure}[!t]\centering\includegraphics[width=0.85\columnwidth]{part2/P2_stick_nor2.png}
+\caption{Stick diagram of the nor2 carry-gating cell: two series PMOS, each folded into two $40\lambda$ fingers, and two parallel $20\lambda$ NMOS.}\label{fig:stick2}\end{figure}
+\begin{figure}[!t]\centering
+\begin{tikzpicture}[font=\scriptsize,b/.style={draw,minimum height=7mm,align=center}]
+\node[b,fill=orange!20](lo){CLA0\\cla4\_core};
+\node[b,fill=red!25,right=6mm of lo](g){nor2};
+\node[b,fill=orange!20,right=6mm of g](hi){CLA1\\cla4\_core};
+\draw[-{Latex}](lo)--node[above]{$\overline{C_{4,lo}}$}(g); \draw[-{Latex}](g)--node[above]{$C_{in,1}$}(hi);
+\node[above=3mm of g](s){SIMD\_MODE}; \draw[-{Latex}](s)--(g);
+\node[below=2mm of g,align=center]{baseline: $C_{4,lo}\to C_{in,1}$ wired directly};
+\end{tikzpicture}
+\caption{\texttt{cla8\_simd} (2$\times$cla4\_core + nor2) vs \texttt{cla8\_base}.}\label{fig:p2arch}\end{figure}
+\begin{figure*}[!t]\centering
+\plotspace[width=0.3\textwidth]{part2/P2_nor2_magic_crop.png}{3cm}\hfill
+\begin{minipage}[b]{0.68\textwidth}\centering
+\plotspace[width=\textwidth]{part2/P2_cla8_base_magic_crop.png}{1.8cm}\\
+\plotspace[width=\textwidth]{part2/P2_cla8_simd_magic_crop.png}{1.8cm}\\
+\plotspace[width=\textwidth]{part2/P2_cla8_simd_magic_zoom_nor2_crop.png}{1.8cm}\\
+\plotspace[width=\textwidth]{part2/P2_cla8_floorplan_annotated.png}{2cm}\end{minipage}
+\caption{Left: nor2 gating cell (\texttt{nor2\_id.mag}, with name/roll text). Right: Magic screenshots of \texttt{cla8\_base}, \texttt{cla8\_simd}, \texttt{cla8\_simd} zoomed on the nor2 between the two cores (DRC=0), and the floor plans.}\label{fig:p2lay}
+\end{figure*}
+
+\subsection{Q3--Q4. Post-layout delay, power and EDP}
+\textit{Modes and penalties.} In mode 0 ($\textit{SIMD}=0$) the nor2 output is $C_{4,lo}$, so CLA1 receives CLA0's carry and the circuit is one 8-bit adder. In mode 1 ($\textit{SIMD}=1$) the nor2 output is forced to 0, so the two nibbles add independently. Delay penalty $=(t_{pd,SIMD}-t_{pd,base})/t_{pd,base}$, power penalty $=(P_{SIMD,m0}-P_{base})/P_{base}$ and EDP $=P_{avg}t_{pd}^2$, all from post-layout runs with identical stimulus.
+Note the two delay bases: the delay penalty ($+3.89\%$) uses the rising $C_{in}$ edge of the handout vector, while PDP and EDP use each circuit's worst $S_7$ edge (footnote $c$ of Table~\ref{tab:p2}).
+Delay penalty uses the handout vector ($A=$0xFF, $B=$0x00, $C_{in,0}\,0\to1$, to $S_7$); power is averaged over 10 cycles at $T_{clk}=1.730$\,ns with identical stimulus (\texttt{step4b\_stim.inc}). Table~\ref{tab:p2}, Fig.~\ref{fig:p2wave}. The schematic penalty is $949.13-910.45=38.68$\,ps ($+4.25\%$).
+\textit{Measurement per mode.} In mode 0 the worst case is a carry that starts in CLA0 and ripples through the nor2 into CLA1; the step-3 testbench measures it both from $C_{in,0}$ and from $B_0$ (footnote $a$: the $B_0$ vector, 1675.9\,ps, is slower than the $C_{in}$ vector, 1417.0\,ps, because $B_0$ first passes through pgbit). In mode 1 the chain is cut at the nor2, so each nibble is measured on its own (footnote $b$: CLA0 path 824.6\,ps, CLA1 path 761.8\,ps), and the mode-1 worst case is close to one 4-bit core.
+\textit{Worked penalties.} Delay: $(1351.8-1301.2)/1301.2=50.6/1301.2=+3.89\%$. Power: $(2.0215-1.9666)/1.9666=+2.79\%$. EDP: $4.0723/3.5014-1=+16.3\%$. The power penalty is small because the nor2 is one small gate switching once per carry event; the delay penalty is one gate delay plus the extra wire load on the carry net; EDP grows fastest because it scales with $t_{pd}^2$. This cost buys the ability to run two independent 4-bit additions per cycle, with a mode-1 worst case of 824.6\,ps and 1.5977\,mW, which is $-18.8\%$ power relative to the baseline.
+\begin{table}[!t]\centering\caption{Part II post-layout results (schematic in brackets)}\label{tab:p2}
+\footnotesize\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Metric & base & SIMD m0 & SIMD m1\\\midrule
+$t_{pd}$ $C_{in}\!\uparrow\to S_7$ (ps) & 1301.2 [910.5] & 1351.8 [949.1] & --\\
+$t_{pd}$ $C_{in}\!\downarrow\to S_7$ (ps) & 1334.3 & 1419.3 & --\\
+Mode worst $t_{pd}$, step 3 (ps) & -- & 1675.9$^a$ & 824.6$^b$\\
+$\Delta t_{pd}$ vs base (rise) & -- & +50.61\,ps (+3.89\%) & --\\
+$P_{avg}$ (mW) & 1.9666 & 2.0215 & 1.5977\\
+Power penalty vs base & -- & +2.79\% & $-18.8\%$\\
+PDP (pJ)$^c$ & 2.6241 & 2.8692 & 1.3175\\
+EDP (zJ$\cdot$s)$^c$ & 3.5014 & 4.0723 & 1.0864\\\bottomrule
+\end{tabular}\\[1mm]
+\parbox{\columnwidth}{\scriptsize $^a$ $B_0$-toggling vector; $C_{in}$ vector gives 1417.0\,ps. $^b$ CLA0 path ($C_{in}\to S_3$); CLA1 path 761.8\,ps. $^c$ with each circuit's worst $S_7$ edge (1334.3 / 1419.3\,ps) and 824.6\,ps for mode 1, as in the logs.}
+\end{table}
+\begin{figure}[!t]\centering\plotspace[width=0.95\columnwidth]{part2/P2_Q4a_ngspice_delay_base_vs_simd_pex.png}{2.5cm}
+\caption{Post-layout $S_7$ of base and SIMD (mode 0) for $C_{in,0}$ toggling (ngspice plot window, \texttt{tb\_cla8\_step4a\_delay.cir}; traces: $C_{in}$, $S_{7,base}$+2, $S_{7,SIMD}$+4, $C_{out,base}$+6, $C_{out,SIMD}$+8\,V). $C_{in}\!\uparrow$: 1301.2 vs 1351.8\,ps.}\label{fig:p2wave}\end{figure}
+\begin{figure}[!t]\centering\plotspace[width=0.95\columnwidth]{part2/P2_Q3_ngspice_modes_pex.png}{2.5cm}
+\caption{ngspice plot window, post-layout modes (\texttt{tb\_cla8\_step3\_modes.cir}; traces: $C_{in,0}$, mode-0 $S_7$+2, mode-0 $C_{out}$+4, mode-1 $S_3$+6, mode-1 $S_7$+8\,V). In mode 1, $S_7$ stays at 1.8\,V (isolated) while $S_3$ toggles.}\label{fig:p2modes}\end{figure}
+In mode 1, $S_7$ stays isolated from CLA0's carry, and each nibble's delay is close to a single \texttt{cla4\_core}. The nor2 adds one gate delay and its load to the inter-block carry, which costs 3.9\% delay, 2.8\% power and 16.3\% EDP in 8-bit mode.
+
+%=====================================================================
+\section{Part III: Verilog and FPGA}
+\subsection{Q1. Behavioural HDL and test vectors}
+\texttt{cla4.v} describes the P/G, look-ahead carry and sum equations and the registered wrapper \texttt{cla4\_reg}; \texttt{cla8.v} builds \texttt{cla8\_simd} (carry gated by \texttt{simd\_mode}) and \texttt{cla8\_base} from two \texttt{cla4} instances (source in the project repository). Test vectors (Table~\ref{tab:tv}) are exhaustive for the combinational cores and directed+random for the registered versions; every output is compared with a reference model in the testbench.
+\textit{Verilog style.} The designs are written behaviourally with continuous assignments for the $p$, $g$, carry and sum equations and \texttt{always @(posedge clk)} blocks for the registers, rather than as a gate-level netlist; the structure (two \texttt{cla4} instances with a gated carry) is kept so that the HDL mirrors the transistor design. The testbenches are self-checking: a reference sum computed with the Verilog \texttt{+} operator is compared with the outputs and an \texttt{errors} counter is incremented on any mismatch, then a PASS/FAIL line is printed.
+\begin{table}[!t]\centering\caption{Verilog test groups}\label{tab:tgroups}
+\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lll@{}}\toprule
+Group & Mode & Purpose\\\midrule
+tb\_cla4 exhaustive (512) & -- & every $(A,B,c_{in})$, comb.\ and registered\\
+tb\_cla4 critical vector & -- & $A$=1111, $B$=0000, $c_{in}$ 0$\to$1 (all bits flip)\\
+tb\_cla8 exhaustive (262,144) & 0 and 1 & every $(A,B,c_{in},\textit{SIMD})$, comb.\\
+tb\_cla8 directed & 0 and 1 & carry across / blocked at nibble boundary\\
+tb\_cla8 random (registered) & 0 and 1 & 2-cycle latency and mode switching\\\bottomrule
+\end{tabular}\end{table}
+In the waveforms (Fig.~\ref{fig:vcd}) each registered result appears two clock edges after its inputs change; \texttt{exp\_sum} is the reference and \texttt{errors} stays 0 (Table~\ref{tab:tgroups}).
+The behavioural model describes the same equations as the transistor design ($p$, $g$, expanded carries, $S=p\oplus c$) plus the input and output registers; it is not timing-accurate. The test strategy covers every input combination of both combinational cores (both SIMD modes for \texttt{cla8}), the handout critical vectors, carry across and blocked at the nibble boundary, and random registered vectors to check the 2-cycle latency. The same wrapper was also simulated in Vivado (timing diagram in Fig.~\ref{fig:vivsim}); its LED values agree with the iverilog/GTKWave results of Fig.~\ref{fig:vcd}.
+
+\begin{table}[!t]\centering\caption{Verilog test vectors (iverilog 12 / vvp, re-run)}\label{tab:tv}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llr@{}}\toprule
+Testbench & Vectors & Errors\\\midrule
+tb\_cla4 & 512 exhaustive, comb.\ + registered; critical vector & 0\\
+tb\_cla8 & 262,144 exhaustive comb.\ (both modes) & 0\\
+tb\_cla8 & 2,010 registered, directed + random & 0\\\bottomrule
+\end{tabular}\end{table}
+\begin{figure*}[!t]\centering
+\plotspace[width=0.49\textwidth]{part3/P3_gtkwave_tb_cla4_critical_crop.png}{4cm}\hfill
+\plotspace[width=0.49\textwidth]{part3/P3_gtkwave_tb_cla8_modes_crop.png}{4cm}
+\caption{GTKWave screenshots of the iverilog VCDs (the \texttt{id\_tag} row shows the name and roll number). Left: \texttt{tb\_cla4}, $A$=1111, $B$=0000, $C_{in}$ 0$\to$1: sum\_r goes 1111$\to$0000 with cout\_r=1. Right: \texttt{tb\_cla8}, $A$=FF, $B$=00, $C_{in}$=1 gives $S$=00, $C_1$=1 (mode 0) and $S$=F0, $C_1$=0 (mode 1); $A$=0F, $B$=01 gives $S$=10 (mode 0) and $S$=00 (mode 1). \texttt{exp\_sum} is the testbench reference; \texttt{errors} stays 0.}\label{fig:vcd}
+\end{figure*}
+
+\subsection{Q2. Synthesis and FPGA implementation}
+\textit{Flow.} The RTL (\texttt{cla4.v}, \texttt{cla8.v}, wrapper \texttt{fpga\_manual\_top.v}) and the constraints \texttt{boolean\_manual.xdc} (100\,MHz clock on F14, \texttt{create\_clock -period 10.000}) are synthesized to LUTs and flip-flops, implemented (placed and routed) on the XC7S50 (xc7s50csga324-1), and written to a bitstream that is loaded into the Boolean Board over USB.
+In general a 7-series FPGA implements combinational logic in 6-input LUTs and registers in slice flip-flops, and can map adders onto the dedicated CARRY4 chain. The Yosys report for these designs shows no CARRY4 cells (\texttt{synthesis\_yosys}), i.e.\ the written look-ahead equations were mapped into LUT logic; with only 4 or 8 bits the whole carry logic fits in a few LUT levels. The board is tested by setting $A$ and $B$ on the slide switches, toggling $C_{in}$, mode and select with the buttons, and reading the result on the LEDs (LD0--LD7 sum, LD8/LD9 carries, LD12--LD14 $C_{in}$, mode, select).
+Yosys (\texttt{synth\_xilinx}) maps \texttt{cla4} to 6 LUTs and \texttt{cla8\_simd} to 17 LUTs + 28 FFs; post-synthesis netlists pass the same testbenches (\texttt{tb4/tb8\_synth.log}). The wrapper feeds the 4-bit adder from \texttt{sw[3:0]} ($A$) and \texttt{sw[11:8]} ($B$) and the 8-bit adder from \texttt{sw[7:0]} ($A$) and \texttt{sw[15:8]} ($B$); debounced buttons toggle $C_{in}$ (btn[0]), SIMD\_MODE (btn[1]) and the 4/8-bit select (btn[2]). LEDs show led[7:0] = sum, led[8] = Cout/$C_0$, led[9] = $C_1$, led[12] = $C_{in}$, led[13] = mode, led[14] = select. Two scope pins are driven: \texttt{servo[0]} (T6 in \texttt{boolean\_manual.xdc}, Cout/$C_0$) and \texttt{servo[1]} (T5, S3/S7).
+The Vivado run (Vivado 2026.1) completed \texttt{write\_bitstream}; the synthesized design has 130 cells, 41 I/O ports and 199 nets (Fig.~\ref{fig:viv}). The Vivado behavioural timing diagram of the wrapper is shown with it; the Vivado utilization and timing-summary reports were not captured, so only the Yosys resource counts are quoted. On the board (Fig.~\ref{fig:board}) every photographed vector gives the expected LEDs.
+\begin{figure}[!t]\centering
+\includegraphics[width=\columnwidth]{part3/P3_vivado_synth_schematic.jpeg}\\[1mm]
+\includegraphics[width=\columnwidth]{part3/P3_vivado_behav_sim_tb_fpga_manual_top.jpeg}
+\caption{Top: Vivado synthesized-design schematic of \texttt{fpga\_manual\_top} (xc7s50csga324-1; 130 cells, 41 I/O ports, 199 nets; status ``write\_bitstream Complete''). Bottom: timing diagram. Vivado behavioural simulation of \texttt{tb\_fpga\_manual\_top} (0--1000\,ns; \texttt{id\_tag} decodes to ``Chinta Pavanesh 2025102080''). With sw = 000f ($A$=F on sw[3:0], $B$=0 on sw[11:8]) the 4-bit adder shows led = 000f ($S$=1111). Pressing btn[0] sets $C_{in}$=1: led = 1100 ($C_{in}$ LED, Cout=1, $S$=0000, i.e.\ 1111+0000+1). Pressing btn[2] selects the 8-bit adder: led = 5110 ($A$=0F, $B$=00, $C_{in}$=1 gives $S$=0x10, $C_0$=1). servo = 9 means CH1 (Cout) = 1 and $C_{in}$ = 1; \texttt{errors} stays 00000000.}\label{fig:viv}\label{fig:vivsim}\end{figure}
+\begin{figure*}[!t]\centering
+\includegraphics[width=0.245\textwidth]{hardware/HW_board_cla4_A1_B3_cin0_rot.jpeg}\hfill
+\includegraphics[width=0.245\textwidth]{hardware/HW_board_cla4_A1_B3_cin1_rot.jpeg}\hfill
+\includegraphics[width=0.245\textwidth]{hardware/HW_board_cla4_overflow_cin1_rot.jpeg}\hfill
+\includegraphics[width=0.245\textwidth]{hardware/HW_board_cla8_mode0_0F_01_cin0_rot.jpeg}\\[1mm]
+\includegraphics[width=0.245\textwidth]{hardware/HW_board_cla8_mode0_FF_00_cin1_rot.jpeg}\hspace{1mm}
+\includegraphics[width=0.245\textwidth]{hardware/HW_board_cla8_mode1_dual4bit_FF_00_rot.jpeg}\hspace{1mm}
+\includegraphics[width=0.245\textwidth]{hardware/HW_board_cla8_mode1_two_overflows_rot.jpeg}
+\caption{Boolean Board (XC7S50) running \texttt{fpga\_manual\_top} (photos rotated for reading). Row 1: cla4, $A$=1, $B$=3, $C_{in}$=0: LD2 on ($S$=0100); $C_{in}$=1: LD12, LD2, LD0 on ($S$=0101); overflow with $C_{in}$=1: LD12, LD8 (Cout), LD0 on ($S$=0001, Cout=1); cla8 mode 0, $A$=0F, $B$=01, $C_{in}$=0: LD14, LD8, LD4 on ($S$=0x10, $C_0$=1). Row 2: cla8 mode 0, $A$=FF, $B$=00, $C_{in}$=1: LD14, LD12, LD9, LD8 on ($S$=00, $C_0$=$C_1$=1); mode 1 (LD13), $A$=FF, $B$=00: LD7--LD4 and LD8 on ($S$=F0, $C_0$=1); LD12 ($C_{in}$) is on in this photo, i.e.\ $C_{in}$=1; mode 1, two independent overflows: LD9, LD8, LD4 on ($S$=0x10, $C_0$=$C_1$=1).}\label{fig:board}
+\end{figure*}
+\subsection{Q2. Oscilloscope validation}
+Figs.~\ref{fig:scope}--\ref{fig:setup} and Table~\ref{tab:scen}. These photos were taken on a peer's bench setup with a Keysight EDUX1052A; the signals and modes in them are \emph{assumed, not confirmed}. The design that produced them is not identified: both channels show a 390.6\,kHz square wave (= 100\,MHz/256), whereas \texttt{fpga\_manual\_top} drives the scope pins with static levels that change only when a button is pressed (Fig.~\ref{fig:vivsim}). The design that was loaded for these photos is not recorded. Displayed amplitude is scaled by the probe attenuation setting (10:1 selected, not matching the probe); the true amplitude is $\sim$3.3\,V (LVCMOS33).
+\begin{figure}[!t]\centering
+\includegraphics[width=0.49\columnwidth]{hardware/HW_scope_photo1_two_channels_1us.jpeg}\hfill
+\includegraphics[width=0.49\columnwidth]{hardware/HW_scope_photo4_freq_390k6Hz_pkpk.jpeg}
+\caption{Scope photos (peer setup). Left (photo 1): CH1/CH2 at 10.0\,V/div, 1\,$\mu$s/div. Right (photo 4): Freq(1) = 390.6\,kHz, Pk-Pk(1) = 33.8\,V, Pk-Pk(2) = 34.6\,V as displayed. Displayed amplitude is scaled by the probe attenuation setting; the true amplitude is $\sim$3.3\,V. The signals and mode shown were not recorded.}\label{fig:scope}\end{figure}
+\begin{figure}[!t]\centering
+\includegraphics[width=0.40\columnwidth]{setup/SETUP_photo2_boolean_board_probes.jpg}\hfill
+\includegraphics[width=0.57\columnwidth]{setup/SETUP_photo3_bench_scope_board_cropped.jpeg}
+\caption{Bench setup (peer setup): Boolean Board with two probes (left); scope, supply and board (right, cropped to remove a laptop screen).}\label{fig:setup}\end{figure}
+\begin{table}[!t]\centering\caption{Hardware test scenarios (assumed, not confirmed; n/r = not recorded)}\label{tab:scen}
+\scriptsize\setlength{\tabcolsep}{1.6pt}
+\begin{tabular}{@{}lllllll@{}}\toprule
+Fig & Circuit & Mode & Inputs & CH1 (pin) & CH2 (pin) & Exp./Obs.\\\midrule
+photo 1 & cla4 (assumed) & -- & n/r & Cout (T6)? & S3 (T5)? & n/r\\
+photo 4 & cla8 (assumed) & m0? & n/r & Cout0 (T6)? & S7 (T5)? & n/r\\
+-- & 2$\times$cla4 (m1, assumed) & m1 & n/r & -- & -- & no photo\\\bottomrule
+\end{tabular}\end{table}
+
+%=====================================================================
+\section{Discussion}
+The three parts trade the same function for different costs. At transistor level (Part I), the registered 4-bit CLA needs 490 devices and post-layout runs with 0 errors at 684.9\,MHz; extraction alone adds 36\% to $t_{pd,max}$ and, at the same clock, about 50\% to power, so layout parasitics are the dominant cost after logic design. Part II shows that reconfigurability is cheap: one 4-transistor nor2 costs $+3.89\%$ delay and $+2.79\%$ power in 8-bit mode, and mode 1 halves the carry chain. Part III gives the same behaviour in a few LUTs and flip-flops on the FPGA (6 LUTs for \texttt{cla4}, 17 LUTs + 28 FFs for \texttt{cla8\_simd} in Yosys), with far less design effort but no control over the transistor-level delay and power.
+
+\section{Limitations}
+The cause of the $\sim$50\% post-layout power increase (flip-flops and clock network) is a hypothesis; no experiment isolates it. Only the passing clock periods (0.980/1.460\,ns) were simulated, so a failing neighbouring period is not shown. Vivado utilization and timing (WNS/TNS) were not captured; only Yosys resource counts are reported. The scope photos come from a peer's setup and their signals and design are not confirmed. All simulations use the nominal models at $V_{DD}=1.8$\,V; no process, voltage or temperature corners were simulated.
+
+\section{Conclusion}
+Post-layout, the registered 4-bit CLA reaches $t_{pd,max}=827.3$\,ps and runs with 0 errors at 684.9\,MHz, with 4.47\,mW and 3.70\,pJ PDP. The SIMD gate costs $+3.89\%$ delay and $+2.79\%$ power in 8-bit mode, and the mode-1 worst case is 824.6\,ps. All layouts are DRC-clean and LVS-matched, and the HDL passes all 264,666 vectors. Netlists, testbenches and the complete Verilog source are in the project repository, \url{https://github.com/Pavanesh-Chinta/VLSI-Project}.
+
+\end{document}

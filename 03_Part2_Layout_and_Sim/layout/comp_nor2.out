@@ -1,0 +1,33 @@
+Class nor2:  Merged 2 devices.
+
+Subcircuit summary:
+Circuit 1: nor2                            |Circuit 2: nor2                            
+-------------------------------------------|-------------------------------------------
+cmosn (2)                                  |nfet (2)                                   
+cmosp (2)                                  |pfet (2)                                   
+Number of devices: 4                       |Number of devices: 4                       
+Number of nets: 6                          |Number of nets: 6                          
+---------------------------------------------------------------------------------------
+Circuits match uniquely.
+Property errors were found.
+Netlists match uniquely.
+There were property errors.
+pmP2/cmosp1 vs. pfet1000:
+ M circuit1: 1   circuit2: 2   (delta=1, cutoff=0)
+pmP1/cmosp1 vs. pfet1002:
+ M circuit1: 1   circuit2: 2   (delta=1, cutoff=0)
+
+Subcircuit pins:
+Circuit 1: nor2                            |Circuit 2: nor2                            
+-------------------------------------------|-------------------------------------------
+0                                          |0                                          
+b                                          |b                                          
+a                                          |a                                          
+vdd                                        |vdd                                        
+y                                          |y                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes nor2 and nor2 are equivalent.
+Circuits match uniquely.
+Property errors were found.
+The following cells had property errors: nor2

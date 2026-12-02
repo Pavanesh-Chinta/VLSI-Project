@@ -1,0 +1,24 @@
+
+Subcircuit summary:
+Circuit 1: dff                             |Circuit 2: dff                             
+-------------------------------------------|-------------------------------------------
+cmosn (10)                                 |nfet (10)                                  
+cmosp (10)                                 |pfet (10)                                  
+Number of devices: 20                      |Number of devices: 20                      
+Number of nets: 12                         |Number of nets: 12                         
+---------------------------------------------------------------------------------------
+Circuits match uniquely.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: dff                             |Circuit 2: dff                             
+-------------------------------------------|-------------------------------------------
+vdd                                        |vdd                                        
+0                                          |0                                          
+q                                          |q                                          
+d                                          |d                                          
+clk                                        |clk                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes dff and dff are equivalent.
+Circuits match uniquely.

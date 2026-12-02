@@ -1,0 +1,94 @@
+magic
+tech scmos
+timestamp 1794393357
+<< checkpaint >>
+rect -167 -167 517 367
+<< nwell >>
+rect 0 46 324 104
+<< metal1 >>
+rect 0 96 324 104
+rect 87 76 92 80
+rect 8 44 13 51
+rect 48 44 53 51
+rect 152 44 157 51
+rect 241 50 246 58
+rect 258 54 263 62
+rect 166 44 198 48
+rect 206 46 210 50
+rect 254 44 298 48
+rect 306 46 310 50
+rect 97 26 102 33
+rect 0 0 324 8
+<< m2contact >>
+rect 87 80 92 85
+rect 123 71 128 76
+rect 105 62 110 67
+rect 258 62 263 67
+rect 8 51 13 56
+rect 21 54 26 59
+rect 48 51 53 56
+rect 152 51 157 56
+rect 241 45 246 50
+rect 61 33 66 38
+rect 97 33 102 38
+<< metal2 >>
+rect 8 80 87 85
+rect 92 80 263 85
+rect 8 56 13 80
+rect 21 71 123 76
+rect 21 59 26 71
+rect 258 67 263 80
+rect 110 62 157 67
+rect 152 56 157 62
+rect 48 27 53 51
+rect 66 33 97 38
+rect 115 27 119 54
+rect 241 27 246 45
+rect 48 22 246 27
+use nand2  nand2_0
+timestamp 1794393357
+transform 1 0 224 0 1 0
+box 0 0 60 104
+use tgmux  tgmux_0
+timestamp 1794393357
+transform 1 0 80 0 1 0
+box 0 0 64 104
+use inv  inv_4
+timestamp 1794393357
+transform 1 0 284 0 1 0
+box 0 0 40 104
+use inv  inv_3
+timestamp 1794393357
+transform 1 0 184 0 1 0
+box 0 0 40 104
+use inv  inv_2
+timestamp 1794393357
+transform 1 0 144 0 1 0
+box 0 0 40 104
+use inv  inv_1
+timestamp 1794393357
+transform 1 0 40 0 1 0
+box 0 0 40 104
+use inv  inv_0
+timestamp 1794393357
+transform 1 0 0 0 1 0
+box 0 0 40 104
+<< labels >>
+rlabel metal2 50 24 50 24 0 b
+port 2 nsew signal input
+rlabel metal2 10 82 10 82 0 a
+port 1 nsew signal input
+rlabel metal1 180 46 180 46 0 pn
+port 4 nsew signal output
+rlabel metal1 208 48 208 48 0 p
+port 3 nsew signal output
+rlabel metal1 275 46 275 46 0 gn
+port 6 nsew signal output
+rlabel metal1 308 48 308 48 0 g
+port 5 nsew signal output
+rlabel metal1 160 100 160 100 0 vdd
+port 7 nsew power bidirectional
+rlabel metal1 160 4 160 4 0 0
+port 8 nsew ground bidirectional
+rlabel metal1 160 4 160 4 0 Gnd!
+<< end >>

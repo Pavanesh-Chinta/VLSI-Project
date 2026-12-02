@@ -1,0 +1,27 @@
+
+Subcircuit summary:
+Circuit 1: pgbit                           |Circuit 2: pgbit                           
+-------------------------------------------|-------------------------------------------
+cmosn (9)                                  |nfet (9)                                   
+cmosp (9)                                  |pfet (9)                                   
+Number of devices: 18                      |Number of devices: 18                      
+Number of nets: 12                         |Number of nets: 12                         
+---------------------------------------------------------------------------------------
+Circuits match uniquely.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: pgbit                           |Circuit 2: pgbit                           
+-------------------------------------------|-------------------------------------------
+0                                          |0                                          
+vdd                                        |vdd                                        
+gn                                         |gn                                         
+p                                          |p                                          
+g                                          |g                                          
+pn                                         |pn                                         
+a                                          |a                                          
+b                                          |b                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes pgbit and pgbit are equivalent.
+Circuits match uniquely.

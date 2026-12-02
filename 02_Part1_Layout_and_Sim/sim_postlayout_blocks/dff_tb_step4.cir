@@ -1,0 +1,90 @@
+* Chinta Pavanesh 2025102080 - dff_tb_step4.cir -- D flip-flop characterization (Part I, Step 4)
+* Measures: clock-to-Q (LH and HL), setup time, hold time
+* Run with:  ngspice dff_tb_step4.cir   (keep cells.sp and TSMC_180nm in the same folder)
+*
+* Timing reference (all delays use 50% = 0.9 V points):
+*   clk rises at 2 ns (+50 ps ramp)  -> 50% point at 2.025 ns
+*   clk rises again at 6 ns          -> used for the Q falling (tcq_HL) measurement
+
+.include ../../TSMC_180nm
+.include cells_pex.sp
+
+Vdd vdd 0 1.8
+
+* ---- clock: rising edges at 2 ns and 6 ns ----
+Vclk clk 0 PULSE(0 1.8 2n 50p 50p 2n 4n)
+
+* ---- data: rising edge at td_edge, high for pw, then falls ----
+.param td_edge = 1.0n
+.param pw      = 3.5n
+Vd d 0 PULSE(0 1.8 {td_edge} 50p 50p {pw} 20n)
+
+* ---- DUT + required 20/10 lambda load inverter on Q ----
+Xdff d clk q vdd 0 dff
+Xlq  q vdd 0 loadinv
+
+* ---- force Q = 0 at start so the first Q rise is a real capture ----
+.ic v(q)=0 v(xdff.tg_3/o)=1.8
+
+.tran 1p 8n
+
+.control
+  * ================= 1. NOMINAL RUN: clock-to-Q =================
+  * D rises at 1 ns (well before clk at 2 ns); D falls at ~4.6 ns (before clk at 6 ns)
+  run
+  set curplottitle = "Chinta Pavanesh 2025102080 dff_tb_step4.cir"
+  echo "=== NOMINAL clk-to-Q ==="
+  meas tran tcq_LH TRIG v(clk) VAL=0.9 RISE=1 TARG v(q) VAL=0.9 RISE=1
+  meas tran tcq_HL TRIG v(clk) VAL=0.9 RISE=2 TARG v(q) VAL=0.9 FALL=1
+  set curplottitle = "Chinta Pavanesh 2025102080 Q1-PartI-4-DFF-Nominal-Clk2Q"
+  plot v(clk) v(d)+2 v(q)+4 title "Chinta Pavanesh 2025102080 dff_tb_step4.cir (v(clk))"
+
+  * ================= 2. SETUP TIME SWEEP =================
+  * D rising edge moves from 1.80 ns to 2.10 ns in 5 ps steps.
+  * dsu = (clk 50% point) - (D 50% point) = setup margin. dsu > 0 means D arrived BEFORE clk.
+  * Smallest dsu where tcq is still printed (Q captured) and close to nominal = setup time.
+  * If meas reports "failed", Q never rose -> D arrived too late.
+  echo "=== SETUP SWEEP (clk 50% point at 2.025 ns) ==="
+  alterparam pw = 3.5n
+  let tdv = 1.80e-9
+  let k = 0
+  while k < 61
+    alterparam td_edge = $&tdv
+    reset
+    run
+    echo "td_edge ="
+    print tdv
+    meas tran dsu TRIG v(d)   VAL=0.9 RISE=1 TARG v(clk) VAL=0.9 RISE=1
+    meas tran tcq TRIG v(clk) VAL=0.9 RISE=1 TARG v(q)   VAL=0.9 RISE=1
+    let tdv = tdv + 5e-12
+    let k = k + 1
+  end
+
+  * ================= 3. HOLD TIME SWEEP =================
+  * D rises at 1 ns, and its FALLING edge is swept from before to after the clk edge.
+  * dho = (D 50% fall point) - (clk 50% point) = how long D stays valid AFTER the clock edge.
+  * qend = Q at 3.5 ns. qend near 1.8 V -> the 1 was held correctly (hold met).
+  * qend near 0 V -> D fell too soon, the 1 was lost (hold violated).
+  * Hold time = smallest dho with qend still near 1.8 V (a negative value is possible).
+  echo "=== HOLD SWEEP (clk 50% point at 2.025 ns) ==="
+  alterparam td_edge = 1.0n
+  let pwv = 0.85e-9
+  let k = 0
+  while k < 61
+    alterparam pw = $&pwv
+    reset
+    run
+    echo "pw ="
+    print pwv
+    meas tran dho  TRIG v(clk) VAL=0.9 RISE=1 TARG v(d) VAL=0.9 FALL=1
+    meas tran qend FIND v(q) AT=3.5n
+    let pwv = pwv + 5e-12
+    let k = k + 1
+  end
+
+  * keep the last run's plot for the hold case (optional)
+  set curplottitle = "Chinta Pavanesh 2025102080 Q1-PartI-4-DFF-Hold-Sweep-Last-Run"
+  plot v(clk) v(d)+2 v(q)+4 title "Chinta Pavanesh 2025102080 dff_tb_step4.cir (v(clk))"
+.endc
+
+.end

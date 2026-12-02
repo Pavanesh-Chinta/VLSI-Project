@@ -1,0 +1,109 @@
+* Chinta Pavanesh 2025102080 - tb_pgbit.cir -- P/G block (one bit): p = a xor b, g = a and b
+* tb_pgbit.cir -- P/G block (one bit): p = a xor b, g = a and b
+* Part I, Step 3 (and Step 5/8 when pointed at the extracted netlist)
+* Run with: ngspice tb_pgbit.cir
+
+* ---- technology model + cell library (swap cells.sp for the extracted netlist for post-layout runs) ----
+.include TSMC_180nm
+.include cells.sp
+
+Vdd vdd 0 1.8
+
+* ---- stimulus: one vector every 2 ns ----
+Va a 0 PWL(0 0.0 2n 0.0 2.1n 0.0 4n 0.0 4.1n 1.8 6n 1.8 6.1n 1.8 8n 1.8 8.1n 0.0 10n 0.0 10.1n 1.8 12n 1.8 12.1n 1.8 14n 1.8 14.1n 0.0)
+Vb b 0 PWL(0 0.0 2n 0.0 2.1n 1.8 4n 1.8 4.1n 0.0 6n 0.0 6.1n 1.8 8n 1.8 8.1n 0.0 10n 0.0 10.1n 1.8 12n 1.8 12.1n 0.0 14n 0.0 14.1n 1.8)
+
+Xdut a b p pn g gn pgbit
+Xld_p p loadinv
+Xld_pn pn loadinv
+Xld_g g loadinv
+Xld_gn gn loadinv
+
+.tran 5p 16n
+
+* ---- automatic check: sample each output at the end of every vector (1.8 ns into the slot) ----
+* error = |measured - expected| in volts; a correct bit gives a few mV, a wrong bit gives ~1.8 V
+.meas tran p_v0 FIND v(p) AT=1.8n
+.meas tran e_p_0 PARAM='abs(p_v0-0.0)'
+.meas tran p_v1 FIND v(p) AT=3.8n
+.meas tran e_p_1 PARAM='abs(p_v1-1.8)'
+.meas tran p_v2 FIND v(p) AT=5.8n
+.meas tran e_p_2 PARAM='abs(p_v2-1.8)'
+.meas tran p_v3 FIND v(p) AT=7.8n
+.meas tran e_p_3 PARAM='abs(p_v3-0.0)'
+.meas tran p_v4 FIND v(p) AT=9.8n
+.meas tran e_p_4 PARAM='abs(p_v4-0.0)'
+.meas tran p_v5 FIND v(p) AT=11.8n
+.meas tran e_p_5 PARAM='abs(p_v5-0.0)'
+.meas tran p_v6 FIND v(p) AT=13.8n
+.meas tran e_p_6 PARAM='abs(p_v6-1.8)'
+.meas tran p_v7 FIND v(p) AT=15.8n
+.meas tran e_p_7 PARAM='abs(p_v7-1.8)'
+.meas tran pn_v0 FIND v(pn) AT=1.8n
+.meas tran e_pn_0 PARAM='abs(pn_v0-1.8)'
+.meas tran pn_v1 FIND v(pn) AT=3.8n
+.meas tran e_pn_1 PARAM='abs(pn_v1-0.0)'
+.meas tran pn_v2 FIND v(pn) AT=5.8n
+.meas tran e_pn_2 PARAM='abs(pn_v2-0.0)'
+.meas tran pn_v3 FIND v(pn) AT=7.8n
+.meas tran e_pn_3 PARAM='abs(pn_v3-1.8)'
+.meas tran pn_v4 FIND v(pn) AT=9.8n
+.meas tran e_pn_4 PARAM='abs(pn_v4-1.8)'
+.meas tran pn_v5 FIND v(pn) AT=11.8n
+.meas tran e_pn_5 PARAM='abs(pn_v5-1.8)'
+.meas tran pn_v6 FIND v(pn) AT=13.8n
+.meas tran e_pn_6 PARAM='abs(pn_v6-0.0)'
+.meas tran pn_v7 FIND v(pn) AT=15.8n
+.meas tran e_pn_7 PARAM='abs(pn_v7-0.0)'
+.meas tran g_v0 FIND v(g) AT=1.8n
+.meas tran e_g_0 PARAM='abs(g_v0-0.0)'
+.meas tran g_v1 FIND v(g) AT=3.8n
+.meas tran e_g_1 PARAM='abs(g_v1-0.0)'
+.meas tran g_v2 FIND v(g) AT=5.8n
+.meas tran e_g_2 PARAM='abs(g_v2-0.0)'
+.meas tran g_v3 FIND v(g) AT=7.8n
+.meas tran e_g_3 PARAM='abs(g_v3-1.8)'
+.meas tran g_v4 FIND v(g) AT=9.8n
+.meas tran e_g_4 PARAM='abs(g_v4-0.0)'
+.meas tran g_v5 FIND v(g) AT=11.8n
+.meas tran e_g_5 PARAM='abs(g_v5-1.8)'
+.meas tran g_v6 FIND v(g) AT=13.8n
+.meas tran e_g_6 PARAM='abs(g_v6-0.0)'
+.meas tran g_v7 FIND v(g) AT=15.8n
+.meas tran e_g_7 PARAM='abs(g_v7-0.0)'
+.meas tran gn_v0 FIND v(gn) AT=1.8n
+.meas tran e_gn_0 PARAM='abs(gn_v0-1.8)'
+.meas tran gn_v1 FIND v(gn) AT=3.8n
+.meas tran e_gn_1 PARAM='abs(gn_v1-1.8)'
+.meas tran gn_v2 FIND v(gn) AT=5.8n
+.meas tran e_gn_2 PARAM='abs(gn_v2-1.8)'
+.meas tran gn_v3 FIND v(gn) AT=7.8n
+.meas tran e_gn_3 PARAM='abs(gn_v3-0.0)'
+.meas tran gn_v4 FIND v(gn) AT=9.8n
+.meas tran e_gn_4 PARAM='abs(gn_v4-1.8)'
+.meas tran gn_v5 FIND v(gn) AT=11.8n
+.meas tran e_gn_5 PARAM='abs(gn_v5-0.0)'
+.meas tran gn_v6 FIND v(gn) AT=13.8n
+.meas tran e_gn_6 PARAM='abs(gn_v6-1.8)'
+.meas tran gn_v7 FIND v(gn) AT=15.8n
+.meas tran e_gn_7 PARAM='abs(gn_v7-1.8)'
+.meas tran errtot PARAM='e_p_0+e_p_1+e_p_2+e_p_3+e_p_4+e_p_5+e_p_6+e_p_7+e_pn_0+e_pn_1+e_pn_2+e_pn_3+e_pn_4+e_pn_5+e_pn_6+e_pn_7+e_g_0+e_g_1+e_g_2+e_g_3+e_g_4+e_g_5+e_g_6+e_g_7+e_gn_0+e_gn_1+e_gn_2+e_gn_3+e_gn_4+e_gn_5+e_gn_6+e_gn_7'
+
+* expected values (vector k -> time k*2ns .. (k+1)*2ns):
+*   in  a   : 00110110
+*   in  b   : 01010101
+*   out p   : 01100011
+*   out pn  : 10011100
+*   out g   : 00010100
+*   out gn  : 11101011
+
+.control
+  run
+  set curplottitle = "Chinta Pavanesh 2025102080 tb_pgbit.cir"
+  echo "errtot should be < 0.1 V  (PASS).  Any wrong bit adds about 1.8 V."
+  print errtot
+  set curplottitle = "Chinta Pavanesh 2025102080 Q1-PartI-3-PG-block"
+  plot v(a) v(b)+2 v(p)+4 v(pn)+6 v(g)+8 v(gn)+10 title "Chinta Pavanesh 2025102080 tb_pgbit.cir (v(a))"
+.endc
+
+.end

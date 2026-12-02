@@ -1,0 +1,108 @@
+Netgen 1.5.133 compiled on Thu Dec  1 22:32:11 UTC 2022
+Warning: netgen command 'global' use fully-qualified name '::netgen::global'
+No node 'cla4_corelo/vdd' found in current cell 'cla8_base'
+No node 'cla4_corelo/0' found in current cell 'cla8_base'
+No node 'cla4_corehi/vdd' found in current cell 'cla8_base'
+No node 'cla4_corehi/0' found in current cell 'cla8_base'
+No node 'cla4_corelo/vdd' found in current cell 'cla8_simd'
+No node 'cla4_corelo/0' found in current cell 'cla8_simd'
+No node 'nor2gate/vdd' found in current cell 'cla8_simd'
+No node 'nor2gate/0' found in current cell 'cla8_simd'
+No node 'cla4_corehi/vdd' found in current cell 'cla8_simd'
+No node 'cla4_corehi/0' found in current cell 'cla8_simd'
+No property as found for device cmosn
+No property ad found for device cmosn
+No property ps found for device cmosn
+No property pd found for device cmosn
+No property as found for device cmosp
+No property ad found for device cmosp
+No property ps found for device cmosp
+No property pd found for device cmosp
+Device classes cmosn and nfet are equivalent.
+Device classes cmosp and pfet are equivalent.
+No property as found for device cmosn
+No property ad found for device cmosn
+No property ps found for device cmosn
+No property pd found for device cmosn
+No property as found for device cmosp
+No property ad found for device cmosp
+No property ps found for device cmosp
+No property pd found for device cmosp
+No property as found for device nfet
+No property ad found for device nfet
+No property ps found for device nfet
+No property pd found for device nfet
+No property as found for device pfet
+No property ad found for device pfet
+No property ps found for device pfet
+No property pd found for device pfet
+Contents of circuit 1:  Circuit: 'nor2'
+Circuit nor2 contains 4 device instances.
+  Class: cmosn                 instances:   2
+  Class: cmosp                 instances:   2
+Circuit contains 6 nets.
+Contents of circuit 2:  Circuit: 'nor2'
+Circuit nor2 contains 6 device instances.
+  Class: pfet                  instances:   4
+  Class: nfet                  instances:   2
+Circuit contains 6 nets.
+
+Class nor2:  Merged 2 devices.
+Circuit was modified by parallel/series device merging.
+New circuit summary:
+
+Contents of circuit 1:  Circuit: 'nor2'
+Circuit nor2 contains 4 device instances.
+  Class: cmosn                 instances:   2
+  Class: cmosp                 instances:   2
+Circuit contains 6 nets.
+Contents of circuit 2:  Circuit: 'nor2'
+Circuit nor2 contains 4 device instances.
+  Class: pfet                  instances:   2
+  Class: nfet                  instances:   2
+Circuit contains 6 nets.
+
+Circuit 1 contains 4 devices, Circuit 2 contains 4 devices.
+Circuit 1 contains 6 nets,    Circuit 2 contains 6 nets.
+
+
+Subcircuit summary:
+Circuit 1: nor2                            |Circuit 2: nor2                            
+-------------------------------------------|-------------------------------------------
+cmosn (2)                                  |nfet (2)                                   
+cmosp (2)                                  |pfet (2)                                   
+Number of devices: 4                       |Number of devices: 4                       
+Number of nets: 6                          |Number of nets: 6                          
+---------------------------------------------------------------------------------------
+Combined 2 parallel devices.
+Combined 2 parallel devices.
+Netlists match uniquely.
+Circuits match uniquely.
+Unable to equate nodes 1 cla4_core 0 and 2 cla4_core Gnd.
+Device classes cla4_core and cla4_core are equivalent.
+Device classes nor2 and nor2 are equivalent.
+Contents of circuit 1:  Circuit: 'cla8_simd'
+Circuit cla8_simd contains 3 device instances.
+  Class: cla4_core             instances:   2
+  Class: nor2                  instances:   1
+Circuit contains 33 nets.
+Contents of circuit 2:  Circuit: 'cla8_simd'
+Circuit cla8_simd contains 3 device instances.
+  Class: cla4_core             instances:   2
+  Class: nor2                  instances:   1
+Circuit contains 33 nets.
+
+Circuit 1 contains 3 devices, Circuit 2 contains 3 devices.
+Circuit 1 contains 33 nets,    Circuit 2 contains 33 nets.
+
+
+Subcircuit summary:
+Circuit 1: cla8_simd                       |Circuit 2: cla8_simd                       
+-------------------------------------------|-------------------------------------------
+cla4_core (2)                              |cla4_core (2)                              
+nor2 (1)                                   |nor2 (1)                                   
+Number of devices: 3                       |Number of devices: 3                       
+Number of nets: 33                         |Number of nets: 33                         
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+Circuits match uniquely.

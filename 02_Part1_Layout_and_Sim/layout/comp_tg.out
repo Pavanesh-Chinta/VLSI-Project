@@ -1,0 +1,25 @@
+
+Subcircuit summary:
+Circuit 1: tg                              |Circuit 2: tg                              
+-------------------------------------------|-------------------------------------------
+cmosn (1)                                  |nfet (1)                                   
+cmosp (1)                                  |pfet (1)                                   
+Number of devices: 2                       |Number of devices: 2                       
+Number of nets: 6                          |Number of nets: 6                          
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+Circuits match correctly.
+
+Subcircuit pins:
+Circuit 1: tg                              |Circuit 2: tg                              
+-------------------------------------------|-------------------------------------------
+en                                         |en                                         
+0                                          |0                                          
+enb                                        |enb                                        
+vdd                                        |vdd                                        
+o                                          |o                                          
+i                                          |i                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes tg and tg are equivalent.
+Circuits match uniquely.

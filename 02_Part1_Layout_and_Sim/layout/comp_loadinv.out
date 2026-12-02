@@ -1,0 +1,22 @@
+
+Subcircuit summary:
+Circuit 1: loadinv                         |Circuit 2: loadinv                         
+-------------------------------------------|-------------------------------------------
+cmosn (1)                                  |nfet (1)                                   
+cmosp (1)                                  |pfet (1)                                   
+Number of devices: 2                       |Number of devices: 2                       
+Number of nets: 4                          |Number of nets: 4                          
+---------------------------------------------------------------------------------------
+Circuits match uniquely.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: loadinv                         |Circuit 2: loadinv                         
+-------------------------------------------|-------------------------------------------
+a                                          |a                                          
+vdd                                        |vdd                                        
+0                                          |0                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes loadinv and loadinv are equivalent.
+Circuits match uniquely.

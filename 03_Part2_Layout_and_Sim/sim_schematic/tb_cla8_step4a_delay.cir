@@ -1,0 +1,74 @@
+* Chinta Pavanesh 2025102080 - tb_cla8_step4a_delay.cir -- Delay penalty of cla8_simd (SIMD_MODE=0) vs cla8_base
+* tb_cla8_step4a_delay.cir -- Delay penalty of cla8_simd (SIMD_MODE=0) vs cla8_base
+* Part II, Step 4(a): A=0xFF, B=0x00, Cin,0 toggling 0->1 (and 1->0), measuring Cin,0 -> S7
+* Run with: ngspice -b -o tb_cla8_step4a_delay.log tb_cla8_step4a_delay.cir
+
+.include ../../../TSMC_180nm
+.include ../../../cells.sp
+
+Vdd vdd 0 1.8
+Vone vh 0 1.8
+Vzero vl 0 0
+
+* Cin,0 rises at 2 ns, falls at 7 ns (period 12 ns)
+Vcin cin 0 PULSE(0 1.8 2n 50p 50p 5n 12n)
+
+* ---- DUT 1: Baseline Direct 8-bit CLA (cla8_base) ----
+Xbase vh vh vh vh vh vh vh vh vl vl vl vl vl vl vl vl cin
++     sb0 sb1 sb2 sb3 sb4 sb5 sb6 sb7 coutb cla8_base
+Xlb0 sb0 loadinv
+Xlb1 sb1 loadinv
+Xlb2 sb2 loadinv
+Xlb3 sb3 loadinv
+Xlb4 sb4 loadinv
+Xlb5 sb5 loadinv
+Xlb6 sb6 loadinv
+Xlb7 sb7 loadinv
+Xlbc coutb loadinv
+
+* ---- DUT 2: SIMD-Reconfigurable 8-bit CLA (cla8_simd, simd=0) ----
+Xsimd vh vh vh vh vh vh vh vh vl vl vl vl vl vl vl vl cin vl
++     ss0 ss1 ss2 ss3 ss4 ss5 ss6 ss7 couts c4los cla8_simd
+Xls0 ss0 loadinv
+Xls1 ss1 loadinv
+Xls2 ss2 loadinv
+Xls3 ss3 loadinv
+Xls4 ss4 loadinv
+Xls5 ss5 loadinv
+Xls6 ss6 loadinv
+Xls7 ss7 loadinv
+Xlsc couts loadinv
+Xls_c4 c4los loadinv
+
+.tran 2p 12n
+
+* ---- Headline metric: Cin,0 (0->1) -> S7 (1->0) ----
+.meas tran tpd_base_s7_rise TRIG v(cin) VAL=0.9 RISE=1 TARG v(sb7) VAL=0.9 FALL=1
+.meas tran tpd_simd_s7_rise TRIG v(cin) VAL=0.9 RISE=1 TARG v(ss7) VAL=0.9 FALL=1
+.meas tran delta_tpd_rise_ps PARAM='(tpd_simd_s7_rise - tpd_base_s7_rise)*1e12'
+.meas tran pct_delay_rise    PARAM='100*(tpd_simd_s7_rise - tpd_base_s7_rise)/tpd_base_s7_rise'
+
+* ---- Opposite edge: Cin,0 (1->0) -> S7 (0->1) ----
+.meas tran tpd_base_s7_fall TRIG v(cin) VAL=0.9 FALL=1 TARG v(sb7) VAL=0.9 RISE=1
+.meas tran tpd_simd_s7_fall TRIG v(cin) VAL=0.9 FALL=1 TARG v(ss7) VAL=0.9 RISE=1
+.meas tran delta_tpd_fall_ps PARAM='(tpd_simd_s7_fall - tpd_base_s7_fall)*1e12'
+.meas tran pct_delay_fall    PARAM='100*(tpd_simd_s7_fall - tpd_base_s7_fall)/tpd_base_s7_fall'
+
+* ---- Also monitor Cout and inter-block carry c4lo ----
+.meas tran tpd_base_cout_rise TRIG v(cin) VAL=0.9 RISE=1 TARG v(coutb) VAL=0.9 RISE=1
+.meas tran tpd_simd_cout_rise TRIG v(cin) VAL=0.9 RISE=1 TARG v(couts) VAL=0.9 RISE=1
+.meas tran tpd_base_cout_fall TRIG v(cin) VAL=0.9 FALL=1 TARG v(coutb) VAL=0.9 FALL=1
+.meas tran tpd_simd_cout_fall TRIG v(cin) VAL=0.9 FALL=1 TARG v(couts) VAL=0.9 FALL=1
+
+.meas tran tpd_base_max PARAM='max(tpd_base_s7_rise, tpd_base_s7_fall)'
+.meas tran tpd_simd_max PARAM='max(tpd_simd_s7_rise, tpd_simd_s7_fall)'
+
+.control
+  run
+  set curplottitle = "Chinta Pavanesh 2025102080 Delay penalty of cla8_simd (SIMD_MODE=0) vs cla8_b"
+  print tpd_base_s7_rise tpd_simd_s7_rise delta_tpd_rise_ps pct_delay_rise
+  print tpd_base_s7_fall tpd_simd_s7_fall delta_tpd_fall_ps pct_delay_fall
+  print tpd_base_cout_rise tpd_simd_cout_rise tpd_base_cout_fall tpd_simd_cout_fall
+  plot v(cin) v(sb7)+2 v(ss7)+4 v(coutb)+6 v(couts)+8 title "Chinta Pavanesh 2025102080 Delay penalty of cla8_simd (SIMD_MODE=0) vs cla8_b"
+.endc
+.end

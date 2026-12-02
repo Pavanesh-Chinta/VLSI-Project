@@ -1,0 +1,714 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: * chinta pavanesh 2025102080 - cla4_tb_step6.cir -- registered 4-bit cla (fig. 1(i)): functional check, fmax check, power
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vdd                                        1.8
+clk                                          0
+a0                                           0
+a1                                           0
+a2                                           0
+a3                                           0
+b0                                           0
+b1                                           0
+b2                                           0
+b3                                           0
+cin                                          0
+xdut.xda0.clkb                             1.8
+xdut.xda0.clkp                     7.12302e-09
+xdut.xda0.m                        2.66897e-09
+xdut.xda0.mb                               1.8
+xdut.xda0.mf                       1.11541e-08
+xdut.xda0.s                                1.8
+xdut.a0q                           1.45424e-08
+xdut.xda0.sf                               1.8
+xdut.xda1.clkb                             1.8
+xdut.xda1.clkp                     7.12302e-09
+xdut.xda1.m                        2.66897e-09
+xdut.xda1.mb                               1.8
+xdut.xda1.mf                       1.11541e-08
+xdut.xda1.s                                1.8
+xdut.a1q                           1.45424e-08
+xdut.xda1.sf                               1.8
+xdut.xda2.clkb                             1.8
+xdut.xda2.clkp                     7.12302e-09
+xdut.xda2.m                        2.66897e-09
+xdut.xda2.mb                               1.8
+xdut.xda2.mf                       1.11541e-08
+xdut.xda2.s                                1.8
+xdut.a2q                           1.45424e-08
+xdut.xda2.sf                               1.8
+xdut.xda3.clkb                             1.8
+xdut.xda3.clkp                     7.12302e-09
+xdut.xda3.m                        2.66897e-09
+xdut.xda3.mb                               1.8
+xdut.xda3.mf                       1.11541e-08
+xdut.xda3.s                                1.8
+xdut.a3q                           1.45424e-08
+xdut.xda3.sf                               1.8
+xdut.xdb0.clkb                             1.8
+xdut.xdb0.clkp                     7.12302e-09
+xdut.xdb0.m                        2.66897e-09
+xdut.xdb0.mb                               1.8
+xdut.xdb0.mf                       1.11541e-08
+xdut.xdb0.s                                1.8
+xdut.b0q                           6.51393e-09
+xdut.xdb0.sf                               1.8
+xdut.xdb1.clkb                             1.8
+xdut.xdb1.clkp                     7.12302e-09
+xdut.xdb1.m                        2.66897e-09
+xdut.xdb1.mb                               1.8
+xdut.xdb1.mf                       1.11541e-08
+xdut.xdb1.s                                1.8
+xdut.b1q                           6.51393e-09
+xdut.xdb1.sf                               1.8
+xdut.xdb2.clkb                             1.8
+xdut.xdb2.clkp                     7.12302e-09
+xdut.xdb2.m                        2.66897e-09
+xdut.xdb2.mb                               1.8
+xdut.xdb2.mf                       1.11541e-08
+xdut.xdb2.s                                1.8
+xdut.b2q                           6.51393e-09
+xdut.xdb2.sf                               1.8
+xdut.xdb3.clkb                             1.8
+xdut.xdb3.clkp                     7.12302e-09
+xdut.xdb3.m                        2.66897e-09
+xdut.xdb3.mb                               1.8
+xdut.xdb3.mf                       1.11541e-08
+xdut.xdb3.s                                1.8
+xdut.b3q                           6.51393e-09
+xdut.xdb3.sf                               1.8
+xdut.xdc.clkb                              1.8
+xdut.xdc.clkp                      7.12302e-09
+xdut.xdc.m                         2.66897e-09
+xdut.xdc.mb                                1.8
+xdut.xdc.mf                        1.11541e-08
+xdut.xdc.s                                 1.8
+xdut.cq                            6.51393e-09
+xdut.xdc.sf                                1.8
+xdut.xcore.cbn                             1.8
+xdut.xcore.c0                      1.01442e-08
+xdut.xcore.xpg0.an                         1.8
+xdut.xcore.xpg0.bn                         1.8
+xdut.xcore.xpg0.x                  2.88965e-08
+xdut.xcore.pn0                             1.8
+xdut.xcore.p0                      6.51393e-09
+xdut.xcore.gn0                             1.8
+xdut.xcore.xpg0.xg1.n1                0.037592
+xdut.xcore.g0                      7.12302e-09
+xdut.xcore.xpg1.an                         1.8
+xdut.xcore.xpg1.bn                         1.8
+xdut.xcore.xpg1.x                  2.88965e-08
+xdut.xcore.pn1                             1.8
+xdut.xcore.p1                      6.51393e-09
+xdut.xcore.gn1                             1.8
+xdut.xcore.xpg1.xg1.n1                0.037592
+xdut.xcore.g1                      7.12302e-09
+xdut.xcore.xpg2.an                         1.8
+xdut.xcore.xpg2.bn                         1.8
+xdut.xcore.xpg2.x                  2.88965e-08
+xdut.xcore.pn2                             1.8
+xdut.xcore.p2                      6.51393e-09
+xdut.xcore.gn2                             1.8
+xdut.xcore.xpg2.xg1.n1                0.037592
+xdut.xcore.g2                      7.12302e-09
+xdut.xcore.xpg3.an                         1.8
+xdut.xcore.xpg3.bn                         1.8
+xdut.xcore.xpg3.x                  2.88965e-08
+xdut.xcore.pn3                             1.8
+xdut.xcore.p3                      6.51393e-09
+xdut.xcore.gn3                             1.8
+xdut.xcore.xpg3.xg1.n1                0.037592
+xdut.xcore.g3                      7.12302e-09
+xdut.xcore.xcy.t1a                         1.8
+xdut.xcore.xcy.xa1.n1                 0.037592
+xdut.xcore.c1                      2.10629e-08
+xdut.xcore.xcy.xc1.n1              1.05314e-08
+xdut.xcore.xcy.t2a                         1.8
+xdut.xcore.xcy.xa2.n1                 0.037592
+xdut.xcore.xcy.t2b                         1.8
+xdut.xcore.xcy.xb2.n1                0.0520093
+xdut.xcore.xcy.xb2.n2                0.0150655
+xdut.xcore.c2                       2.8794e-08
+xdut.xcore.xcy.xc2.n1               1.9196e-08
+xdut.xcore.xcy.xc2.n2              9.59801e-09
+xdut.xcore.xcy.t3a                         1.8
+xdut.xcore.xcy.xa3.n1                0.0375502
+xdut.xcore.xcy.t3b                         1.8
+xdut.xcore.xcy.xb3.n1                 0.051958
+xdut.xcore.xcy.xb3.n2                0.0150584
+xdut.xcore.xcy.t3c                         1.8
+xdut.xcore.xcy.xd3.n1                0.0611331
+xdut.xcore.xcy.xd3.n2                0.0246131
+xdut.xcore.xcy.xd3.n3               0.00968459
+xdut.xcore.c3                      3.71557e-08
+xdut.xcore.xcy.xc3.n1              2.78667e-08
+xdut.xcore.xcy.xc3.n2              1.85778e-08
+xdut.xcore.xcy.xc3.n3              9.28892e-09
+xdut.xcore.xcy.t4a                         1.8
+xdut.xcore.xcy.xa4.n1                0.0377554
+xdut.xcore.xcy.t4b                         1.8
+xdut.xcore.xcy.xb4.n1                0.0522095
+xdut.xcore.xcy.xb4.n2                0.0150934
+xdut.xcore.xcy.t4c                         1.8
+xdut.xcore.xcy.xd4.n1                0.0613067
+xdut.xcore.xcy.xd4.n2                0.0246513
+xdut.xcore.xcy.xd4.n3               0.00969731
+xdut.xcore.xcy.g30                 2.99651e-08
+xdut.xcore.xcy.xg30.n1             2.24738e-08
+xdut.xcore.xcy.xg30.n2             1.49825e-08
+xdut.xcore.xcy.xg30.n3             7.49127e-09
+xdut.xcore.xcy.p30n                        1.8
+xdut.xcore.xcy.xpn.n1                0.0613066
+xdut.xcore.xcy.xpn.n2                0.0246513
+xdut.xcore.xcy.xpn.n3               0.00969731
+xdut.xcore.xcy.p30                 7.04103e-09
+xdut.c4n                                   1.8
+xdut.xcore.xcy.xc4.n1                0.0375171
+xdut.xcore.xcy.xc4.p1                      1.8
+xdut.c4                             8.4624e-09
+xdut.xcore.xs0.cn                          1.8
+xdut.xcore.xs0.sx                          1.8
+xdut.s0                             8.4624e-09
+xdut.xcore.xs1.cn                          1.8
+xdut.xcore.xs1.sx                          1.8
+xdut.s1                             8.4624e-09
+xdut.xcore.xs2.cn                          1.8
+xdut.xcore.xs2.sx                          1.8
+xdut.s2                             8.4624e-09
+xdut.xcore.xs3.cn                          1.8
+xdut.xcore.xs3.sx                          1.8
+xdut.s3                             8.4624e-09
+xdut.xds0.clkb                             1.8
+xdut.xds0.clkp                     7.05523e-09
+xdut.xds0.m                         1.1013e-08
+xdut.xds0.mb                               1.8
+xdut.xds0.mf                       1.08451e-08
+xdut.xds0.s                                1.8
+sq0                                6.49779e-09
+xdut.xds0.sf                               1.8
+xdut.xds1.clkb                             1.8
+xdut.xds1.clkp                     7.05523e-09
+xdut.xds1.m                         1.1013e-08
+xdut.xds1.mb                               1.8
+xdut.xds1.mf                       1.08451e-08
+xdut.xds1.s                                1.8
+sq1                                6.49779e-09
+xdut.xds1.sf                               1.8
+xdut.xds2.clkb                             1.8
+xdut.xds2.clkp                     7.05523e-09
+xdut.xds2.m                         1.1013e-08
+xdut.xds2.mb                               1.8
+xdut.xds2.mf                       1.08451e-08
+xdut.xds2.s                        6.86662e-08
+sq2                                        1.8
+xdut.xds2.sf                       3.97557e-08
+xdut.xds3.clkb                             1.8
+xdut.xds3.clkp                     7.05523e-09
+xdut.xds3.m                         1.1013e-08
+xdut.xds3.mb                               1.8
+xdut.xds3.mf                       1.08451e-08
+xdut.xds3.s                        6.86662e-08
+sq3                                        1.8
+xdut.xds3.sf                       3.97557e-08
+xdut.xdco.clkb                             1.8
+xdut.xdco.clkp                     7.05523e-09
+xdut.xdco.m                        1.10129e-08
+xdut.xdco.mb                               1.8
+xdut.xdco.mf                       1.08451e-08
+xdut.xdco.s                        5.73144e-08
+coq                                        1.8
+xdut.xdco.sf                       3.37845e-08
+xdut.xl0.lo                                1.8
+xdut.xl1.lo                                1.8
+xdut.xl2.lo                        7.11605e-09
+xdut.xl3.lo                        7.11605e-09
+xlco.lo                            7.11605e-09
+ina                                          0
+inb                                          0
+inc                                          0
+wout                                        28
+wexp                                         0
+bout#branch                                  0
+binc#branch                                  0
+binb#branch                                  0
+bina#branch                                  0
+vexp#branch                                  0
+vcin#branch                         5.4002e-12
+vb3#branch                          5.4002e-12
+vb2#branch                          5.4002e-12
+vb1#branch                          5.4002e-12
+vb0#branch                          5.4002e-12
+va3#branch                          5.4002e-12
+va2#branch                          5.4002e-12
+va1#branch                          5.4002e-12
+va0#branch                          5.4002e-12
+vclk#branch                                  0
+vdd#branch                        -2.06936e-09
+
+
+No. of Data Rows : 1853
+
+  Measurements for Transient Analysis
+
+w0                  =  0.000000e+00
+e0                  =  0.00000e+00
+w1                  =  1.200000e+01
+e1                  =  4.00000e+00
+w2                  =  3.100000e+01
+e2                  =  0.00000e+00
+w3                  =  2.000000e+00
+e3                  =  0.00000e+00
+w4                  =  1.500000e+01
+e4                  =  0.00000e+00
+w5                  =  3.000000e+01
+e5                  =  1.40000e+01
+w6                  =  1.600000e+01
+e6                  =  0.00000e+00
+w7                  =  3.000000e+01
+e7                  =  1.40000e+01
+w8                  =  1.200000e+01
+e8                  =  4.00000e+00
+w9                  =  1.800000e+01
+e9                  =  2.00000e+00
+w10                 =  3.100000e+01
+e10                 =  1.80000e+01
+w11                 =  1.200000e+01
+e11                 =  4.00000e+00
+w12                 =  3.000000e+01
+e12                 =  0.00000e+00
+w13                 =  1.400000e+01
+e13                 =  2.00000e+00
+w14                 =  3.000000e+00
+e14                 =  1.20000e+01
+w15                 =  1.500000e+01
+e15                 =  0.00000e+00
+w16                 =  3.000000e+01
+e16                 =  1.40000e+01
+w17                 =  1.400000e+01
+e17                 =  1.40000e+01
+w18                 =  1.400000e+01
+e18                 =  2.00000e+00
+w19                 =  1.600000e+01
+e19                 =  0.00000e+00
+errtot              =  1.04000e+02
+iavg                =  -4.014622e-03 from=  1.213600e-09 to=  7.282600e-09
+pavg                =  7.22632e-03
+pdp                 =  4.39216e-12
+edp                 =  2.66955e-21
+
+errtot should be < 0.5 (PASS). A wrong sum adds >= 1 to errtot.
+Warning from checkvalid: vector errtot is not available or has zero length.
+Warning from checkvalid: vector pavg is not available or has zero length.
+
+Warning: command 'plot' is not available during batch simulation, ignored!
+    You may use Gnuplot instead.
+
+
+Warning: command 'plot' is not available during batch simulation, ignored!
+    You may use Gnuplot instead.
+
+
+Warning: command 'plot' is not available during batch simulation, ignored!
+    You may use Gnuplot instead.
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vdd                                        1.8
+clk                                          0
+a0                                           0
+a1                                           0
+a2                                           0
+a3                                           0
+b0                                           0
+b1                                           0
+b2                                           0
+b3                                           0
+cin                                          0
+xdut.xda0.clkb                             1.8
+xdut.xda0.clkp                     7.12302e-09
+xdut.xda0.m                        2.66897e-09
+xdut.xda0.mb                               1.8
+xdut.xda0.mf                       1.11541e-08
+xdut.xda0.s                                1.8
+xdut.a0q                           1.45424e-08
+xdut.xda0.sf                               1.8
+xdut.xda1.clkb                             1.8
+xdut.xda1.clkp                     7.12302e-09
+xdut.xda1.m                        2.66897e-09
+xdut.xda1.mb                               1.8
+xdut.xda1.mf                       1.11541e-08
+xdut.xda1.s                                1.8
+xdut.a1q                           1.45424e-08
+xdut.xda1.sf                               1.8
+xdut.xda2.clkb                             1.8
+xdut.xda2.clkp                     7.12302e-09
+xdut.xda2.m                        2.66897e-09
+xdut.xda2.mb                               1.8
+xdut.xda2.mf                       1.11541e-08
+xdut.xda2.s                                1.8
+xdut.a2q                           1.45424e-08
+xdut.xda2.sf                               1.8
+xdut.xda3.clkb                             1.8
+xdut.xda3.clkp                     7.12302e-09
+xdut.xda3.m                        2.66897e-09
+xdut.xda3.mb                               1.8
+xdut.xda3.mf                       1.11541e-08
+xdut.xda3.s                                1.8
+xdut.a3q                           1.45424e-08
+xdut.xda3.sf                               1.8
+xdut.xdb0.clkb                             1.8
+xdut.xdb0.clkp                     7.12302e-09
+xdut.xdb0.m                        2.66897e-09
+xdut.xdb0.mb                               1.8
+xdut.xdb0.mf                       1.11541e-08
+xdut.xdb0.s                                1.8
+xdut.b0q                           6.51393e-09
+xdut.xdb0.sf                               1.8
+xdut.xdb1.clkb                             1.8
+xdut.xdb1.clkp                     7.12302e-09
+xdut.xdb1.m                        2.66897e-09
+xdut.xdb1.mb                               1.8
+xdut.xdb1.mf                       1.11541e-08
+xdut.xdb1.s                                1.8
+xdut.b1q                           6.51393e-09
+xdut.xdb1.sf                               1.8
+xdut.xdb2.clkb                             1.8
+xdut.xdb2.clkp                     7.12302e-09
+xdut.xdb2.m                        2.66897e-09
+xdut.xdb2.mb                               1.8
+xdut.xdb2.mf                       1.11541e-08
+xdut.xdb2.s                                1.8
+xdut.b2q                           6.51393e-09
+xdut.xdb2.sf                               1.8
+xdut.xdb3.clkb                             1.8
+xdut.xdb3.clkp                     7.12302e-09
+xdut.xdb3.m                        2.66897e-09
+xdut.xdb3.mb                               1.8
+xdut.xdb3.mf                       1.11541e-08
+xdut.xdb3.s                                1.8
+xdut.b3q                           6.51393e-09
+xdut.xdb3.sf                               1.8
+xdut.xdc.clkb                              1.8
+xdut.xdc.clkp                      7.12302e-09
+xdut.xdc.m                         2.66897e-09
+xdut.xdc.mb                                1.8
+xdut.xdc.mf                        1.11541e-08
+xdut.xdc.s                                 1.8
+xdut.cq                            6.51393e-09
+xdut.xdc.sf                                1.8
+xdut.xcore.cbn                             1.8
+xdut.xcore.c0                      1.01442e-08
+xdut.xcore.xpg0.an                         1.8
+xdut.xcore.xpg0.bn                         1.8
+xdut.xcore.xpg0.x                  2.88965e-08
+xdut.xcore.pn0                             1.8
+xdut.xcore.p0                      6.51393e-09
+xdut.xcore.gn0                             1.8
+xdut.xcore.xpg0.xg1.n1                0.037592
+xdut.xcore.g0                      7.12302e-09
+xdut.xcore.xpg1.an                         1.8
+xdut.xcore.xpg1.bn                         1.8
+xdut.xcore.xpg1.x                  2.88965e-08
+xdut.xcore.pn1                             1.8
+xdut.xcore.p1                      6.51393e-09
+xdut.xcore.gn1                             1.8
+xdut.xcore.xpg1.xg1.n1                0.037592
+xdut.xcore.g1                      7.12302e-09
+xdut.xcore.xpg2.an                         1.8
+xdut.xcore.xpg2.bn                         1.8
+xdut.xcore.xpg2.x                  2.88965e-08
+xdut.xcore.pn2                             1.8
+xdut.xcore.p2                      6.51393e-09
+xdut.xcore.gn2                             1.8
+xdut.xcore.xpg2.xg1.n1                0.037592
+xdut.xcore.g2                      7.12302e-09
+xdut.xcore.xpg3.an                         1.8
+xdut.xcore.xpg3.bn                         1.8
+xdut.xcore.xpg3.x                  2.88965e-08
+xdut.xcore.pn3                             1.8
+xdut.xcore.p3                      6.51393e-09
+xdut.xcore.gn3                             1.8
+xdut.xcore.xpg3.xg1.n1                0.037592
+xdut.xcore.g3                      7.12302e-09
+xdut.xcore.xcy.t1a                         1.8
+xdut.xcore.xcy.xa1.n1                 0.037592
+xdut.xcore.c1                      2.10629e-08
+xdut.xcore.xcy.xc1.n1              1.05314e-08
+xdut.xcore.xcy.t2a                         1.8
+xdut.xcore.xcy.xa2.n1                 0.037592
+xdut.xcore.xcy.t2b                         1.8
+xdut.xcore.xcy.xb2.n1                0.0520093
+xdut.xcore.xcy.xb2.n2                0.0150655
+xdut.xcore.c2                       2.8794e-08
+xdut.xcore.xcy.xc2.n1               1.9196e-08
+xdut.xcore.xcy.xc2.n2              9.59801e-09
+xdut.xcore.xcy.t3a                         1.8
+xdut.xcore.xcy.xa3.n1                0.0375502
+xdut.xcore.xcy.t3b                         1.8
+xdut.xcore.xcy.xb3.n1                 0.051958
+xdut.xcore.xcy.xb3.n2                0.0150584
+xdut.xcore.xcy.t3c                         1.8
+xdut.xcore.xcy.xd3.n1                0.0611331
+xdut.xcore.xcy.xd3.n2                0.0246131
+xdut.xcore.xcy.xd3.n3               0.00968459
+xdut.xcore.c3                      3.71557e-08
+xdut.xcore.xcy.xc3.n1              2.78667e-08
+xdut.xcore.xcy.xc3.n2              1.85778e-08
+xdut.xcore.xcy.xc3.n3              9.28892e-09
+xdut.xcore.xcy.t4a                         1.8
+xdut.xcore.xcy.xa4.n1                0.0377554
+xdut.xcore.xcy.t4b                         1.8
+xdut.xcore.xcy.xb4.n1                0.0522095
+xdut.xcore.xcy.xb4.n2                0.0150934
+xdut.xcore.xcy.t4c                         1.8
+xdut.xcore.xcy.xd4.n1                0.0613067
+xdut.xcore.xcy.xd4.n2                0.0246513
+xdut.xcore.xcy.xd4.n3               0.00969731
+xdut.xcore.xcy.g30                 2.99651e-08
+xdut.xcore.xcy.xg30.n1             2.24738e-08
+xdut.xcore.xcy.xg30.n2             1.49825e-08
+xdut.xcore.xcy.xg30.n3             7.49127e-09
+xdut.xcore.xcy.p30n                        1.8
+xdut.xcore.xcy.xpn.n1                0.0613066
+xdut.xcore.xcy.xpn.n2                0.0246513
+xdut.xcore.xcy.xpn.n3               0.00969731
+xdut.xcore.xcy.p30                 7.04103e-09
+xdut.c4n                                   1.8
+xdut.xcore.xcy.xc4.n1                0.0375171
+xdut.xcore.xcy.xc4.p1                      1.8
+xdut.c4                             8.4624e-09
+xdut.xcore.xs0.cn                          1.8
+xdut.xcore.xs0.sx                          1.8
+xdut.s0                             8.4624e-09
+xdut.xcore.xs1.cn                          1.8
+xdut.xcore.xs1.sx                          1.8
+xdut.s1                             8.4624e-09
+xdut.xcore.xs2.cn                          1.8
+xdut.xcore.xs2.sx                          1.8
+xdut.s2                             8.4624e-09
+xdut.xcore.xs3.cn                          1.8
+xdut.xcore.xs3.sx                          1.8
+xdut.s3                             8.4624e-09
+xdut.xds0.clkb                             1.8
+xdut.xds0.clkp                     7.05523e-09
+xdut.xds0.m                         1.1013e-08
+xdut.xds0.mb                               1.8
+xdut.xds0.mf                       1.08451e-08
+xdut.xds0.s                                1.8
+sq0                                6.49779e-09
+xdut.xds0.sf                               1.8
+xdut.xds1.clkb                             1.8
+xdut.xds1.clkp                     7.05523e-09
+xdut.xds1.m                         1.1013e-08
+xdut.xds1.mb                               1.8
+xdut.xds1.mf                       1.08451e-08
+xdut.xds1.s                                1.8
+sq1                                6.49779e-09
+xdut.xds1.sf                               1.8
+xdut.xds2.clkb                             1.8
+xdut.xds2.clkp                     7.05523e-09
+xdut.xds2.m                         1.1013e-08
+xdut.xds2.mb                               1.8
+xdut.xds2.mf                       1.08451e-08
+xdut.xds2.s                        6.86662e-08
+sq2                                        1.8
+xdut.xds2.sf                       3.97557e-08
+xdut.xds3.clkb                             1.8
+xdut.xds3.clkp                     7.05523e-09
+xdut.xds3.m                         1.1013e-08
+xdut.xds3.mb                               1.8
+xdut.xds3.mf                       1.08451e-08
+xdut.xds3.s                        6.86662e-08
+sq3                                        1.8
+xdut.xds3.sf                       3.97557e-08
+xdut.xdco.clkb                             1.8
+xdut.xdco.clkp                     7.05523e-09
+xdut.xdco.m                        1.10129e-08
+xdut.xdco.mb                               1.8
+xdut.xdco.mf                       1.08451e-08
+xdut.xdco.s                        5.73144e-08
+coq                                        1.8
+xdut.xdco.sf                       3.37845e-08
+xdut.xl0.lo                                1.8
+xdut.xl1.lo                                1.8
+xdut.xl2.lo                        7.11605e-09
+xdut.xl3.lo                        7.11605e-09
+xlco.lo                            7.11605e-09
+ina                                          0
+inb                                          0
+inc                                          0
+wout                                        28
+wexp                                         0
+bout#branch                                  0
+binc#branch                                  0
+binb#branch                                  0
+bina#branch                                  0
+vexp#branch                                  0
+vcin#branch                         5.4002e-12
+vb3#branch                          5.4002e-12
+vb2#branch                          5.4002e-12
+vb1#branch                          5.4002e-12
+vb0#branch                          5.4002e-12
+va3#branch                          5.4002e-12
+va2#branch                          5.4002e-12
+va1#branch                          5.4002e-12
+va0#branch                          5.4002e-12
+vclk#branch                                  0
+vdd#branch                        -2.06936e-09
+
+
+No. of Data Rows : 1853
+
+  Measurements for Transient Analysis
+
+w0                  =  0.000000e+00
+Netlist line no. 195:
+insertnumber: fails.
+  s = ".meas tran e0 param=    0.000000000000000e+00   " u="  0.000000000000000e+00  " id=0
+e0                  =   failed
+w1                  =  1.200000e+01
+Netlist line no. 197:
+insertnumber: fails.
+  s = ".meas tran e1 param=    4.000000000000000e+00   " u="  4.000000000000000e+00  " id=0
+e1                  =   failed
+w2                  =  3.100000e+01
+Netlist line no. 199:
+insertnumber: fails.
+  s = ".meas tran e2 param=    0.000000000000000e+00   " u="  0.000000000000000e+00  " id=0
+e2                  =   failed
+w3                  =  2.000000e+00
+Netlist line no. 201:
+insertnumber: fails.
+  s = ".meas tran e3 param=    0.000000000000000e+00   " u="  0.000000000000000e+00  " id=0
+e3                  =   failed
+w4                  =  1.500000e+01
+Netlist line no. 203:
+insertnumber: fails.
+  s = ".meas tran e4 param=    0.000000000000000e+00   " u="  0.000000000000000e+00  " id=0
+e4                  =   failed
+w5                  =  3.000000e+01
+Netlist line no. 205:
+insertnumber: fails.
+  s = ".meas tran e5 param=    1.400000000000000e+01   " u="  1.400000000000000e+01  " id=0
+e5                  =   failed
+w6                  =  1.600000e+01
+Netlist line no. 207:
+insertnumber: fails.
+  s = ".meas tran e6 param=    0.000000000000000e+00   " u="  0.000000000000000e+00  " id=0
+e6                  =   failed
+w7                  =  3.000000e+01
+Netlist line no. 209:
+insertnumber: fails.
+  s = ".meas tran e7 param=    1.400000000000000e+01   " u="  1.400000000000000e+01  " id=0
+e7                  =   failed
+w8                  =  1.200000e+01
+Netlist line no. 211:
+insertnumber: fails.
+  s = ".meas tran e8 param=    4.000000000000000e+00   " u="  4.000000000000000e+00  " id=0
+e8                  =   failed
+w9                  =  1.800000e+01
+Netlist line no. 213:
+insertnumber: fails.
+  s = ".meas tran e9 param=    2.000000000000000e+00   " u="  2.000000000000000e+00  " id=0
+e9                  =   failed
+w10                 =  3.100000e+01
+Netlist line no. 215:
+insertnumber: fails.
+  s = ".meas tran e10 param=    1.800000000000000e+01   " u="  1.800000000000000e+01  " id=0
+e10                 =   failed
+w11                 =  1.200000e+01
+Netlist line no. 217:
+insertnumber: fails.
+  s = ".meas tran e11 param=    4.000000000000000e+00   " u="  4.000000000000000e+00  " id=0
+e11                 =   failed
+w12                 =  3.000000e+01
+Netlist line no. 219:
+insertnumber: fails.
+  s = ".meas tran e12 param=    0.000000000000000e+00   " u="  0.000000000000000e+00  " id=0
+e12                 =   failed
+w13                 =  1.400000e+01
+Netlist line no. 221:
+insertnumber: fails.
+  s = ".meas tran e13 param=    2.000000000000000e+00   " u="  2.000000000000000e+00  " id=0
+e13                 =   failed
+w14                 =  3.000000e+00
+Netlist line no. 223:
+insertnumber: fails.
+  s = ".meas tran e14 param=    1.200000000000000e+01   " u="  1.200000000000000e+01  " id=0
+e14                 =   failed
+w15                 =  1.500000e+01
+Netlist line no. 225:
+insertnumber: fails.
+  s = ".meas tran e15 param=    0.000000000000000e+00   " u="  0.000000000000000e+00  " id=0
+e15                 =   failed
+w16                 =  3.000000e+01
+Netlist line no. 227:
+insertnumber: fails.
+  s = ".meas tran e16 param=    1.400000000000000e+01   " u="  1.400000000000000e+01  " id=0
+e16                 =   failed
+w17                 =  1.400000e+01
+Netlist line no. 229:
+insertnumber: fails.
+  s = ".meas tran e17 param=    1.400000000000000e+01   " u="  1.400000000000000e+01  " id=0
+e17                 =   failed
+w18                 =  1.400000e+01
+Netlist line no. 231:
+insertnumber: fails.
+  s = ".meas tran e18 param=    2.000000000000000e+00   " u="  2.000000000000000e+00  " id=0
+e18                 =   failed
+w19                 =  1.600000e+01
+Netlist line no. 233:
+insertnumber: fails.
+  s = ".meas tran e19 param=    0.000000000000000e+00   " u="  0.000000000000000e+00  " id=0
+e19                 =   failed
+Netlist line no. 234:
+insertnumber: fails.
+  s = ".meas tran errtot param=    1.040000000000000e+02   " u="  1.040000000000000e+02  " id=0
+errtot              =   failed
+iavg                =  -4.014622e-03 from=  1.213600e-09 to=  7.282600e-09
+Netlist line no. 238:
+insertnumber: fails.
+  s = ".meas tran pavg param=    7.226319723876287e-03   " u="  7.226319723876287e-03  " id=0
+pavg                =   failed
+Netlist line no. 239:
+insertnumber: fails.
+  s = ".meas tran pdp param=    4.392157128172007e-12   " u="  4.392157128172007e-12  " id=0
+pdp                 =   failed
+Netlist line no. 240:
+insertnumber: fails.
+  s = ".meas tran edp param=    2.669553102502945e-21   " u="  2.669553102502945e-21  " id=0
+edp                 =   failed
+
+
+Total analysis time (seconds) = 5.096
+
+Total elapsed time (seconds) = 5.232 
+
+Total DRAM available = 5925.625 MB.
+DRAM currently available = 4240.961 MB.
+Maximum ngspice program size =   35.672 MB.
+Current ngspice program size =   19.715 MB.
+
+Shared ngspice pages =   11.402 MB.
+Text (code) pages =    6.156 MB.
+Stack = 0 bytes.
+Library pages =   16.410 MB.
+

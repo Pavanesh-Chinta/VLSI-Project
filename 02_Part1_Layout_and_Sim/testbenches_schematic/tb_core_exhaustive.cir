@@ -1,0 +1,56 @@
+* Chinta Pavanesh 2025102080 - tb_core_exhaustive.cir -- combinational 4-bit CLA core, ALL 512 input combinations
+* tb_core_exhaustive.cir -- combinational 4-bit CLA core, ALL 512 input combinations
+* Part I, Step 3 / functional check of the adder (without the flip-flops)
+* Run with: ngspice tb_core_exhaustive.cir
+
+* ---- technology model + cell library (swap cells.sp for the extracted netlist for post-layout runs) ----
+.include TSMC_180nm
+.include cells.sp
+
+.param T0=2n
+Vdd vdd 0 1.8
+
+* ---- binary-counter stimulus: cin toggles every T0, a0 every 2*T0 ... b3 every 256*T0 ----
+Vcin c0in 0 PULSE(0 1.8 0 100p 100p {1*T0-100p}   {2*T0})
+Va0  a0 0 PULSE(0 1.8 0 100p 100p {2*T0-100p}   {4*T0})
+Va1  a1 0 PULSE(0 1.8 0 100p 100p {4*T0-100p}   {8*T0})
+Va2  a2 0 PULSE(0 1.8 0 100p 100p {8*T0-100p}   {16*T0})
+Va3  a3 0 PULSE(0 1.8 0 100p 100p {16*T0-100p}  {32*T0})
+Vb0  b0 0 PULSE(0 1.8 0 100p 100p {32*T0-100p}  {64*T0})
+Vb1  b1 0 PULSE(0 1.8 0 100p 100p {64*T0-100p}  {128*T0})
+Vb2  b2 0 PULSE(0 1.8 0 100p 100p {128*T0-100p} {256*T0})
+Vb3  b3 0 PULSE(0 1.8 0 100p 100p {256*T0-100p} {512*T0})
+
+* ---- checking window: high during the last 25% of every T0 slot (outputs have settled) ----
+Vgate gate 0 PULSE(0 1 {0.7*T0} 10p 10p {0.25*T0} {T0})
+
+* ---- DUT and 20/10 lambda loads ----
+Xdut a0 a1 a2 a3 b0 b1 b2 b3 c0in s0 s1 s2 s3 c4 c4n cla4_core
+Xl0 s0 loadinv
+Xl1 s1 loadinv
+Xl2 s2 loadinv
+Xl3 s3 loadinv
+Xlc c4 loadinv
+
+* ---- behavioural checker: decimal words (1 V = 1 LSB) ----
+Bina  ina  0 V = u(v(a0)-0.9) + 2*u(v(a1)-0.9) + 4*u(v(a2)-0.9) + 8*u(v(a3)-0.9)
+Binb  inb  0 V = u(v(b0)-0.9) + 2*u(v(b1)-0.9) + 4*u(v(b2)-0.9) + 8*u(v(b3)-0.9)
+Binc  inc  0 V = u(v(c0in)-0.9)
+Bexp  wexp 0 V = v(ina) + v(inb) + v(inc)
+Bout  wout 0 V = u(v(s0)-0.9) + 2*u(v(s1)-0.9) + 4*u(v(s2)-0.9) + 8*u(v(s3)-0.9) + 16*u(v(c4)-0.9)
+Berr  err  0 V = abs(v(wout)-v(wexp))*v(gate)
+
+.tran 20p {512*T0}
+.meas tran maxerr MAX v(err)
+
+.control
+  run
+  set curplottitle = "Chinta Pavanesh 2025102080 tb_core_exhaustive.cir"
+  echo "maxerr must be 0 (anything >= 0.5 means at least one of the 512 sums is wrong)"
+  print maxerr
+  set curplottitle = "Chinta Pavanesh 2025102080 Q1-PartI-3-Core-Exhaustive-Last-64-Vectors"
+  plot v(wexp) v(wout)+0.1 v(gate)+20 xlimit 896n 1024n title "Chinta Pavanesh 2025102080 tb_core_exhaustive.cir (v(wexp))"
+  set curplottitle = "Chinta Pavanesh 2025102080 Q1-PartI-3-Core-Exhaustive-Error"
+  plot v(err) title "Chinta Pavanesh 2025102080 tb_core_exhaustive.cir (v(err))"
+.endc
+.end

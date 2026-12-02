@@ -1,0 +1,908 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: * chinta pavanesh 2025102080 - tb_cla8_step4a_delay.cir -- delay penalty of cla8_simd (simd_mode=0) vs cla8_base
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vdd                                        1.8
+vh                                         1.8
+vl                                           0
+cin                                          0
+xbase.xlo.cbn                              1.8
+xbase.xlo.c0                       1.05404e-08
+xbase.xlo.xpg0.an                  2.01426e-08
+xbase.xlo.xpg0.bn                          1.8
+xbase.xlo.xpg0.x                           1.8
+xbase.xlo.pn0                      7.12302e-09
+xbase.xlo.p0                               1.8
+xbase.xlo.gn0                              1.8
+xbase.xlo.xpg0.xg1.n1                  1.41513
+xbase.xlo.g0                       7.12302e-09
+xbase.xlo.xpg1.an                  2.01426e-08
+xbase.xlo.xpg1.bn                          1.8
+xbase.xlo.xpg1.x                           1.8
+xbase.xlo.pn1                      7.12302e-09
+xbase.xlo.p1                               1.8
+xbase.xlo.gn1                              1.8
+xbase.xlo.xpg1.xg1.n1                  1.41513
+xbase.xlo.g1                       7.12302e-09
+xbase.xlo.xpg2.an                  2.01426e-08
+xbase.xlo.xpg2.bn                          1.8
+xbase.xlo.xpg2.x                           1.8
+xbase.xlo.pn2                      7.12302e-09
+xbase.xlo.p2                               1.8
+xbase.xlo.gn2                              1.8
+xbase.xlo.xpg2.xg1.n1                  1.41513
+xbase.xlo.g2                       7.12302e-09
+xbase.xlo.xpg3.an                  2.01426e-08
+xbase.xlo.xpg3.bn                          1.8
+xbase.xlo.xpg3.x                           1.8
+xbase.xlo.pn3                      7.12302e-09
+xbase.xlo.p3                               1.8
+xbase.xlo.gn3                              1.8
+xbase.xlo.xpg3.xg1.n1                  1.41513
+xbase.xlo.g3                       7.12302e-09
+xbase.xlo.xcy.t1a                          1.8
+xbase.xlo.xcy.xa1.n1                   1.41513
+xbase.xlo.c1                       2.18551e-08
+xbase.xlo.xcy.xc1.n1               1.09276e-08
+xbase.xlo.xcy.t2a                          1.8
+xbase.xlo.xcy.xa2.n1                   1.41513
+xbase.xlo.xcy.t2b                          1.8
+xbase.xlo.xcy.xb2.n1                   1.41345
+xbase.xlo.xcy.xb2.n2                   1.39203
+xbase.xlo.c2                       2.96139e-08
+xbase.xlo.xcy.xc2.n1               1.97426e-08
+xbase.xlo.xcy.xc2.n2                9.8713e-09
+xbase.xlo.xcy.t3a                          1.8
+xbase.xlo.xcy.xa3.n1                   1.41513
+xbase.xlo.xcy.t3b                          1.8
+xbase.xlo.xcy.xb3.n1                   1.41345
+xbase.xlo.xcy.xb3.n2                   1.39203
+xbase.xlo.xcy.t3c                          1.8
+xbase.xlo.xcy.xd3.n1                   1.41266
+xbase.xlo.xcy.xd3.n2                   1.39075
+xbase.xlo.xcy.xd3.n3                   1.37926
+xbase.xlo.c3                       3.78294e-08
+xbase.xlo.xcy.xc3.n1                2.8372e-08
+xbase.xlo.xcy.xc3.n2               1.89147e-08
+xbase.xlo.xcy.xc3.n3               9.45734e-09
+xbase.xlo.xcy.t4a                          1.8
+xbase.xlo.xcy.xa4.n1                   1.41513
+xbase.xlo.xcy.t4b                          1.8
+xbase.xlo.xcy.xb4.n1                   1.41345
+xbase.xlo.xcy.xb4.n2                   1.39203
+xbase.xlo.xcy.t4c                          1.8
+xbase.xlo.xcy.xd4.n1                   1.41266
+xbase.xlo.xcy.xd4.n2                   1.39075
+xbase.xlo.xcy.xd4.n3                   1.37926
+xbase.xlo.xcy.g30                  3.02672e-08
+xbase.xlo.xcy.xg30.n1              2.27004e-08
+xbase.xlo.xcy.xg30.n2              1.51336e-08
+xbase.xlo.xcy.xg30.n3              7.56681e-09
+xbase.xlo.xcy.p30n                 3.02672e-08
+xbase.xlo.xcy.xpn.n1               2.27004e-08
+xbase.xlo.xcy.xpn.n2               1.51336e-08
+xbase.xlo.xcy.xpn.n3               7.56681e-09
+xbase.xlo.xcy.p30                          1.8
+xbase.c4lon                                1.8
+xbase.xlo.xcy.xc4.n1                   1.41703
+xbase.xlo.xcy.xc4.p1                       1.8
+xbase.c4lo                         6.51393e-09
+xbase.xlo.xs0.cn                           1.8
+xbase.xlo.xs0.sx                   2.48945e-08
+sb0                                        1.8
+xbase.xlo.xs1.cn                           1.8
+xbase.xlo.xs1.sx                   3.62092e-08
+sb1                                        1.8
+xbase.xlo.xs2.cn                           1.8
+xbase.xlo.xs2.sx                    4.3968e-08
+sb2                                        1.8
+xbase.xlo.xs3.cn                           1.8
+xbase.xlo.xs3.sx                   5.21835e-08
+sb3                                        1.8
+xbase.xhi.cbn                              1.8
+xbase.xhi.c0                       1.05404e-08
+xbase.xhi.xpg0.an                  2.01426e-08
+xbase.xhi.xpg0.bn                          1.8
+xbase.xhi.xpg0.x                           1.8
+xbase.xhi.pn0                      7.12302e-09
+xbase.xhi.p0                               1.8
+xbase.xhi.gn0                              1.8
+xbase.xhi.xpg0.xg1.n1                  1.41513
+xbase.xhi.g0                       7.12302e-09
+xbase.xhi.xpg1.an                  2.01426e-08
+xbase.xhi.xpg1.bn                          1.8
+xbase.xhi.xpg1.x                           1.8
+xbase.xhi.pn1                      7.12302e-09
+xbase.xhi.p1                               1.8
+xbase.xhi.gn1                              1.8
+xbase.xhi.xpg1.xg1.n1                  1.41513
+xbase.xhi.g1                       7.12302e-09
+xbase.xhi.xpg2.an                  2.01426e-08
+xbase.xhi.xpg2.bn                          1.8
+xbase.xhi.xpg2.x                           1.8
+xbase.xhi.pn2                      7.12302e-09
+xbase.xhi.p2                               1.8
+xbase.xhi.gn2                              1.8
+xbase.xhi.xpg2.xg1.n1                  1.41513
+xbase.xhi.g2                       7.12302e-09
+xbase.xhi.xpg3.an                  2.01426e-08
+xbase.xhi.xpg3.bn                          1.8
+xbase.xhi.xpg3.x                           1.8
+xbase.xhi.pn3                      7.12302e-09
+xbase.xhi.p3                               1.8
+xbase.xhi.gn3                              1.8
+xbase.xhi.xpg3.xg1.n1                  1.41513
+xbase.xhi.g3                       7.12302e-09
+xbase.xhi.xcy.t1a                          1.8
+xbase.xhi.xcy.xa1.n1                   1.41513
+xbase.xhi.c1                       2.18551e-08
+xbase.xhi.xcy.xc1.n1               1.09276e-08
+xbase.xhi.xcy.t2a                          1.8
+xbase.xhi.xcy.xa2.n1                   1.41513
+xbase.xhi.xcy.t2b                          1.8
+xbase.xhi.xcy.xb2.n1                   1.41345
+xbase.xhi.xcy.xb2.n2                   1.39203
+xbase.xhi.c2                       2.96139e-08
+xbase.xhi.xcy.xc2.n1               1.97426e-08
+xbase.xhi.xcy.xc2.n2               9.87131e-09
+xbase.xhi.xcy.t3a                          1.8
+xbase.xhi.xcy.xa3.n1                   1.41513
+xbase.xhi.xcy.t3b                          1.8
+xbase.xhi.xcy.xb3.n1                   1.41345
+xbase.xhi.xcy.xb3.n2                   1.39203
+xbase.xhi.xcy.t3c                          1.8
+xbase.xhi.xcy.xd3.n1                   1.41266
+xbase.xhi.xcy.xd3.n2                   1.39075
+xbase.xhi.xcy.xd3.n3                   1.37926
+xbase.xhi.c3                       3.78294e-08
+xbase.xhi.xcy.xc3.n1                2.8372e-08
+xbase.xhi.xcy.xc3.n2               1.89147e-08
+xbase.xhi.xcy.xc3.n3               9.45734e-09
+xbase.xhi.xcy.t4a                          1.8
+xbase.xhi.xcy.xa4.n1                   1.41513
+xbase.xhi.xcy.t4b                          1.8
+xbase.xhi.xcy.xb4.n1                   1.41345
+xbase.xhi.xcy.xb4.n2                   1.39203
+xbase.xhi.xcy.t4c                          1.8
+xbase.xhi.xcy.xd4.n1                   1.41266
+xbase.xhi.xcy.xd4.n2                   1.39075
+xbase.xhi.xcy.xd4.n3                   1.37926
+xbase.xhi.xcy.g30                  3.02672e-08
+xbase.xhi.xcy.xg30.n1              2.27004e-08
+xbase.xhi.xcy.xg30.n2              1.51336e-08
+xbase.xhi.xcy.xg30.n3              7.56681e-09
+xbase.xhi.xcy.p30n                 3.02672e-08
+xbase.xhi.xcy.xpn.n1               2.27004e-08
+xbase.xhi.xcy.xpn.n2               1.51336e-08
+xbase.xhi.xcy.xpn.n3               7.56681e-09
+xbase.xhi.xcy.p30                          1.8
+xbase.c4hin                                1.8
+xbase.xhi.xcy.xc4.n1                   1.41703
+xbase.xhi.xcy.xc4.p1                       1.8
+coutb                              6.51393e-09
+xbase.xhi.xs0.cn                           1.8
+xbase.xhi.xs0.sx                   2.48945e-08
+sb4                                        1.8
+xbase.xhi.xs1.cn                           1.8
+xbase.xhi.xs1.sx                   3.62092e-08
+sb5                                        1.8
+xbase.xhi.xs2.cn                           1.8
+xbase.xhi.xs2.sx                    4.3968e-08
+sb6                                        1.8
+xbase.xhi.xs3.cn                           1.8
+xbase.xhi.xs3.sx                   5.21835e-08
+sb7                                        1.8
+xlb0.lo                            7.12302e-09
+xlb1.lo                            7.12302e-09
+xlb2.lo                            7.12302e-09
+xlb3.lo                            7.12302e-09
+xlb4.lo                            7.12302e-09
+xlb5.lo                            7.12302e-09
+xlb6.lo                            7.12302e-09
+xlb7.lo                            7.12302e-09
+xlbc.lo                                    1.8
+xsimd.xlo.cbn                              1.8
+xsimd.xlo.c0                       1.05404e-08
+xsimd.xlo.xpg0.an                  2.01426e-08
+xsimd.xlo.xpg0.bn                          1.8
+xsimd.xlo.xpg0.x                           1.8
+xsimd.xlo.pn0                      7.12302e-09
+xsimd.xlo.p0                               1.8
+xsimd.xlo.gn0                              1.8
+xsimd.xlo.xpg0.xg1.n1                  1.41513
+xsimd.xlo.g0                       7.12302e-09
+xsimd.xlo.xpg1.an                  2.01426e-08
+xsimd.xlo.xpg1.bn                          1.8
+xsimd.xlo.xpg1.x                           1.8
+xsimd.xlo.pn1                      7.12302e-09
+xsimd.xlo.p1                               1.8
+xsimd.xlo.gn1                              1.8
+xsimd.xlo.xpg1.xg1.n1                  1.41513
+xsimd.xlo.g1                       7.12302e-09
+xsimd.xlo.xpg2.an                  2.01426e-08
+xsimd.xlo.xpg2.bn                          1.8
+xsimd.xlo.xpg2.x                           1.8
+xsimd.xlo.pn2                      7.12302e-09
+xsimd.xlo.p2                               1.8
+xsimd.xlo.gn2                              1.8
+xsimd.xlo.xpg2.xg1.n1                  1.41513
+xsimd.xlo.g2                       7.12302e-09
+xsimd.xlo.xpg3.an                  2.01426e-08
+xsimd.xlo.xpg3.bn                          1.8
+xsimd.xlo.xpg3.x                           1.8
+xsimd.xlo.pn3                      7.12302e-09
+xsimd.xlo.p3                               1.8
+xsimd.xlo.gn3                              1.8
+xsimd.xlo.xpg3.xg1.n1                  1.41513
+xsimd.xlo.g3                       7.12302e-09
+xsimd.xlo.xcy.t1a                          1.8
+xsimd.xlo.xcy.xa1.n1                   1.41513
+xsimd.xlo.c1                       2.18551e-08
+xsimd.xlo.xcy.xc1.n1               1.09276e-08
+xsimd.xlo.xcy.t2a                          1.8
+xsimd.xlo.xcy.xa2.n1                   1.41513
+xsimd.xlo.xcy.t2b                          1.8
+xsimd.xlo.xcy.xb2.n1                   1.41345
+xsimd.xlo.xcy.xb2.n2                   1.39203
+xsimd.xlo.c2                       2.96139e-08
+xsimd.xlo.xcy.xc2.n1               1.97426e-08
+xsimd.xlo.xcy.xc2.n2                9.8713e-09
+xsimd.xlo.xcy.t3a                          1.8
+xsimd.xlo.xcy.xa3.n1                   1.41513
+xsimd.xlo.xcy.t3b                          1.8
+xsimd.xlo.xcy.xb3.n1                   1.41345
+xsimd.xlo.xcy.xb3.n2                   1.39203
+xsimd.xlo.xcy.t3c                          1.8
+xsimd.xlo.xcy.xd3.n1                   1.41266
+xsimd.xlo.xcy.xd3.n2                   1.39075
+xsimd.xlo.xcy.xd3.n3                   1.37926
+xsimd.xlo.c3                       3.78294e-08
+xsimd.xlo.xcy.xc3.n1                2.8372e-08
+xsimd.xlo.xcy.xc3.n2               1.89147e-08
+xsimd.xlo.xcy.xc3.n3               9.45734e-09
+xsimd.xlo.xcy.t4a                          1.8
+xsimd.xlo.xcy.xa4.n1                   1.41513
+xsimd.xlo.xcy.t4b                          1.8
+xsimd.xlo.xcy.xb4.n1                   1.41345
+xsimd.xlo.xcy.xb4.n2                   1.39203
+xsimd.xlo.xcy.t4c                          1.8
+xsimd.xlo.xcy.xd4.n1                   1.41266
+xsimd.xlo.xcy.xd4.n2                   1.39075
+xsimd.xlo.xcy.xd4.n3                   1.37926
+xsimd.xlo.xcy.g30                  3.02672e-08
+xsimd.xlo.xcy.xg30.n1              2.27004e-08
+xsimd.xlo.xcy.xg30.n2              1.51336e-08
+xsimd.xlo.xcy.xg30.n3              7.56681e-09
+xsimd.xlo.xcy.p30n                 3.02672e-08
+xsimd.xlo.xcy.xpn.n1               2.27004e-08
+xsimd.xlo.xcy.xpn.n2               1.51336e-08
+xsimd.xlo.xcy.xpn.n3               7.56681e-09
+xsimd.xlo.xcy.p30                          1.8
+xsimd.c4lon                                1.8
+xsimd.xlo.xcy.xc4.n1                   1.41703
+xsimd.xlo.xcy.xc4.p1                       1.8
+c4los                              6.51393e-09
+xsimd.xlo.xs0.cn                           1.8
+xsimd.xlo.xs0.sx                   2.48945e-08
+ss0                                        1.8
+xsimd.xlo.xs1.cn                           1.8
+xsimd.xlo.xs1.sx                   3.62092e-08
+ss1                                        1.8
+xsimd.xlo.xs2.cn                           1.8
+xsimd.xlo.xs2.sx                    4.3968e-08
+ss2                                        1.8
+xsimd.xlo.xs3.cn                           1.8
+xsimd.xlo.xs3.sx                   5.21835e-08
+ss3                                        1.8
+xsimd.cin1                         1.22818e-08
+xsimd.xgate.p1                             1.8
+xsimd.xhi.cbn                              1.8
+xsimd.xhi.c0                       1.08531e-08
+xsimd.xhi.xpg0.an                  2.01426e-08
+xsimd.xhi.xpg0.bn                          1.8
+xsimd.xhi.xpg0.x                           1.8
+xsimd.xhi.pn0                      7.12302e-09
+xsimd.xhi.p0                               1.8
+xsimd.xhi.gn0                              1.8
+xsimd.xhi.xpg0.xg1.n1                  1.41513
+xsimd.xhi.g0                       7.12302e-09
+xsimd.xhi.xpg1.an                  2.01426e-08
+xsimd.xhi.xpg1.bn                          1.8
+xsimd.xhi.xpg1.x                           1.8
+xsimd.xhi.pn1                      7.12302e-09
+xsimd.xhi.p1                               1.8
+xsimd.xhi.gn1                              1.8
+xsimd.xhi.xpg1.xg1.n1                  1.41513
+xsimd.xhi.g1                       7.12302e-09
+xsimd.xhi.xpg2.an                  2.01426e-08
+xsimd.xhi.xpg2.bn                          1.8
+xsimd.xhi.xpg2.x                           1.8
+xsimd.xhi.pn2                      7.12302e-09
+xsimd.xhi.p2                               1.8
+xsimd.xhi.gn2                              1.8
+xsimd.xhi.xpg2.xg1.n1                  1.41513
+xsimd.xhi.g2                       7.12302e-09
+xsimd.xhi.xpg3.an                  2.01426e-08
+xsimd.xhi.xpg3.bn                          1.8
+xsimd.xhi.xpg3.x                           1.8
+xsimd.xhi.pn3                      7.12302e-09
+xsimd.xhi.p3                               1.8
+xsimd.xhi.gn3                              1.8
+xsimd.xhi.xpg3.xg1.n1                  1.41513
+xsimd.xhi.g3                       7.12302e-09
+xsimd.xhi.xcy.t1a                          1.8
+xsimd.xhi.xcy.xa1.n1                   1.41513
+xsimd.xhi.c1                       2.24805e-08
+xsimd.xhi.xcy.xc1.n1               1.12403e-08
+xsimd.xhi.xcy.t2a                          1.8
+xsimd.xhi.xcy.xa2.n1                   1.41513
+xsimd.xhi.xcy.t2b                          1.8
+xsimd.xhi.xcy.xb2.n1                   1.41345
+xsimd.xhi.xcy.xb2.n2                   1.39203
+xsimd.xhi.c2                       3.02611e-08
+xsimd.xhi.xcy.xc2.n1               2.01741e-08
+xsimd.xhi.xcy.xc2.n2                1.0087e-08
+xsimd.xhi.xcy.t3a                          1.8
+xsimd.xhi.xcy.xa3.n1                   1.41503
+xsimd.xhi.xcy.t3b                          1.8
+xsimd.xhi.xcy.xb3.n1                   1.41332
+xsimd.xhi.xcy.xb3.n2                   1.39194
+xsimd.xhi.xcy.t3c                          1.8
+xsimd.xhi.xcy.xd3.n1                   1.41252
+xsimd.xhi.xcy.xd3.n2                   1.39064
+xsimd.xhi.xcy.xd3.n3                   1.37917
+xsimd.xhi.c3                       3.86787e-08
+xsimd.xhi.xcy.xc3.n1                2.9009e-08
+xsimd.xhi.xcy.xc3.n2               1.93394e-08
+xsimd.xhi.xcy.xc3.n3               9.66968e-09
+xsimd.xhi.xcy.t4a                          1.8
+xsimd.xhi.xcy.xa4.n1                   1.41553
+xsimd.xhi.xcy.t4b                          1.8
+xsimd.xhi.xcy.xb4.n1                   1.41394
+xsimd.xhi.xcy.xb4.n2                   1.39239
+xsimd.xhi.xcy.t4c                          1.8
+xsimd.xhi.xcy.xd4.n1                   1.41293
+xsimd.xhi.xcy.xd4.n2                   1.39097
+xsimd.xhi.xcy.xd4.n3                   1.37944
+xsimd.xhi.xcy.g30                  2.99651e-08
+xsimd.xhi.xcy.xg30.n1              2.24738e-08
+xsimd.xhi.xcy.xg30.n2              1.49826e-08
+xsimd.xhi.xcy.xg30.n3              7.49128e-09
+xsimd.xhi.xcy.p30n                 2.99651e-08
+xsimd.xhi.xcy.xpn.n1               2.24738e-08
+xsimd.xhi.xcy.xpn.n2               1.49825e-08
+xsimd.xhi.xcy.xpn.n3               7.49127e-09
+xsimd.xhi.xcy.p30                          1.8
+xsimd.c4hin                                1.8
+xsimd.xhi.xcy.xc4.n1                   1.41716
+xsimd.xhi.xcy.xc4.p1                       1.8
+couts                              6.49779e-09
+xsimd.xhi.xs0.cn                           1.8
+xsimd.xhi.xs0.sx                   2.56955e-08
+ss4                                        1.8
+xsimd.xhi.xs1.cn                           1.8
+xsimd.xhi.xs1.sx                   3.73229e-08
+ss5                                        1.8
+xsimd.xhi.xs2.cn                           1.8
+xsimd.xhi.xs2.sx                   4.51035e-08
+ss6                                        1.8
+xsimd.xhi.xs3.cn                           1.8
+xsimd.xhi.xs3.sx                   5.35211e-08
+ss7                                        1.8
+xls0.lo                            7.11605e-09
+xls1.lo                            7.11605e-09
+xls2.lo                            7.11605e-09
+xls3.lo                            7.11605e-09
+xls4.lo                            7.11605e-09
+xls5.lo                            7.11605e-09
+xls6.lo                            7.11605e-09
+xls7.lo                            7.11605e-09
+xlsc.lo                                    1.8
+xls_c4.lo                                  1.8
+vcin#branch                                  0
+vzero#branch                                 0
+vone#branch                       -3.38595e-10
+vdd#branch                        -4.60645e-09
+
+
+No. of Data Rows : 6020
+
+  Measurements for Transient Analysis
+
+tpd_base_s7_rise    =  9.104499e-10 targ=  2.935450e-09 trig=  2.025000e-09
+tpd_simd_s7_rise    =  9.491294e-10 targ=  2.974129e-09 trig=  2.025000e-09
+delta_tpd_rise_ps   =  3.86795e+01
+pct_delay_rise      =  4.24839e+00
+tpd_base_s7_fall    =  9.042130e-10 targ=  7.979213e-09 trig=  7.075000e-09
+tpd_simd_s7_fall    =  9.594452e-10 targ=  8.034445e-09 trig=  7.075000e-09
+delta_tpd_fall_ps   =  5.52322e+01
+pct_delay_fall      =  6.10831e+00
+tpd_base_cout_rise  =  5.974362e-10 targ=  2.622436e-09 trig=  2.025000e-09
+tpd_simd_cout_rise  =  6.373002e-10 targ=  2.662300e-09 trig=  2.025000e-09
+tpd_base_cout_fall  =  6.271352e-10 targ=  7.702135e-09 trig=  7.075000e-09
+tpd_simd_cout_fall  =  6.816426e-10 targ=  7.756643e-09 trig=  7.075000e-09
+tpd_base_max        =  9.10450e-10
+tpd_simd_max        =  9.59445e-10
+
+Warning from checkvalid: vector tpd_base_s7_rise is not available or has zero length.
+Warning from checkvalid: vector tpd_base_s7_fall is not available or has zero length.
+Warning from checkvalid: vector tpd_base_cout_rise is not available or has zero length.
+
+Warning: command 'plot' is not available during batch simulation, ignored!
+    You may use Gnuplot instead.
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vdd                                        1.8
+vh                                         1.8
+vl                                           0
+cin                                          0
+xbase.xlo.cbn                              1.8
+xbase.xlo.c0                       1.05404e-08
+xbase.xlo.xpg0.an                  2.01426e-08
+xbase.xlo.xpg0.bn                          1.8
+xbase.xlo.xpg0.x                           1.8
+xbase.xlo.pn0                      7.12302e-09
+xbase.xlo.p0                               1.8
+xbase.xlo.gn0                              1.8
+xbase.xlo.xpg0.xg1.n1                  1.41513
+xbase.xlo.g0                       7.12302e-09
+xbase.xlo.xpg1.an                  2.01426e-08
+xbase.xlo.xpg1.bn                          1.8
+xbase.xlo.xpg1.x                           1.8
+xbase.xlo.pn1                      7.12302e-09
+xbase.xlo.p1                               1.8
+xbase.xlo.gn1                              1.8
+xbase.xlo.xpg1.xg1.n1                  1.41513
+xbase.xlo.g1                       7.12302e-09
+xbase.xlo.xpg2.an                  2.01426e-08
+xbase.xlo.xpg2.bn                          1.8
+xbase.xlo.xpg2.x                           1.8
+xbase.xlo.pn2                      7.12302e-09
+xbase.xlo.p2                               1.8
+xbase.xlo.gn2                              1.8
+xbase.xlo.xpg2.xg1.n1                  1.41513
+xbase.xlo.g2                       7.12302e-09
+xbase.xlo.xpg3.an                  2.01426e-08
+xbase.xlo.xpg3.bn                          1.8
+xbase.xlo.xpg3.x                           1.8
+xbase.xlo.pn3                      7.12302e-09
+xbase.xlo.p3                               1.8
+xbase.xlo.gn3                              1.8
+xbase.xlo.xpg3.xg1.n1                  1.41513
+xbase.xlo.g3                       7.12302e-09
+xbase.xlo.xcy.t1a                          1.8
+xbase.xlo.xcy.xa1.n1                   1.41513
+xbase.xlo.c1                       2.18551e-08
+xbase.xlo.xcy.xc1.n1               1.09276e-08
+xbase.xlo.xcy.t2a                          1.8
+xbase.xlo.xcy.xa2.n1                   1.41513
+xbase.xlo.xcy.t2b                          1.8
+xbase.xlo.xcy.xb2.n1                   1.41345
+xbase.xlo.xcy.xb2.n2                   1.39203
+xbase.xlo.c2                       2.96139e-08
+xbase.xlo.xcy.xc2.n1               1.97426e-08
+xbase.xlo.xcy.xc2.n2                9.8713e-09
+xbase.xlo.xcy.t3a                          1.8
+xbase.xlo.xcy.xa3.n1                   1.41513
+xbase.xlo.xcy.t3b                          1.8
+xbase.xlo.xcy.xb3.n1                   1.41345
+xbase.xlo.xcy.xb3.n2                   1.39203
+xbase.xlo.xcy.t3c                          1.8
+xbase.xlo.xcy.xd3.n1                   1.41266
+xbase.xlo.xcy.xd3.n2                   1.39075
+xbase.xlo.xcy.xd3.n3                   1.37926
+xbase.xlo.c3                       3.78294e-08
+xbase.xlo.xcy.xc3.n1                2.8372e-08
+xbase.xlo.xcy.xc3.n2               1.89147e-08
+xbase.xlo.xcy.xc3.n3               9.45734e-09
+xbase.xlo.xcy.t4a                          1.8
+xbase.xlo.xcy.xa4.n1                   1.41513
+xbase.xlo.xcy.t4b                          1.8
+xbase.xlo.xcy.xb4.n1                   1.41345
+xbase.xlo.xcy.xb4.n2                   1.39203
+xbase.xlo.xcy.t4c                          1.8
+xbase.xlo.xcy.xd4.n1                   1.41266
+xbase.xlo.xcy.xd4.n2                   1.39075
+xbase.xlo.xcy.xd4.n3                   1.37926
+xbase.xlo.xcy.g30                  3.02672e-08
+xbase.xlo.xcy.xg30.n1              2.27004e-08
+xbase.xlo.xcy.xg30.n2              1.51336e-08
+xbase.xlo.xcy.xg30.n3              7.56681e-09
+xbase.xlo.xcy.p30n                 3.02672e-08
+xbase.xlo.xcy.xpn.n1               2.27004e-08
+xbase.xlo.xcy.xpn.n2               1.51336e-08
+xbase.xlo.xcy.xpn.n3               7.56681e-09
+xbase.xlo.xcy.p30                          1.8
+xbase.c4lon                                1.8
+xbase.xlo.xcy.xc4.n1                   1.41703
+xbase.xlo.xcy.xc4.p1                       1.8
+xbase.c4lo                         6.51393e-09
+xbase.xlo.xs0.cn                           1.8
+xbase.xlo.xs0.sx                   2.48945e-08
+sb0                                        1.8
+xbase.xlo.xs1.cn                           1.8
+xbase.xlo.xs1.sx                   3.62092e-08
+sb1                                        1.8
+xbase.xlo.xs2.cn                           1.8
+xbase.xlo.xs2.sx                    4.3968e-08
+sb2                                        1.8
+xbase.xlo.xs3.cn                           1.8
+xbase.xlo.xs3.sx                   5.21835e-08
+sb3                                        1.8
+xbase.xhi.cbn                              1.8
+xbase.xhi.c0                       1.05404e-08
+xbase.xhi.xpg0.an                  2.01426e-08
+xbase.xhi.xpg0.bn                          1.8
+xbase.xhi.xpg0.x                           1.8
+xbase.xhi.pn0                      7.12302e-09
+xbase.xhi.p0                               1.8
+xbase.xhi.gn0                              1.8
+xbase.xhi.xpg0.xg1.n1                  1.41513
+xbase.xhi.g0                       7.12302e-09
+xbase.xhi.xpg1.an                  2.01426e-08
+xbase.xhi.xpg1.bn                          1.8
+xbase.xhi.xpg1.x                           1.8
+xbase.xhi.pn1                      7.12302e-09
+xbase.xhi.p1                               1.8
+xbase.xhi.gn1                              1.8
+xbase.xhi.xpg1.xg1.n1                  1.41513
+xbase.xhi.g1                       7.12302e-09
+xbase.xhi.xpg2.an                  2.01426e-08
+xbase.xhi.xpg2.bn                          1.8
+xbase.xhi.xpg2.x                           1.8
+xbase.xhi.pn2                      7.12302e-09
+xbase.xhi.p2                               1.8
+xbase.xhi.gn2                              1.8
+xbase.xhi.xpg2.xg1.n1                  1.41513
+xbase.xhi.g2                       7.12302e-09
+xbase.xhi.xpg3.an                  2.01426e-08
+xbase.xhi.xpg3.bn                          1.8
+xbase.xhi.xpg3.x                           1.8
+xbase.xhi.pn3                      7.12302e-09
+xbase.xhi.p3                               1.8
+xbase.xhi.gn3                              1.8
+xbase.xhi.xpg3.xg1.n1                  1.41513
+xbase.xhi.g3                       7.12302e-09
+xbase.xhi.xcy.t1a                          1.8
+xbase.xhi.xcy.xa1.n1                   1.41513
+xbase.xhi.c1                       2.18551e-08
+xbase.xhi.xcy.xc1.n1               1.09276e-08
+xbase.xhi.xcy.t2a                          1.8
+xbase.xhi.xcy.xa2.n1                   1.41513
+xbase.xhi.xcy.t2b                          1.8
+xbase.xhi.xcy.xb2.n1                   1.41345
+xbase.xhi.xcy.xb2.n2                   1.39203
+xbase.xhi.c2                       2.96139e-08
+xbase.xhi.xcy.xc2.n1               1.97426e-08
+xbase.xhi.xcy.xc2.n2               9.87131e-09
+xbase.xhi.xcy.t3a                          1.8
+xbase.xhi.xcy.xa3.n1                   1.41513
+xbase.xhi.xcy.t3b                          1.8
+xbase.xhi.xcy.xb3.n1                   1.41345
+xbase.xhi.xcy.xb3.n2                   1.39203
+xbase.xhi.xcy.t3c                          1.8
+xbase.xhi.xcy.xd3.n1                   1.41266
+xbase.xhi.xcy.xd3.n2                   1.39075
+xbase.xhi.xcy.xd3.n3                   1.37926
+xbase.xhi.c3                       3.78294e-08
+xbase.xhi.xcy.xc3.n1                2.8372e-08
+xbase.xhi.xcy.xc3.n2               1.89147e-08
+xbase.xhi.xcy.xc3.n3               9.45734e-09
+xbase.xhi.xcy.t4a                          1.8
+xbase.xhi.xcy.xa4.n1                   1.41513
+xbase.xhi.xcy.t4b                          1.8
+xbase.xhi.xcy.xb4.n1                   1.41345
+xbase.xhi.xcy.xb4.n2                   1.39203
+xbase.xhi.xcy.t4c                          1.8
+xbase.xhi.xcy.xd4.n1                   1.41266
+xbase.xhi.xcy.xd4.n2                   1.39075
+xbase.xhi.xcy.xd4.n3                   1.37926
+xbase.xhi.xcy.g30                  3.02672e-08
+xbase.xhi.xcy.xg30.n1              2.27004e-08
+xbase.xhi.xcy.xg30.n2              1.51336e-08
+xbase.xhi.xcy.xg30.n3              7.56681e-09
+xbase.xhi.xcy.p30n                 3.02672e-08
+xbase.xhi.xcy.xpn.n1               2.27004e-08
+xbase.xhi.xcy.xpn.n2               1.51336e-08
+xbase.xhi.xcy.xpn.n3               7.56681e-09
+xbase.xhi.xcy.p30                          1.8
+xbase.c4hin                                1.8
+xbase.xhi.xcy.xc4.n1                   1.41703
+xbase.xhi.xcy.xc4.p1                       1.8
+coutb                              6.51393e-09
+xbase.xhi.xs0.cn                           1.8
+xbase.xhi.xs0.sx                   2.48945e-08
+sb4                                        1.8
+xbase.xhi.xs1.cn                           1.8
+xbase.xhi.xs1.sx                   3.62092e-08
+sb5                                        1.8
+xbase.xhi.xs2.cn                           1.8
+xbase.xhi.xs2.sx                    4.3968e-08
+sb6                                        1.8
+xbase.xhi.xs3.cn                           1.8
+xbase.xhi.xs3.sx                   5.21835e-08
+sb7                                        1.8
+xlb0.lo                            7.12302e-09
+xlb1.lo                            7.12302e-09
+xlb2.lo                            7.12302e-09
+xlb3.lo                            7.12302e-09
+xlb4.lo                            7.12302e-09
+xlb5.lo                            7.12302e-09
+xlb6.lo                            7.12302e-09
+xlb7.lo                            7.12302e-09
+xlbc.lo                                    1.8
+xsimd.xlo.cbn                              1.8
+xsimd.xlo.c0                       1.05404e-08
+xsimd.xlo.xpg0.an                  2.01426e-08
+xsimd.xlo.xpg0.bn                          1.8
+xsimd.xlo.xpg0.x                           1.8
+xsimd.xlo.pn0                      7.12302e-09
+xsimd.xlo.p0                               1.8
+xsimd.xlo.gn0                              1.8
+xsimd.xlo.xpg0.xg1.n1                  1.41513
+xsimd.xlo.g0                       7.12302e-09
+xsimd.xlo.xpg1.an                  2.01426e-08
+xsimd.xlo.xpg1.bn                          1.8
+xsimd.xlo.xpg1.x                           1.8
+xsimd.xlo.pn1                      7.12302e-09
+xsimd.xlo.p1                               1.8
+xsimd.xlo.gn1                              1.8
+xsimd.xlo.xpg1.xg1.n1                  1.41513
+xsimd.xlo.g1                       7.12302e-09
+xsimd.xlo.xpg2.an                  2.01426e-08
+xsimd.xlo.xpg2.bn                          1.8
+xsimd.xlo.xpg2.x                           1.8
+xsimd.xlo.pn2                      7.12302e-09
+xsimd.xlo.p2                               1.8
+xsimd.xlo.gn2                              1.8
+xsimd.xlo.xpg2.xg1.n1                  1.41513
+xsimd.xlo.g2                       7.12302e-09
+xsimd.xlo.xpg3.an                  2.01426e-08
+xsimd.xlo.xpg3.bn                          1.8
+xsimd.xlo.xpg3.x                           1.8
+xsimd.xlo.pn3                      7.12302e-09
+xsimd.xlo.p3                               1.8
+xsimd.xlo.gn3                              1.8
+xsimd.xlo.xpg3.xg1.n1                  1.41513
+xsimd.xlo.g3                       7.12302e-09
+xsimd.xlo.xcy.t1a                          1.8
+xsimd.xlo.xcy.xa1.n1                   1.41513
+xsimd.xlo.c1                       2.18551e-08
+xsimd.xlo.xcy.xc1.n1               1.09276e-08
+xsimd.xlo.xcy.t2a                          1.8
+xsimd.xlo.xcy.xa2.n1                   1.41513
+xsimd.xlo.xcy.t2b                          1.8
+xsimd.xlo.xcy.xb2.n1                   1.41345
+xsimd.xlo.xcy.xb2.n2                   1.39203
+xsimd.xlo.c2                       2.96139e-08
+xsimd.xlo.xcy.xc2.n1               1.97426e-08
+xsimd.xlo.xcy.xc2.n2                9.8713e-09
+xsimd.xlo.xcy.t3a                          1.8
+xsimd.xlo.xcy.xa3.n1                   1.41513
+xsimd.xlo.xcy.t3b                          1.8
+xsimd.xlo.xcy.xb3.n1                   1.41345
+xsimd.xlo.xcy.xb3.n2                   1.39203
+xsimd.xlo.xcy.t3c                          1.8
+xsimd.xlo.xcy.xd3.n1                   1.41266
+xsimd.xlo.xcy.xd3.n2                   1.39075
+xsimd.xlo.xcy.xd3.n3                   1.37926
+xsimd.xlo.c3                       3.78294e-08
+xsimd.xlo.xcy.xc3.n1                2.8372e-08
+xsimd.xlo.xcy.xc3.n2               1.89147e-08
+xsimd.xlo.xcy.xc3.n3               9.45734e-09
+xsimd.xlo.xcy.t4a                          1.8
+xsimd.xlo.xcy.xa4.n1                   1.41513
+xsimd.xlo.xcy.t4b                          1.8
+xsimd.xlo.xcy.xb4.n1                   1.41345
+xsimd.xlo.xcy.xb4.n2                   1.39203
+xsimd.xlo.xcy.t4c                          1.8
+xsimd.xlo.xcy.xd4.n1                   1.41266
+xsimd.xlo.xcy.xd4.n2                   1.39075
+xsimd.xlo.xcy.xd4.n3                   1.37926
+xsimd.xlo.xcy.g30                  3.02672e-08
+xsimd.xlo.xcy.xg30.n1              2.27004e-08
+xsimd.xlo.xcy.xg30.n2              1.51336e-08
+xsimd.xlo.xcy.xg30.n3              7.56681e-09
+xsimd.xlo.xcy.p30n                 3.02672e-08
+xsimd.xlo.xcy.xpn.n1               2.27004e-08
+xsimd.xlo.xcy.xpn.n2               1.51336e-08
+xsimd.xlo.xcy.xpn.n3               7.56681e-09
+xsimd.xlo.xcy.p30                          1.8
+xsimd.c4lon                                1.8
+xsimd.xlo.xcy.xc4.n1                   1.41703
+xsimd.xlo.xcy.xc4.p1                       1.8
+c4los                              6.51393e-09
+xsimd.xlo.xs0.cn                           1.8
+xsimd.xlo.xs0.sx                   2.48945e-08
+ss0                                        1.8
+xsimd.xlo.xs1.cn                           1.8
+xsimd.xlo.xs1.sx                   3.62092e-08
+ss1                                        1.8
+xsimd.xlo.xs2.cn                           1.8
+xsimd.xlo.xs2.sx                    4.3968e-08
+ss2                                        1.8
+xsimd.xlo.xs3.cn                           1.8
+xsimd.xlo.xs3.sx                   5.21835e-08
+ss3                                        1.8
+xsimd.cin1                         1.22818e-08
+xsimd.xgate.p1                             1.8
+xsimd.xhi.cbn                              1.8
+xsimd.xhi.c0                       1.08531e-08
+xsimd.xhi.xpg0.an                  2.01426e-08
+xsimd.xhi.xpg0.bn                          1.8
+xsimd.xhi.xpg0.x                           1.8
+xsimd.xhi.pn0                      7.12302e-09
+xsimd.xhi.p0                               1.8
+xsimd.xhi.gn0                              1.8
+xsimd.xhi.xpg0.xg1.n1                  1.41513
+xsimd.xhi.g0                       7.12302e-09
+xsimd.xhi.xpg1.an                  2.01426e-08
+xsimd.xhi.xpg1.bn                          1.8
+xsimd.xhi.xpg1.x                           1.8
+xsimd.xhi.pn1                      7.12302e-09
+xsimd.xhi.p1                               1.8
+xsimd.xhi.gn1                              1.8
+xsimd.xhi.xpg1.xg1.n1                  1.41513
+xsimd.xhi.g1                       7.12302e-09
+xsimd.xhi.xpg2.an                  2.01426e-08
+xsimd.xhi.xpg2.bn                          1.8
+xsimd.xhi.xpg2.x                           1.8
+xsimd.xhi.pn2                      7.12302e-09
+xsimd.xhi.p2                               1.8
+xsimd.xhi.gn2                              1.8
+xsimd.xhi.xpg2.xg1.n1                  1.41513
+xsimd.xhi.g2                       7.12302e-09
+xsimd.xhi.xpg3.an                  2.01426e-08
+xsimd.xhi.xpg3.bn                          1.8
+xsimd.xhi.xpg3.x                           1.8
+xsimd.xhi.pn3                      7.12302e-09
+xsimd.xhi.p3                               1.8
+xsimd.xhi.gn3                              1.8
+xsimd.xhi.xpg3.xg1.n1                  1.41513
+xsimd.xhi.g3                       7.12302e-09
+xsimd.xhi.xcy.t1a                          1.8
+xsimd.xhi.xcy.xa1.n1                   1.41513
+xsimd.xhi.c1                       2.24805e-08
+xsimd.xhi.xcy.xc1.n1               1.12403e-08
+xsimd.xhi.xcy.t2a                          1.8
+xsimd.xhi.xcy.xa2.n1                   1.41513
+xsimd.xhi.xcy.t2b                          1.8
+xsimd.xhi.xcy.xb2.n1                   1.41345
+xsimd.xhi.xcy.xb2.n2                   1.39203
+xsimd.xhi.c2                       3.02611e-08
+xsimd.xhi.xcy.xc2.n1               2.01741e-08
+xsimd.xhi.xcy.xc2.n2                1.0087e-08
+xsimd.xhi.xcy.t3a                          1.8
+xsimd.xhi.xcy.xa3.n1                   1.41503
+xsimd.xhi.xcy.t3b                          1.8
+xsimd.xhi.xcy.xb3.n1                   1.41332
+xsimd.xhi.xcy.xb3.n2                   1.39194
+xsimd.xhi.xcy.t3c                          1.8
+xsimd.xhi.xcy.xd3.n1                   1.41252
+xsimd.xhi.xcy.xd3.n2                   1.39064
+xsimd.xhi.xcy.xd3.n3                   1.37917
+xsimd.xhi.c3                       3.86787e-08
+xsimd.xhi.xcy.xc3.n1                2.9009e-08
+xsimd.xhi.xcy.xc3.n2               1.93394e-08
+xsimd.xhi.xcy.xc3.n3               9.66968e-09
+xsimd.xhi.xcy.t4a                          1.8
+xsimd.xhi.xcy.xa4.n1                   1.41553
+xsimd.xhi.xcy.t4b                          1.8
+xsimd.xhi.xcy.xb4.n1                   1.41394
+xsimd.xhi.xcy.xb4.n2                   1.39239
+xsimd.xhi.xcy.t4c                          1.8
+xsimd.xhi.xcy.xd4.n1                   1.41293
+xsimd.xhi.xcy.xd4.n2                   1.39097
+xsimd.xhi.xcy.xd4.n3                   1.37944
+xsimd.xhi.xcy.g30                  2.99651e-08
+xsimd.xhi.xcy.xg30.n1              2.24738e-08
+xsimd.xhi.xcy.xg30.n2              1.49826e-08
+xsimd.xhi.xcy.xg30.n3              7.49128e-09
+xsimd.xhi.xcy.p30n                 2.99651e-08
+xsimd.xhi.xcy.xpn.n1               2.24738e-08
+xsimd.xhi.xcy.xpn.n2               1.49825e-08
+xsimd.xhi.xcy.xpn.n3               7.49127e-09
+xsimd.xhi.xcy.p30                          1.8
+xsimd.c4hin                                1.8
+xsimd.xhi.xcy.xc4.n1                   1.41716
+xsimd.xhi.xcy.xc4.p1                       1.8
+couts                              6.49779e-09
+xsimd.xhi.xs0.cn                           1.8
+xsimd.xhi.xs0.sx                   2.56955e-08
+ss4                                        1.8
+xsimd.xhi.xs1.cn                           1.8
+xsimd.xhi.xs1.sx                   3.73229e-08
+ss5                                        1.8
+xsimd.xhi.xs2.cn                           1.8
+xsimd.xhi.xs2.sx                   4.51035e-08
+ss6                                        1.8
+xsimd.xhi.xs3.cn                           1.8
+xsimd.xhi.xs3.sx                   5.35211e-08
+ss7                                        1.8
+xls0.lo                            7.11605e-09
+xls1.lo                            7.11605e-09
+xls2.lo                            7.11605e-09
+xls3.lo                            7.11605e-09
+xls4.lo                            7.11605e-09
+xls5.lo                            7.11605e-09
+xls6.lo                            7.11605e-09
+xls7.lo                            7.11605e-09
+xlsc.lo                                    1.8
+xls_c4.lo                                  1.8
+vcin#branch                                  0
+vzero#branch                                 0
+vone#branch                       -3.38595e-10
+vdd#branch                        -4.60645e-09
+
+
+No. of Data Rows : 6020
+
+  Measurements for Transient Analysis
+
+tpd_base_s7_rise    =  9.104499e-10 targ=  2.935450e-09 trig=  2.025000e-09
+tpd_simd_s7_rise    =  9.491294e-10 targ=  2.974129e-09 trig=  2.025000e-09
+Netlist line no. 48:
+insertnumber: fails.
+  s = ".meas tran delta_tpd_rise_ps param=    3.867948622553156e+01   " u="  3.867948622553156e+01  " id=0
+delta_tpd_rise_ps   =   failed
+Netlist line no. 49:
+insertnumber: fails.
+  s = ".meas tran pct_delay_rise param=    4.248392381816975e+00   " u="  4.248392381816975e+00  " id=0
+pct_delay_rise      =   failed
+tpd_base_s7_fall    =  9.042130e-10 targ=  7.979213e-09 trig=  7.075000e-09
+tpd_simd_s7_fall    =  9.594452e-10 targ=  8.034445e-09 trig=  7.075000e-09
+Netlist line no. 54:
+insertnumber: fails.
+  s = ".meas tran delta_tpd_fall_ps param=    5.523215669701791e+01   " u="  5.523215669701791e+01  " id=0
+delta_tpd_fall_ps   =   failed
+Netlist line no. 55:
+insertnumber: fails.
+  s = ".meas tran pct_delay_fall param=    6.108312387787601e+00   " u="  6.108312387787601e+00  " id=0
+pct_delay_fall      =   failed
+tpd_base_cout_rise  =  5.974362e-10 targ=  2.622436e-09 trig=  2.025000e-09
+tpd_simd_cout_rise  =  6.373002e-10 targ=  2.662300e-09 trig=  2.025000e-09
+tpd_base_cout_fall  =  6.271352e-10 targ=  7.702135e-09 trig=  7.075000e-09
+tpd_simd_cout_fall  =  6.816426e-10 targ=  7.756643e-09 trig=  7.075000e-09
+Netlist line no. 63:
+insertnumber: fails.
+  s = ".meas tran tpd_base_max param=    9.104499478691963e-10   " u="  9.104499478691963e-10  " id=0
+tpd_base_max        =   failed
+Netlist line no. 64:
+insertnumber: fails.
+  s = ".meas tran tpd_simd_max param=    9.594451895380365e-10   " u="  9.594451895380365e-10  " id=0
+tpd_simd_max        =   failed
+
+
+Total analysis time (seconds) = 23.319
+
+Total elapsed time (seconds) = 23.412 
+
+Total DRAM available = 5925.629 MB.
+DRAM currently available = 4176.953 MB.
+Maximum ngspice program size =   52.758 MB.
+Current ngspice program size =   36.676 MB.
+
+Shared ngspice pages =   11.254 MB.
+Text (code) pages =    6.156 MB.
+Stack = 0 bytes.
+Library pages =   33.496 MB.
+

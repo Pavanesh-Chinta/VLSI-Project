@@ -1,0 +1,25 @@
+
+Subcircuit summary:
+Circuit 1: sumbit                          |Circuit 2: sumbit                          
+-------------------------------------------|-------------------------------------------
+cmosn (4)                                  |nfet (4)                                   
+cmosp (4)                                  |pfet (4)                                   
+Number of devices: 8                       |Number of devices: 8                       
+Number of nets: 8                          |Number of nets: 8                          
+---------------------------------------------------------------------------------------
+Circuits match uniquely.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: sumbit                          |Circuit 2: sumbit                          
+-------------------------------------------|-------------------------------------------
+vdd                                        |vdd                                        
+0                                          |0                                          
+s                                          |s                                          
+pn                                         |pn                                         
+p                                          |p                                          
+c                                          |c                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes sumbit and sumbit are equivalent.
+Circuits match uniquely.

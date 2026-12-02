@@ -1,0 +1,68 @@
+* NGSPICE file created from sumbit.ext - technology: scmos
+
+.global Vdd Gnd 
+
+.subckt inv a y vdd 0
+M1000 y a vdd vdd pfet w=1.8u l=0.18u
++  ad=1.458p pd=5.22u as=1.458p ps=5.22u
+M1001 y a 0 Gnd nfet w=0.9u l=0.18u
++  ad=0.729p pd=3.42u as=0.729p ps=3.42u
+C0 vdd y 0.06fF
+C1 vdd a 0.18fF
+C2 0 Gnd 0.08fF
+C3 y Gnd 0.06fF
+C4 a Gnd 0.17fF
+C5 vdd Gnd 2.39fF
+.ends
+
+.subckt tgmux d0 d1 s sn y vdd 0
+M1000 y s d0 vdd pfet w=1.8u l=0.18u
++  ad=2.592p pd=6.48u as=1.782p ps=5.58u
+M1001 y sn d0 Gnd nfet w=0.9u l=0.18u
++  ad=1.296p pd=4.68u as=0.891p ps=3.78u
+M1002 d1 sn y vdd pfet w=1.8u l=0.18u
++  ad=1.782p pd=5.58u as=0p ps=0u
+M1003 d1 s y Gnd nfet w=0.9u l=0.18u
++  ad=0.891p pd=3.78u as=0p ps=0u
+C0 vdd sn 0.16fF
+C1 d0 s 0.09fF
+C2 vdd y 0.07fF
+C3 s d1 0.10fF
+C4 vdd s 0.44fF
+C5 vdd d0 0.07fF
+C6 vdd d1 0.07fF
+C7 sn y 0.12fF
+C8 sn s 0.02fF
+C9 sn d0 0.03fF
+C10 s y 0.25fF
+C11 0 Gnd 0.13fF
+C12 d1 Gnd 0.07fF
+C13 y Gnd 0.06fF
+C14 d0 Gnd 0.07fF
+C15 sn Gnd 0.31fF
+C16 s Gnd 0.28fF
+C17 vdd Gnd 3.81fF
+.ends
+
+.subckt sumbit p pn c s vdd Gnd
+Xinv_0 c inv_0/y vdd Gnd inv
+Xinv_1 inv_1/a s vdd Gnd inv
+Xtgmux_0 inv_0/y c p pn inv_1/a vdd Gnd tgmux
+C0 c inv_0/y 0.21fF
+C1 inv_1/a pn 0.01fF
+C2 c vdd 0.59fF
+C3 c p 0.02fF
+C4 inv_1/a vdd 0.96fF
+C5 c inv_1/a 0.11fF
+C6 c pn 0.01fF
+C7 vdd inv_0/y 0.04fF
+C8 c 0 0.01fF
+C9 pn 0 0.02fF
+C10 p 0 0.09fF
+C11 vdd 0 5.59fF
+C12 Gnd 0 0.48fF
+C13 s 0 0.00fF
+C14 inv_1/a 0 0.01fF
+C15 inv_0/y 0 0.04fF
+.ends
+

@@ -1,0 +1,254 @@
+magic
+tech scmos
+timestamp 1796044579
+<< checkpaint >>
+rect -117 -117 6525 477
+<< nwell >>
+rect 0 50 6408 104
+rect 0 46 1952 50
+rect 3164 46 5156 50
+rect 6368 46 6408 50
+<< metal1 >>
+rect 0 96 6408 104
+rect 450 46 454 50
+rect 918 46 922 50
+rect 1386 46 1390 50
+rect 1854 46 1858 50
+rect 1884 44 1888 48
+rect 3654 46 3658 50
+rect 4122 46 4126 50
+rect 4590 46 4594 50
+rect 5058 46 5062 50
+rect 6390 46 6394 50
+rect 0 0 6408 8
+<< m2contact >>
+rect 3186 58 3191 63
+rect 5088 44 5093 49
+<< metal2 >>
+rect 8 80 12 84
+rect 476 80 480 84
+rect 944 80 948 84
+rect 1412 80 1416 84
+rect 3212 80 3216 84
+rect 3680 80 3684 84
+rect 4148 80 4152 84
+rect 4616 80 4620 84
+rect 3191 58 3192 63
+rect 5085 44 5088 49
+rect 48 22 52 26
+rect 516 22 520 26
+rect 984 22 988 26
+rect 1452 22 1456 26
+rect 3252 22 3256 26
+rect 3720 22 3724 26
+rect 4188 22 4192 26
+rect 4656 22 4660 26
+<< metal3 >>
+rect 3197 350 5080 354
+<< m234contact >>
+rect 3192 58 3197 63
+rect 5080 44 5085 49
+<< m4contact >>
+rect 3192 349 3197 354
+rect 5080 349 5085 354
+<< metal4 >>
+rect 3192 63 3196 349
+rect 5080 49 5084 349
+<< comment >>
+rect 102 349 108 351
+rect 100 339 102 349
+rect 108 347 110 349
+rect 112 347 114 351
+rect 128 349 130 351
+rect 152 349 154 351
+rect 184 349 192 351
+rect 150 347 156 349
+rect 162 347 168 349
+rect 112 345 120 347
+rect 126 345 130 347
+rect 108 339 110 341
+rect 102 337 108 339
+rect 112 337 114 345
+rect 120 337 122 345
+rect 128 339 130 345
+rect 136 345 144 347
+rect 126 337 132 339
+rect 136 337 138 345
+rect 144 337 146 345
+rect 152 339 154 347
+rect 168 345 170 347
+rect 162 343 170 345
+rect 156 339 158 341
+rect 160 339 162 343
+rect 168 341 170 343
+rect 166 339 170 341
+rect 154 337 156 339
+rect 162 337 166 339
+rect 168 337 170 339
+rect 184 345 186 349
+rect 192 345 194 349
+rect 198 347 204 349
+rect 222 347 228 349
+rect 246 347 252 349
+rect 258 347 266 349
+rect 268 347 270 351
+rect 294 349 300 351
+rect 306 349 312 351
+rect 318 349 324 351
+rect 328 349 338 351
+rect 344 349 346 351
+rect 354 349 360 351
+rect 366 349 372 351
+rect 378 349 384 351
+rect 390 349 396 351
+rect 402 349 408 351
+rect 292 347 294 349
+rect 204 345 206 347
+rect 184 343 192 345
+rect 198 343 206 345
+rect 208 343 210 347
+rect 216 343 218 347
+rect 228 345 230 347
+rect 222 343 230 345
+rect 184 337 186 343
+rect 196 339 198 343
+rect 204 341 206 343
+rect 202 339 206 341
+rect 210 339 212 343
+rect 214 339 216 343
+rect 220 339 222 343
+rect 228 341 230 343
+rect 226 339 230 341
+rect 198 337 202 339
+rect 204 337 206 339
+rect 212 337 214 339
+rect 222 337 226 339
+rect 228 337 230 339
+rect 232 345 240 347
+rect 244 345 246 347
+rect 252 345 254 347
+rect 256 345 258 347
+rect 268 345 276 347
+rect 300 345 302 349
+rect 232 337 234 345
+rect 240 337 242 345
+rect 244 343 254 345
+rect 258 343 264 345
+rect 244 339 246 343
+rect 252 339 254 341
+rect 256 339 258 341
+rect 264 339 266 343
+rect 246 337 252 339
+rect 258 337 264 339
+rect 268 337 270 345
+rect 276 337 278 345
+rect 298 343 300 345
+rect 296 341 298 343
+rect 294 339 296 341
+rect 304 339 306 349
+rect 312 339 314 349
+rect 316 347 318 349
+rect 324 345 326 349
+rect 328 347 330 349
+rect 342 347 346 349
+rect 328 345 336 347
+rect 322 343 324 345
+rect 320 341 322 343
+rect 318 339 320 341
+rect 328 339 330 341
+rect 336 339 338 345
+rect 344 339 346 347
+rect 352 339 354 349
+rect 360 339 362 349
+rect 364 347 366 349
+rect 372 345 374 349
+rect 370 343 372 345
+rect 368 341 370 343
+rect 366 339 368 341
+rect 376 339 378 349
+rect 384 339 386 349
+rect 388 345 390 349
+rect 396 345 398 349
+rect 390 343 396 345
+rect 388 339 390 343
+rect 396 339 398 343
+rect 400 339 402 349
+rect 408 339 410 349
+rect 292 337 302 339
+rect 306 337 312 339
+rect 316 337 326 339
+rect 330 337 336 339
+rect 342 337 348 339
+rect 354 337 360 339
+rect 364 337 374 339
+rect 378 337 384 339
+rect 390 337 396 339
+rect 402 337 408 339
+use cla4_core  cla4_core_0 ..
+timestamp 1794479209
+transform 1 0 0 0 1 0
+box 0 0 3204 334
+use cla4_core  cla4_core_1
+timestamp 1794479209
+transform 1 0 3204 0 1 0
+box 0 0 3204 334
+<< labels >>
+rlabel metal2 10 82 10 82 0 a0
+port 1 nsew signal input
+rlabel metal2 478 82 478 82 0 a1
+port 2 nsew signal input
+rlabel metal2 946 82 946 82 0 a2
+port 3 nsew signal input
+rlabel metal2 1414 82 1414 82 0 a3
+port 4 nsew signal input
+rlabel metal2 3214 82 3214 82 0 a4
+port 5 nsew signal input
+rlabel metal2 3682 82 3682 82 0 a5
+port 6 nsew signal input
+rlabel metal2 4150 82 4150 82 0 a6
+port 7 nsew signal input
+rlabel metal2 4618 82 4618 82 0 a7
+port 8 nsew signal input
+rlabel metal2 50 24 50 24 0 b0
+port 9 nsew signal input
+rlabel metal2 518 24 518 24 0 b1
+port 10 nsew signal input
+rlabel metal2 986 24 986 24 0 b2
+port 11 nsew signal input
+rlabel metal2 1454 24 1454 24 0 b3
+port 12 nsew signal input
+rlabel metal2 3254 24 3254 24 0 b4
+port 13 nsew signal input
+rlabel metal2 3722 24 3722 24 0 b5
+port 14 nsew signal input
+rlabel metal2 4190 24 4190 24 0 b6
+port 15 nsew signal input
+rlabel metal2 4658 24 4658 24 0 b7
+port 16 nsew signal input
+rlabel metal1 1886 46 1886 46 0 cin
+port 17 nsew signal input
+rlabel metal1 452 48 452 48 0 s0
+port 18 nsew signal output
+rlabel metal1 920 48 920 48 0 s1
+port 19 nsew signal output
+rlabel metal1 1388 48 1388 48 0 s2
+port 20 nsew signal output
+rlabel metal1 1856 48 1856 48 0 s3
+port 21 nsew signal output
+rlabel metal1 3656 48 3656 48 0 s4
+port 22 nsew signal output
+rlabel metal1 4124 48 4124 48 0 s5
+port 23 nsew signal output
+rlabel metal1 4592 48 4592 48 0 s6
+port 24 nsew signal output
+rlabel metal1 5060 48 5060 48 0 s7
+port 25 nsew signal output
+rlabel metal1 6392 48 6392 48 0 cout
+port 26 nsew signal output
+rlabel metal1 3204 100 3204 100 0 vdd
+port 27 nsew power bidirectional
+rlabel metal1 3204 4 3204 4 0 0
+port 28 nsew ground bidirectional
+rlabel metal1 3204 4 3204 4 0 Gnd!
+rlabel space 255 344 255 344 0 Chinta_Pavanesh_2025102080
+<< end >>

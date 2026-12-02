@@ -1,0 +1,109 @@
+* Chinta Pavanesh 2025102080 - tb_cla8_func.cir -- Functional verification of cla8_base and cla8_simd (Mode 0 & Mode 1)
+* tb_cla8_func.cir -- Functional verification of cla8_base and cla8_simd (Mode 0 & Mode 1)
+* Part II, Step 1 (combinational cores with 20/10 lambda loadinv on all outputs)
+* Run with: ngspice -b -o tb_cla8_func.log tb_cla8_func.cir
+
+.include ../../../TSMC_180nm
+.include ../../../cells.sp
+
+.param T0=5n
+Vdd vdd 0 1.8
+
+* 24 vectors (5 ns/slot -> 120 ns):
+*   V0..V11  (0..60ns):   simd = 0 (8-bit mode)
+*   V12..V23 (60..120ns): simd = 1 (Dual 4-bit mode)
+* Vectors (A, B, cin):
+*   V0:  00, 00, 0 | V1:  FF, 00, 0 | V2:  FF, 00, 1 | V3:  FF, FF, 1
+*   V4:  0F, 01, 0 | V5:  0F, 00, 1 | V6:  F0, 10, 0 | V7:  55, AA, 0
+*   V8:  55, AA, 1 | V9:  A5, 5A, 0 | V10: 3C, C5, 0 | V11: 7F, 01, 0
+*   V12: 0F, 01, 0 | V13: FF, 00, 1 | V14: FF, 01, 0 | V15: FF, 11, 0
+*   V16: 3C, C5, 0 | V17: 5A, A6, 0 | V18: 78, 97, 1 | V19: 24, 35, 1
+*   V20: 8F, 8F, 1 | V21: E1, 32, 0 | V22: 00, 00, 1 | V23: 00, 00, 0
+
+Vsimd simd 0 PWL(0 0 {12*T0} 0 {12*T0+50p} 1.8 {24*T0} 1.8)
+
+Va0 a0 0 PWL(0 0 {1*T0} 0 {1*T0+50p} 1.8 {4*T0} 1.8 {4*T0+50p} 1.8 {6*T0} 1.8 {6*T0+50p} 0 {7*T0} 0 {7*T0+50p} 1.8 {10*T0} 1.8 {10*T0+50p} 0 {11*T0} 0 {11*T0+50p} 1.8 {16*T0} 1.8 {16*T0+50p} 0 {17*T0} 0 {17*T0+50p} 0 {18*T0} 0 {18*T0+50p} 0 {19*T0} 0 {19*T0+50p} 0 {20*T0} 0 {20*T0+50p} 1.8 {21*T0} 1.8 {21*T0+50p} 1.8 {22*T0} 1.8 {22*T0+50p} 0)
+Va1 a1 0 PWL(0 0 {1*T0} 0 {1*T0+50p} 1.8 {6*T0} 1.8 {6*T0+50p} 0 {7*T0} 0 {7*T0+50p} 0 {9*T0} 0 {9*T0+50p} 0 {10*T0} 0 {10*T0+50p} 0 {11*T0} 0 {11*T0+50p} 1.8 {16*T0} 1.8 {16*T0+50p} 0 {17*T0} 0 {17*T0+50p} 1.8 {18*T0} 1.8 {18*T0+50p} 0 {20*T0} 0 {20*T0+50p} 1.8 {21*T0} 1.8 {21*T0+50p} 0 {22*T0} 0 {22*T0+50p} 0)
+Va2 a2 0 PWL(0 0 {1*T0} 0 {1*T0+50p} 1.8 {6*T0} 1.8 {6*T0+50p} 0 {7*T0} 0 {7*T0+50p} 1.8 {11*T0} 1.8 {11*T0+50p} 1.8 {17*T0} 1.8 {17*T0+50p} 0 {18*T0} 0 {18*T0+50p} 0 {19*T0} 0 {19*T0+50p} 1.8 {21*T0} 1.8 {21*T0+50p} 0)
+Va3 a3 0 PWL(0 0 {1*T0} 0 {1*T0+50p} 1.8 {6*T0} 1.8 {6*T0+50p} 0 {9*T0} 0 {9*T0+50p} 0 {10*T0} 0 {10*T0+50p} 1.8 {17*T0} 1.8 {17*T0+50p} 1.8 {19*T0} 1.8 {19*T0+50p} 0 {20*T0} 0 {20*T0+50p} 1.8 {21*T0} 1.8 {21*T0+50p} 0)
+
+Va4 a4 0 PWL(0 0 {1*T0} 0 {1*T0+50p} 1.8 {4*T0} 1.8 {4*T0+50p} 0 {6*T0} 0 {6*T0+50p} 1.8 {7*T0} 1.8 {7*T0+50p} 1.8 {9*T0} 1.8 {9*T0+50p} 0 {10*T0} 0 {10*T0+50p} 1.8 {12*T0} 1.8 {12*T0+50p} 0 {13*T0} 0 {13*T0+50p} 1.8 {16*T0} 1.8 {16*T0+50p} 1.8 {17*T0} 1.8 {17*T0+50p} 1.8 {19*T0} 1.8 {19*T0+50p} 0 {21*T0} 0 {21*T0+50p} 0)
+Va5 a5 0 PWL(0 0 {1*T0} 0 {1*T0+50p} 1.8 {4*T0} 1.8 {4*T0+50p} 0 {6*T0} 0 {6*T0+50p} 1.8 {7*T0} 1.8 {7*T0+50p} 0 {9*T0} 0 {9*T0+50p} 1.8 {12*T0} 1.8 {12*T0+50p} 0 {13*T0} 0 {13*T0+50p} 1.8 {16*T0} 1.8 {16*T0+50p} 1.8 {17*T0} 1.8 {17*T0+50p} 0 {18*T0} 0 {18*T0+50p} 1.8 {19*T0} 1.8 {19*T0+50p} 1.8 {20*T0} 1.8 {20*T0+50p} 0 {21*T0} 0 {21*T0+50p} 1.8 {22*T0} 1.8 {22*T0+50p} 0)
+Va6 a6 0 PWL(0 0 {1*T0} 0 {1*T0+50p} 1.8 {4*T0} 1.8 {4*T0+50p} 0 {6*T0} 0 {6*T0+50p} 1.8 {7*T0} 1.8 {7*T0+50p} 1.8 {9*T0} 1.8 {9*T0+50p} 0 {10*T0} 0 {10*T0+50p} 0 {11*T0} 0 {11*T0+50p} 1.8 {12*T0} 1.8 {12*T0+50p} 0 {13*T0} 0 {13*T0+50p} 1.8 {16*T0} 1.8 {16*T0+50p} 0 {17*T0} 0 {17*T0+50p} 1.8 {19*T0} 1.8 {19*T0+50p} 0 {21*T0} 0 {21*T0+50p} 1.8 {22*T0} 1.8 {22*T0+50p} 0)
+Va7 a7 0 PWL(0 0 {1*T0} 0 {1*T0+50p} 1.8 {4*T0} 1.8 {4*T0+50p} 0 {6*T0} 0 {6*T0+50p} 1.8 {7*T0} 1.8 {7*T0+50p} 0 {9*T0} 0 {9*T0+50p} 1.8 {10*T0} 1.8 {10*T0+50p} 0 {13*T0} 0 {13*T0+50p} 1.8 {16*T0} 1.8 {16*T0+50p} 0 {18*T0} 0 {18*T0+50p} 0 {20*T0} 0 {20*T0+50p} 1.8 {22*T0} 1.8 {22*T0+50p} 0)
+
+Vb0 b0 0 PWL(0 0 {3*T0} 0 {3*T0+50p} 1.8 {5*T0} 1.8 {5*T0+50p} 0 {7*T0} 0 {7*T0+50p} 0 {9*T0} 0 {9*T0+50p} 0 {10*T0} 0 {10*T0+50p} 1.8 {12*T0} 1.8 {12*T0+50p} 1.8 {13*T0} 1.8 {13*T0+50p} 0 {14*T0} 0 {14*T0+50p} 1.8 {16*T0} 1.8 {16*T0+50p} 1.8 {17*T0} 1.8 {17*T0+50p} 0 {18*T0} 0 {18*T0+50p} 1.8 {21*T0} 1.8 {21*T0+50p} 0)
+Vb1 b1 0 PWL(0 0 {3*T0} 0 {3*T0+50p} 1.8 {4*T0} 1.8 {4*T0+50p} 0 {7*T0} 0 {7*T0+50p} 1.8 {10*T0} 1.8 {10*T0+50p} 0 {17*T0} 0 {17*T0+50p} 1.8 {19*T0} 1.8 {19*T0+50p} 0 {20*T0} 0 {20*T0+50p} 1.8 {22*T0} 1.8 {22*T0+50p} 0)
+Vb2 b2 0 PWL(0 0 {3*T0} 0 {3*T0+50p} 1.8 {4*T0} 1.8 {4*T0+50p} 0 {9*T0} 0 {9*T0+50p} 0 {10*T0} 0 {10*T0+50p} 1.8 {11*T0} 1.8 {11*T0+50p} 0 {16*T0} 0 {16*T0+50p} 1.8 {19*T0} 1.8 {19*T0+50p} 1.8 {21*T0} 1.8 {21*T0+50p} 0)
+Vb3 b3 0 PWL(0 0 {3*T0} 0 {3*T0+50p} 1.8 {4*T0} 1.8 {4*T0+50p} 0 {7*T0} 0 {7*T0+50p} 1.8 {10*T0} 1.8 {10*T0+50p} 0 {20*T0} 0 {20*T0+50p} 1.8 {21*T0} 1.8 {21*T0+50p} 0)
+
+Vb4 b4 0 PWL(0 0 {3*T0} 0 {3*T0+50p} 1.8 {4*T0} 1.8 {4*T0+50p} 0 {6*T0} 0 {6*T0+50p} 1.8 {7*T0} 1.8 {7*T0+50p} 0 {9*T0} 0 {9*T0+50p} 1.8 {10*T0} 1.8 {10*T0+50p} 0 {15*T0} 0 {15*T0+50p} 1.8 {16*T0} 1.8 {16*T0+50p} 0 {18*T0} 0 {18*T0+50p} 1.8 {20*T0} 1.8 {20*T0+50p} 0 {21*T0} 0 {21*T0+50p} 1.8 {22*T0} 1.8 {22*T0+50p} 0)
+Vb5 b5 0 PWL(0 0 {3*T0} 0 {3*T0+50p} 1.8 {4*T0} 1.8 {4*T0+50p} 0 {7*T0} 0 {7*T0+50p} 1.8 {9*T0} 1.8 {9*T0+50p} 0 {17*T0} 0 {17*T0+50p} 1.8 {18*T0} 1.8 {18*T0+50p} 0 {21*T0} 0 {21*T0+50p} 1.8 {22*T0} 1.8 {22*T0+50p} 0)
+Vb6 b6 0 PWL(0 0 {3*T0} 0 {3*T0+50p} 1.8 {4*T0} 1.8 {4*T0+50p} 0 {9*T0} 0 {9*T0+50p} 1.8 {11*T0} 1.8 {11*T0+50p} 0 {16*T0} 0 {16*T0+50p} 1.8 {17*T0} 1.8 {17*T0+50p} 0 {19*T0} 0 {19*T0+50p} 0)
+Vb7 b7 0 PWL(0 0 {3*T0} 0 {3*T0+50p} 1.8 {4*T0} 1.8 {4*T0+50p} 0 {7*T0} 0 {7*T0+50p} 1.8 {9*T0} 1.8 {9*T0+50p} 0 {10*T0} 0 {10*T0+50p} 1.8 {11*T0} 1.8 {11*T0+50p} 0 {16*T0} 0 {16*T0+50p} 1.8 {21*T0} 1.8 {21*T0+50p} 0)
+
+Vcin cin 0 PWL(0 0 {2*T0} 0 {2*T0+50p} 1.8 {4*T0} 1.8 {4*T0+50p} 0 {5*T0} 0 {5*T0+50p} 1.8 {6*T0} 1.8 {6*T0+50p} 0 {8*T0} 0 {8*T0+50p} 1.8 {9*T0} 1.8 {9*T0+50p} 0 {13*T0} 0 {13*T0+50p} 1.8 {14*T0} 1.8 {14*T0+50p} 0 {18*T0} 0 {18*T0+50p} 1.8 {21*T0} 1.8 {21*T0+50p} 0 {22*T0} 0 {22*T0+50p} 1.8 {23*T0} 1.8 {23*T0+50p} 0)
+
+* ---- DUT 1: cla8_base + 20/10 lambda loads ----
+Xbase a0 a1 a2 a3 a4 a5 a6 a7 b0 b1 b2 b3 b4 b5 b6 b7 cin sb0 sb1 sb2 sb3 sb4 sb5 sb6 sb7 coutb cla8_base
+Xlb0 sb0 loadinv
+Xlb1 sb1 loadinv
+Xlb2 sb2 loadinv
+Xlb3 sb3 loadinv
+Xlb4 sb4 loadinv
+Xlb5 sb5 loadinv
+Xlb6 sb6 loadinv
+Xlb7 sb7 loadinv
+Xlbc coutb loadinv
+
+* ---- DUT 2: cla8_simd + 20/10 lambda loads ----
+Xsimd a0 a1 a2 a3 a4 a5 a6 a7 b0 b1 b2 b3 b4 b5 b6 b7 cin simd ss0 ss1 ss2 ss3 ss4 ss5 ss6 ss7 couts c4los cla8_simd
+Xls0 ss0 loadinv
+Xls1 ss1 loadinv
+Xls2 ss2 loadinv
+Xls3 ss3 loadinv
+Xls4 ss4 loadinv
+Xls5 ss5 loadinv
+Xls6 ss6 loadinv
+Xls7 ss7 loadinv
+Xlsc couts loadinv
+Xls_c4 c4los loadinv
+
+* ---- Behavioural golden reference checker ----
+Bina_lo ina_lo 0 V = u(v(a0)-0.9) + 2*u(v(a1)-0.9) + 4*u(v(a2)-0.9) + 8*u(v(a3)-0.9)
+Bina_hi ina_hi 0 V = u(v(a4)-0.9) + 2*u(v(a5)-0.9) + 4*u(v(a6)-0.9) + 8*u(v(a7)-0.9)
+Binb_lo inb_lo 0 V = u(v(b0)-0.9) + 2*u(v(b1)-0.9) + 4*u(v(b2)-0.9) + 8*u(v(b3)-0.9)
+Binb_hi inb_hi 0 V = u(v(b4)-0.9) + 2*u(v(b5)-0.9) + 4*u(v(b6)-0.9) + 8*u(v(b7)-0.9)
+Binc    inc    0 V = u(v(cin)-0.9)
+Bmsel   msel   0 V = u(v(simd)-0.9)
+
+Bexp_base wexp_base 0 V = v(ina_lo) + 16*v(ina_hi) + v(inb_lo) + 16*v(inb_hi) + v(inc)
+Bout_base wout_base 0 V = u(v(sb0)-0.9) + 2*u(v(sb1)-0.9) + 4*u(v(sb2)-0.9) + 8*u(v(sb3)-0.9) + 16*u(v(sb4)-0.9) + 32*u(v(sb5)-0.9) + 64*u(v(sb6)-0.9) + 128*u(v(sb7)-0.9) + 256*u(v(coutb)-0.9)
+
+Bexp_lo   wexp_lo   0 V = v(ina_lo) + v(inb_lo) + v(inc)
+Bc4lo_exp c4lo_exp  0 V = u(v(wexp_lo) - 15.5)
+Bexp_hi   wexp_hi   0 V = v(ina_hi) + v(inb_hi) + (1 - v(msel)) * v(c4lo_exp)
+
+Bout_lo   wout_lo   0 V = u(v(ss0)-0.9) + 2*u(v(ss1)-0.9) + 4*u(v(ss2)-0.9) + 8*u(v(ss3)-0.9) + 16*u(v(c4los)-0.9)
+Bout_hi   wout_hi   0 V = u(v(ss4)-0.9) + 2*u(v(ss5)-0.9) + 4*u(v(ss6)-0.9) + 8*u(v(ss7)-0.9) + 16*u(v(couts)-0.9)
+
+Vgate gate 0 PULSE(0 1 {0.7*T0} 10p 10p {0.25*T0} {T0})
+Berr_base err_base 0 V = abs(v(wout_base) - v(wexp_base)) * v(gate)
+Berr_m0   err_m0   0 V = (abs(v(wout_lo) - v(wexp_lo)) + abs(v(wout_hi) - v(wexp_hi))) * v(gate) * (1 - v(msel))
+Berr_m1   err_m1   0 V = (abs(v(wout_lo) - v(wexp_lo)) + abs(v(wout_hi) - v(wexp_hi))) * v(gate) * v(msel)
+
+.tran 20p {24*T0}
+
+.meas tran maxerr_base MAX v(err_base)
+.meas tran maxerr_m0   MAX v(err_m0)
+.meas tran maxerr_m1   MAX v(err_m1)
+.meas tran errtot_all  PARAM='maxerr_base + maxerr_m0 + maxerr_m1'
+
+.control
+  run
+  set curplottitle = "Chinta Pavanesh 2025102080 Functional verification of cla8_base and cla8_simd"
+  echo "maxerr_* = 0 means 100% functional match across all 24 vectors."
+  print maxerr_base maxerr_m0 maxerr_m1 errtot_all
+  plot v(simd) v(wexp_base)+4 v(wout_base)+4.5 v(err_base)+270 v(err_m0)+275 v(err_m1)+280 title "Chinta Pavanesh 2025102080 Functional verification of cla8_base and cla8_simd"
+.endc
+.end

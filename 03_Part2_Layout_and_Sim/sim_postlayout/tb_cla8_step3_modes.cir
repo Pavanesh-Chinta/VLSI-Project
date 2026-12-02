@@ -1,0 +1,135 @@
+* Chinta Pavanesh 2025102080 - tb_cla8_step3_modes.cir (POST-LAYOUT PEX) -- Worst-case tpd comparison in SIMD_MODE=0 vs SIMD_MODE=1
+* tb_cla8_step3_modes.cir (POST-LAYOUT PEX) -- Worst-case tpd comparison in SIMD_MODE=0 vs SIMD_MODE=1
+* Part II, Step 3 (with 20/10 lambda loadinv on all outputs)
+* Measures:
+*   - Mode 0 (simd=0): A=0xFF, B=0x00, Cin,0 toggling 0->1 and 1->0 (all S0..S7, C4lo, Cout)
+*                      plus B0 toggling 0->1 and 1->0 (for completeness)
+*   - Mode 1 (simd=1), CLA0 path: A=0xFF, B=0x00, Cin,0 toggling 0->1 and 1->0 (S0..S3, C4lo)
+*   - Mode 1 (simd=1), CLA1 path: A=0xFF, B[3:0]=0000, B[7:5]=000, Cin,0=0, B4 toggling 0->1 and 1->0 (S4..S7, Cout)
+* Run with: ngspice -b -o tb_cla8_step3_modes.log tb_cla8_step3_modes.cir
+
+.include ../../../TSMC_180nm
+.include cells_pex_part2.sp
+
+Vdd vdd 0 1.8
+Vone vh 0 1.8
+Vzero vl 0 0
+
+* Shared toggle pulse: rises at 2 ns, falls at 7 ns (period 12 ns)
+Vtrig trig 0 PULSE(0 1.8 2n 50p 50p 5n 12n)
+
+* ============================================================================
+* 1. Mode 0 (simd=0), Cin,0 toggling (Handout headline path for 8-bit mode)
+* ============================================================================
+Xm0 vh vh vh vh vh vh vh vh vl vl vl vl vl vl vl vl trig vl
++   m0_s0 m0_s1 m0_s2 m0_s3 m0_s4 m0_s5 m0_s6 m0_s7 m0_cout m0_c4lo vdd 0 cla8_simd
+Xlm0_0 m0_s0 vdd 0 loadinv
+Xlm0_1 m0_s1 vdd 0 loadinv
+Xlm0_2 m0_s2 vdd 0 loadinv
+Xlm0_3 m0_s3 vdd 0 loadinv
+Xlm0_4 m0_s4 vdd 0 loadinv
+Xlm0_5 m0_s5 vdd 0 loadinv
+Xlm0_6 m0_s6 vdd 0 loadinv
+Xlm0_7 m0_s7 vdd 0 loadinv
+Xlm0_c m0_cout vdd 0 loadinv
+Xlm0_c4 m0_c4lo vdd 0 loadinv
+
+* ============================================================================
+* 2. Mode 0 (simd=0), B0 toggling (A=0xFF, B=0x00<->0x01, Cin,0=0)
+* ============================================================================
+Xm0b vh vh vh vh vh vh vh vh trig vl vl vl vl vl vl vl vl vl
++    m0b_s0 m0b_s1 m0b_s2 m0b_s3 m0b_s4 m0b_s5 m0b_s6 m0b_s7 m0b_cout m0b_c4lo vdd 0 cla8_simd
+Xlm0b_0 m0b_s0 vdd 0 loadinv
+Xlm0b_1 m0b_s1 vdd 0 loadinv
+Xlm0b_2 m0b_s2 vdd 0 loadinv
+Xlm0b_3 m0b_s3 vdd 0 loadinv
+Xlm0b_4 m0b_s4 vdd 0 loadinv
+Xlm0b_5 m0b_s5 vdd 0 loadinv
+Xlm0b_6 m0b_s6 vdd 0 loadinv
+Xlm0b_7 m0b_s7 vdd 0 loadinv
+Xlm0b_c m0b_cout vdd 0 loadinv
+Xlm0b_c4 m0b_c4lo vdd 0 loadinv
+
+* ============================================================================
+* 3. Mode 1 (simd=1), CLA0 path: A=0xFF, B=0x00, Cin,0 toggling
+* ============================================================================
+Xm1_0 vh vh vh vh vh vh vh vh vl vl vl vl vl vl vl vl trig vh
++     m1_s0 m1_s1 m1_s2 m1_s3 m1_s4i m1_s5i m1_s6i m1_s7i m1_couti m1_c4lo vdd 0 cla8_simd
+Xlm10_0 m1_s0 vdd 0 loadinv
+Xlm10_1 m1_s1 vdd 0 loadinv
+Xlm10_2 m1_s2 vdd 0 loadinv
+Xlm10_3 m1_s3 vdd 0 loadinv
+Xlm10_4 m1_s4i vdd 0 loadinv
+Xlm10_5 m1_s5i vdd 0 loadinv
+Xlm10_6 m1_s6i vdd 0 loadinv
+Xlm10_7 m1_s7i vdd 0 loadinv
+Xlm10_c m1_couti vdd 0 loadinv
+Xlm10_l m1_c4lo vdd 0 loadinv
+
+* ============================================================================
+* 4. Mode 1 (simd=1), CLA1 path: A=0xFF, B[7:4]: 0000<->0001 (B4 toggling), Cin,0=0
+* ============================================================================
+Xm1_1 vh vh vh vh vh vh vh vh vl vl vl vl trig vl vl vl vl vh
++     m1h_s0 m1h_s1 m1h_s2 m1h_s3 m1_s4 m1_s5 m1_s6 m1_s7 m1_cout m1h_c4lo vdd 0 cla8_simd
+Xlm11_0 m1h_s0 vdd 0 loadinv
+Xlm11_1 m1h_s1 vdd 0 loadinv
+Xlm11_2 m1h_s2 vdd 0 loadinv
+Xlm11_3 m1h_s3 vdd 0 loadinv
+Xlm11_4 m1_s4 vdd 0 loadinv
+Xlm11_5 m1_s5 vdd 0 loadinv
+Xlm11_6 m1_s6 vdd 0 loadinv
+Xlm11_7 m1_s7 vdd 0 loadinv
+Xlm11_c m1_cout vdd 0 loadinv
+Xlm11_l m1h_c4lo vdd 0 loadinv
+
+.tran 2p 12n
+
+* ---- Mode 0 (Cin,0 toggling) ----
+.meas tran m0_tpHL_S3   TRIG v(trig) VAL=0.9 RISE=1 TARG v(m0_s3) VAL=0.9 FALL=1
+.meas tran m0_tpLH_S3   TRIG v(trig) VAL=0.9 FALL=1 TARG v(m0_s3) VAL=0.9 RISE=1
+.meas tran m0_tpLH_C4lo TRIG v(trig) VAL=0.9 RISE=1 TARG v(m0_c4lo) VAL=0.9 RISE=1
+.meas tran m0_tpHL_C4lo TRIG v(trig) VAL=0.9 FALL=1 TARG v(m0_c4lo) VAL=0.9 FALL=1
+.meas tran m0_tpHL_S4   TRIG v(trig) VAL=0.9 RISE=1 TARG v(m0_s4) VAL=0.9 FALL=1
+.meas tran m0_tpHL_S5   TRIG v(trig) VAL=0.9 RISE=1 TARG v(m0_s5) VAL=0.9 FALL=1
+.meas tran m0_tpHL_S6   TRIG v(trig) VAL=0.9 RISE=1 TARG v(m0_s6) VAL=0.9 FALL=1
+.meas tran m0_tpHL_S7   TRIG v(trig) VAL=0.9 RISE=1 TARG v(m0_s7) VAL=0.9 FALL=1
+.meas tran m0_tpLH_S7   TRIG v(trig) VAL=0.9 FALL=1 TARG v(m0_s7) VAL=0.9 RISE=1
+.meas tran m0_tpLH_Cout TRIG v(trig) VAL=0.9 RISE=1 TARG v(m0_cout) VAL=0.9 RISE=1
+.meas tran m0_tpHL_Cout TRIG v(trig) VAL=0.9 FALL=1 TARG v(m0_cout) VAL=0.9 FALL=1
+.meas tran tpd_mode0_cin PARAM='max(max(m0_tpHL_S7,m0_tpLH_S7),max(m0_tpLH_Cout,m0_tpHL_Cout))'
+
+* ---- Mode 0 (B0 toggling) ----
+.meas tran m0b_tpHL_S7   TRIG v(trig) VAL=0.9 RISE=1 TARG v(m0b_s7) VAL=0.9 FALL=1
+.meas tran m0b_tpLH_S7   TRIG v(trig) VAL=0.9 FALL=1 TARG v(m0b_s7) VAL=0.9 RISE=1
+.meas tran m0b_tpLH_Cout TRIG v(trig) VAL=0.9 RISE=1 TARG v(m0b_cout) VAL=0.9 RISE=1
+.meas tran m0b_tpHL_Cout TRIG v(trig) VAL=0.9 FALL=1 TARG v(m0b_cout) VAL=0.9 FALL=1
+.meas tran tpd_mode0_b0  PARAM='max(max(m0b_tpHL_S7,m0b_tpLH_S7),max(m0b_tpLH_Cout,m0b_tpHL_Cout))'
+.meas tran tpd_mode0_max PARAM='max(tpd_mode0_cin, tpd_mode0_b0)'
+
+* ---- Mode 1, CLA0 path (Cin,0 -> S0..S3, C4lo) ----
+.meas tran m1_tpHL_S3   TRIG v(trig) VAL=0.9 RISE=1 TARG v(m1_s3) VAL=0.9 FALL=1
+.meas tran m1_tpLH_S3   TRIG v(trig) VAL=0.9 FALL=1 TARG v(m1_s3) VAL=0.9 RISE=1
+.meas tran m1_tpLH_C4lo TRIG v(trig) VAL=0.9 RISE=1 TARG v(m1_c4lo) VAL=0.9 RISE=1
+.meas tran m1_tpHL_C4lo TRIG v(trig) VAL=0.9 FALL=1 TARG v(m1_c4lo) VAL=0.9 FALL=1
+.meas tran tpd_mode1_cla0 PARAM='max(max(m1_tpHL_S3,m1_tpLH_S3),max(m1_tpLH_C4lo,m1_tpHL_C4lo))'
+
+* ---- Mode 1, CLA1 path (B4 -> S4..S7, Cout) ----
+.meas tran m1_tpHL_S4   TRIG v(trig) VAL=0.9 RISE=1 TARG v(m1_s4) VAL=0.9 FALL=1
+.meas tran m1_tpLH_S4   TRIG v(trig) VAL=0.9 FALL=1 TARG v(m1_s4) VAL=0.9 RISE=1
+.meas tran m1_tpHL_S7   TRIG v(trig) VAL=0.9 RISE=1 TARG v(m1_s7) VAL=0.9 FALL=1
+.meas tran m1_tpLH_S7   TRIG v(trig) VAL=0.9 FALL=1 TARG v(m1_s7) VAL=0.9 RISE=1
+.meas tran m1_tpLH_Cout TRIG v(trig) VAL=0.9 RISE=1 TARG v(m1_cout) VAL=0.9 RISE=1
+.meas tran m1_tpHL_Cout TRIG v(trig) VAL=0.9 FALL=1 TARG v(m1_cout) VAL=0.9 FALL=1
+.meas tran tpd_mode1_cla1 PARAM='max(max(max(m1_tpHL_S4,m1_tpLH_S4),max(m1_tpHL_S7,m1_tpLH_S7)),max(m1_tpLH_Cout,m1_tpHL_Cout))'
+.meas tran tpd_mode1_max  PARAM='max(tpd_mode1_cla0, tpd_mode1_cla1)'
+
+* Check Mode 1 isolation on CLA1 output S7 when only Cin,0 toggles (should stay near 1.8 V)
+.meas tran m1_s7_iso_min MIN v(m1_s7i)
+
+.control
+  run
+  set curplottitle = "Chinta Pavanesh 2025102080 tb_cla8_step3_modes.cir (POST-LAYOUT PEX)"
+  print tpd_mode0_cin tpd_mode0_b0 tpd_mode0_max tpd_mode1_cla0 tpd_mode1_cla1 tpd_mode1_max m1_s7_iso_min
+  plot v(trig) v(m0_s7)+2 v(m0_cout)+4 v(m1_s3)+6 v(m1_s7)+8 v(m1_cout)+10 title "Chinta Pavanesh 2025102080 tb_cla8_step3_modes.cir (POST-LAYOUT PEX)"
+.endc
+.end

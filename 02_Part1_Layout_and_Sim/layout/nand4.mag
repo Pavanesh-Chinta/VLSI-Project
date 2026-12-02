@@ -1,0 +1,118 @@
+magic
+tech scmos
+timestamp 1794393447
+<< checkpaint >>
+rect -167 -167 267 367
+<< nwell >>
+rect 0 50 96 104
+<< ntransistor >>
+rect 18 4 20 44
+rect 36 4 38 44
+rect 54 4 56 44
+rect 72 4 74 44
+<< ptransistor >>
+rect 18 64 20 84
+rect 36 64 38 84
+rect 54 64 56 84
+rect 72 64 74 84
+<< ndiffusion >>
+rect 7 26 18 44
+rect 7 22 8 26
+rect 12 22 18 26
+rect 7 4 18 22
+rect 20 4 36 44
+rect 38 4 54 44
+rect 56 4 72 44
+rect 74 26 85 44
+rect 74 22 80 26
+rect 84 22 85 26
+rect 74 4 85 22
+<< pdiffusion >>
+rect 7 76 18 84
+rect 7 72 8 76
+rect 12 72 18 76
+rect 7 64 18 72
+rect 20 76 36 84
+rect 20 72 26 76
+rect 30 72 36 76
+rect 20 64 36 72
+rect 38 76 54 84
+rect 38 72 44 76
+rect 48 72 54 76
+rect 38 64 54 72
+rect 56 76 72 84
+rect 56 72 62 76
+rect 66 72 72 76
+rect 56 64 72 72
+rect 74 76 85 84
+rect 74 72 80 76
+rect 84 72 85 76
+rect 74 64 85 72
+<< ndcontact >>
+rect 8 22 12 26
+rect 80 22 84 26
+<< pdcontact >>
+rect 8 72 12 76
+rect 26 72 30 76
+rect 44 72 48 76
+rect 62 72 66 76
+rect 80 72 84 76
+<< psubstratepcontact >>
+rect 90 2 94 6
+<< nsubstratencontact >>
+rect 88 96 92 100
+<< polysilicon >>
+rect 18 84 20 88
+rect 36 84 38 88
+rect 54 84 56 88
+rect 72 84 74 88
+rect 18 58 20 64
+rect 36 58 38 64
+rect 54 58 56 64
+rect 72 58 74 64
+rect 18 44 20 54
+rect 36 44 38 54
+rect 54 44 56 54
+rect 72 44 74 54
+rect 18 0 20 4
+rect 36 0 38 4
+rect 54 0 56 4
+rect 72 0 74 4
+<< polycontact >>
+rect 17 54 21 58
+rect 35 54 39 58
+rect 53 54 57 58
+rect 71 54 75 58
+<< metal1 >>
+rect 0 100 96 104
+rect 0 96 88 100
+rect 92 96 96 100
+rect 8 76 12 96
+rect 44 76 48 96
+rect 80 76 84 96
+rect 26 50 30 72
+rect 62 50 66 72
+rect 26 46 84 50
+rect 80 26 84 46
+rect 8 8 12 22
+rect 0 6 96 8
+rect 0 2 90 6
+rect 94 2 96 6
+rect 0 0 96 2
+<< labels >>
+rlabel polycontact 73 56 73 56 0 a
+port 1 nsew signal input
+rlabel polycontact 55 56 55 56 0 b
+port 2 nsew signal input
+rlabel polycontact 37 56 37 56 0 c
+port 3 nsew signal input
+rlabel polycontact 19 56 19 56 0 d
+port 4 nsew signal input
+rlabel metal1 48 48 48 48 0 y
+port 5 nsew signal output
+rlabel metal1 48 100 48 100 0 vdd
+port 6 nsew power bidirectional
+rlabel metal1 48 4 48 4 0 0
+port 7 nsew ground bidirectional
+rlabel metal1 48 4 48 4 0 Gnd!
+<< end >>

@@ -1,0 +1,26 @@
+* Chinta Pavanesh 2025102080 - DFF Setup Time Limit (SCHEMATIC)
+* Part I, Step 4 (Schematic)
+.include ../../TSMC_180nm
+.include ../../cells.sp
+
+Vdd vdd 0 1.8
+Vclk clk 0 PULSE(0 1.8 2n 50p 50p 2n 4n)
+Vd d 0 PULSE(0 1.8 2009p 50p 50p 3500p 20n)
+
+Xdff d clk q dff
+Xlq q loadinv
+
+.ic v(xdff.s)=1.8 v(xdff.q)=0 v(xdff.sf)=1.8
+.tran 1p 8n
+
+.control
+  run
+  meas tran tcq_lh TRIG v(clk) VAL=0.9 RISE=1 TARG v(q) VAL=0.9 RISE=1
+  meas tran tcq_hl TRIG v(clk) VAL=0.9 RISE=2 TARG v(q) VAL=0.9 FALL=1
+  meas tran dsu    TRIG v(d)   VAL=0.9 RISE=1 TARG v(clk) VAL=0.9 RISE=1
+  meas tran dho    TRIG v(clk) VAL=0.9 RISE=1 TARG v(d)   VAL=0.9 FALL=1
+  meas tran qend   FIND v(q)   AT=3.5n
+  print tcq_lh tcq_hl dsu dho qend
+  set curplottitle = "Chinta Pavanesh 2025102080 Q1-PartI-4-DFF-SCH
+.endc
+.end

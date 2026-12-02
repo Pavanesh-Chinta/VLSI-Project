@@ -1,0 +1,57 @@
+* Chinta Pavanesh 2025102080 - tb_sumbit.cir -- Sum block: s = p xor c
+* tb_sumbit.cir -- Sum block: s = p xor c
+* Part I, Step 3
+* Run with: ngspice tb_sumbit.cir
+
+* ---- technology model + cell library (swap cells.sp for the extracted netlist for post-layout runs) ----
+.include TSMC_180nm
+.include cells.sp
+
+Vdd vdd 0 1.8
+
+* ---- stimulus: one vector every 2 ns ----
+Vp p 0 PWL(0 0.0 2n 0.0 2.1n 0.0 4n 0.0 4.1n 1.8 6n 1.8 6.1n 1.8 8n 1.8 8.1n 1.8 10n 1.8 10.1n 0.0 12n 0.0 12.1n 1.8 14n 1.8 14.1n 0.0)
+Vpn pn 0 PWL(0 1.8 2n 1.8 2.1n 1.8 4n 1.8 4.1n 0.0 6n 0.0 6.1n 0.0 8n 0.0 8.1n 0.0 10n 0.0 10.1n 1.8 12n 1.8 12.1n 0.0 14n 0.0 14.1n 1.8)
+Vc c 0 PWL(0 0.0 2n 0.0 2.1n 1.8 4n 1.8 4.1n 0.0 6n 0.0 6.1n 1.8 8n 1.8 8.1n 1.8 10n 1.8 10.1n 1.8 12n 1.8 12.1n 0.0 14n 0.0 14.1n 0.0)
+
+Xdut p pn c s sumbit
+Xld_s s loadinv
+
+.tran 5p 16n
+
+* ---- automatic check: sample each output at the end of every vector (1.8 ns into the slot) ----
+* error = |measured - expected| in volts; a correct bit gives a few mV, a wrong bit gives ~1.8 V
+.meas tran s_v0 FIND v(s) AT=1.8n
+.meas tran e_s_0 PARAM='abs(s_v0-0.0)'
+.meas tran s_v1 FIND v(s) AT=3.8n
+.meas tran e_s_1 PARAM='abs(s_v1-1.8)'
+.meas tran s_v2 FIND v(s) AT=5.8n
+.meas tran e_s_2 PARAM='abs(s_v2-1.8)'
+.meas tran s_v3 FIND v(s) AT=7.8n
+.meas tran e_s_3 PARAM='abs(s_v3-0.0)'
+.meas tran s_v4 FIND v(s) AT=9.8n
+.meas tran e_s_4 PARAM='abs(s_v4-0.0)'
+.meas tran s_v5 FIND v(s) AT=11.8n
+.meas tran e_s_5 PARAM='abs(s_v5-1.8)'
+.meas tran s_v6 FIND v(s) AT=13.8n
+.meas tran e_s_6 PARAM='abs(s_v6-1.8)'
+.meas tran s_v7 FIND v(s) AT=15.8n
+.meas tran e_s_7 PARAM='abs(s_v7-0.0)'
+.meas tran errtot PARAM='e_s_0+e_s_1+e_s_2+e_s_3+e_s_4+e_s_5+e_s_6+e_s_7'
+
+* expected values (vector k -> time k*2ns .. (k+1)*2ns):
+*   in  p   : 00111010
+*   in  pn  : 11000101
+*   in  c   : 01011100
+*   out s   : 01100110
+
+.control
+  run
+  set curplottitle = "Chinta Pavanesh 2025102080 tb_sumbit.cir"
+  echo "errtot should be < 0.1 V  (PASS).  Any wrong bit adds about 1.8 V."
+  print errtot
+  set curplottitle = "Chinta Pavanesh 2025102080 Q1-PartI-3-Sum-block"
+  plot v(p) v(pn)+2 v(c)+4 v(s)+6 title "Chinta Pavanesh 2025102080 tb_sumbit.cir (v(p))"
+.endc
+
+.end

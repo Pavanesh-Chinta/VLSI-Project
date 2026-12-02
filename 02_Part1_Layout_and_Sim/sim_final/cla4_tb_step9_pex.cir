@@ -1,0 +1,48 @@
+* Chinta Pavanesh 2025102080 - Critical Path Delay (Post-Layout PEX) -- Part I, Step 9
+.include ../sim/models_pex.sp
+.include cells_pex.sp
+
+Vdd vdd 0 1.8
+Va0 a0 0 1.8
+Va1 a1 0 1.8
+Va2 a2 0 1.8
+Va3 a3 0 1.8
+Vb0 b0 0 0
+Vb1 b1 0 0
+Vb2 b2 0 0
+Vb3 b3 0 0
+
+Vc0 c0 0 PULSE(0 1.8 2n 50p 50p 5n 14n)
+
+Xcore a0 a1 a2 a3 b0 b1 b2 b3 c0 s0 s1 s2 s3 c4 c4n vdd 0 cla4_core
+Xl0 s0 vdd 0 loadinv
+Xl1 s1 vdd 0 loadinv
+Xl2 s2 vdd 0 loadinv
+Xl3 s3 vdd 0 loadinv
+Xlc c4 vdd 0 loadinv
+
+.tran 1p 14n
+
+.meas tran tpHL_S0 TRIG v(c0) VAL=0.9 RISE=1 TARG v(s0) VAL=0.9 FALL=1
+.meas tran tpHL_S1 TRIG v(c0) VAL=0.9 RISE=1 TARG v(s1) VAL=0.9 FALL=1
+.meas tran tpHL_S2 TRIG v(c0) VAL=0.9 RISE=1 TARG v(s2) VAL=0.9 FALL=1
+.meas tran tpHL_S3 TRIG v(c0) VAL=0.9 RISE=1 TARG v(s3) VAL=0.9 FALL=1
+.meas tran tpLH_C4 TRIG v(c0) VAL=0.9 RISE=1 TARG v(c4) VAL=0.9 RISE=1
+
+.meas tran tpLH_S0 TRIG v(c0) VAL=0.9 FALL=1 TARG v(s0) VAL=0.9 RISE=1
+.meas tran tpLH_S1 TRIG v(c0) VAL=0.9 FALL=1 TARG v(s1) VAL=0.9 RISE=1
+.meas tran tpLH_S2 TRIG v(c0) VAL=0.9 FALL=1 TARG v(s2) VAL=0.9 RISE=1
+.meas tran tpLH_S3 TRIG v(c0) VAL=0.9 FALL=1 TARG v(s3) VAL=0.9 RISE=1
+.meas tran tpHL_C4 TRIG v(c0) VAL=0.9 FALL=1 TARG v(c4) VAL=0.9 FALL=1
+
+.meas tran tpd_rise_c0 PARAM='max(max(max(tpHL_S0,tpHL_S1),max(tpHL_S2,tpHL_S3)),tpLH_C4)'
+.meas tran tpd_fall_c0 PARAM='max(max(max(tpLH_S0,tpLH_S1),max(tpLH_S2,tpLH_S3)),tpHL_C4)'
+.meas tran tpd_max     PARAM='max(tpd_rise_c0,tpd_fall_c0)'
+
+.control
+  run
+  set curplottitle = "Chinta Pavanesh 2025102080 Critical Path Delay (Post-Layout PEX)"
+  print tpHL_S3 tpLH_S3 tpd_rise_c0 tpd_fall_c0
+  set curplottitle = "Chinta Pavanesh 2025102080 Q1-PartI-9-Critical-Path-PEX"
+.endc
+.end

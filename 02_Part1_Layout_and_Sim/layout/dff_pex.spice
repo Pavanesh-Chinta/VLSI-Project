@@ -1,0 +1,57 @@
+* NGSPICE file created from dff.ext - technology: scmos
+
+.option scale=0.09u
+
+.subckt dff d clk q vdd 0
+C0 vdd tg_2/en 5.04fF
+C1 q tg_3/o 0.10fF
+C2 clk vdd 0.18fF
+C3 tg_1/i vdd 0.15fF
+C4 tg_2/en d 0.12fF
+C5 tg_2/i tg_2/en 1.22fF
+C6 tg_3/i vdd 0.15fF
+C7 tg_1/i tg_2/i 0.02fF
+C8 vdd tg_3/en 1.26fF
+C9 0 tg_3/en 0.42fF
+C10 vdd tg_3/o 1.27fF
+C11 tg_3/en d 0.21fF
+C12 tg_2/i tg_3/en 0.44fF
+C13 tg_1/i tg_2/en 0.12fF
+C14 tg_3/i tg_2/en 0.26fF
+C15 tg_3/en tg_2/en 0.65fF
+C16 tg_1/i tg_3/en 0.51fF
+C17 tg_3/o tg_2/en 0.45fF
+C18 tg_3/i tg_3/en 0.32fF
+C19 vdd tg_1/o 1.28fF
+C20 q vdd 0.28fF
+C21 tg_3/i tg_3/o 0.18fF
+C22 tg_2/i tg_1/o 0.35fF
+C23 tg_3/o tg_3/en 0.30fF
+C24 tg_1/o tg_2/en 0.33fF
+C25 q tg_2/en 0.00fF
+C26 tg_1/i tg_1/o 0.19fF
+C27 vdd d 0.06fF
+C28 vdd tg_2/i 1.33fF
+C29 tg_1/o tg_3/en 0.74fF
+C30 q tg_3/en 0.11fF
+Xtg_0 d tg_1/o tg_3/en tg_2/en vdd 0 tg
+Xtg_2 tg_2/i tg_3/o tg_2/en tg_3/en vdd 0 tg
+Xtg_1 tg_1/i tg_1/o tg_2/en tg_3/en vdd 0 tg
+Xtg_3 tg_3/i tg_3/o tg_3/en tg_2/en vdd 0 tg
+Xinv_0 clk tg_3/en vdd 0 inv
+Xinv_1 tg_3/en tg_2/en vdd 0 inv
+Xinv_2 tg_1/o tg_2/i vdd 0 inv
+Xinv_3 tg_2/i tg_1/i vdd 0 inv
+Xinv_4 tg_3/o q vdd 0 inv
+Xinv_5 q tg_3/i vdd 0 inv
+C31 tg_3/en 0 1.60fF
+C32 tg_1/o 0 0.06fF
+C33 tg_2/i 0 0.33fF
+C34 vdd 0 30.67fF
+C35 tg_3/i 0 0.16fF
+C36 q 0 0.27fF
+C37 tg_1/i 0 0.16fF
+C38 tg_2/en 0 0.43fF
+C39 clk 0 0.18fF
+C40 d 0 0.07fF
+.ends

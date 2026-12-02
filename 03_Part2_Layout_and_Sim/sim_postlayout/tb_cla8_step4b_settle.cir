@@ -1,0 +1,96 @@
+* Chinta Pavanesh 2025102080 - Settling check for Step 4(b) 10-cycle switching stimulus (step4b_stim.inc) at Tclk = 1419.32p (fmax = 704.56 MHz)
+* Checks each cycle k=1..11 at the end of the clock period [0.95*Tclk .. 0.99*Tclk]:
+*   - maxerr_*: functional word mismatch at 0.9V threshold (>=0.5 means failed to cross 50% VDD within Tclk)
+*   - max_rail_dev_*: max deviation from full 0V/1.8V rail across all outputs at 0.98*Tclk
+
+.include ../../../TSMC_180nm
+.include cells_pex_part2.sp
+
+.param Tclk = 1419.32p
+.include step4b_stim.inc
+Vsimd0 simd0 0 0
+Vsimd1 simd1 0 1.8
+
+* DUT 1: cla8_base
+Xbase a0 a1 a2 a3 a4 a5 a6 a7 b0 b1 b2 b3 b4 b5 b6 b7 cin sb0 sb1 sb2 sb3 sb4 sb5 sb6 sb7 coutb vdd 0 cla8_base
+Xlb0 sb0 vdd 0 loadinv
+Xlb1 sb1 vdd 0 loadinv
+Xlb2 sb2 vdd 0 loadinv
+Xlb3 sb3 vdd 0 loadinv
+Xlb4 sb4 vdd 0 loadinv
+Xlb5 sb5 vdd 0 loadinv
+Xlb6 sb6 vdd 0 loadinv
+Xlb7 sb7 vdd 0 loadinv
+Xlbc coutb vdd 0 loadinv
+
+* DUT 2: cla8_simd Mode 0
+Xm0 a0 a1 a2 a3 a4 a5 a6 a7 b0 b1 b2 b3 b4 b5 b6 b7 cin simd0 sm0_0 sm0_1 sm0_2 sm0_3 sm0_4 sm0_5 sm0_6 sm0_7 coutm0 c4m0 vdd 0 cla8_simd
+Xlm0_0 sm0_0 vdd 0 loadinv
+Xlm0_1 sm0_1 vdd 0 loadinv
+Xlm0_2 sm0_2 vdd 0 loadinv
+Xlm0_3 sm0_3 vdd 0 loadinv
+Xlm0_4 sm0_4 vdd 0 loadinv
+Xlm0_5 sm0_5 vdd 0 loadinv
+Xlm0_6 sm0_6 vdd 0 loadinv
+Xlm0_7 sm0_7 vdd 0 loadinv
+Xlm0_c coutm0 vdd 0 loadinv
+Xlm0_c4 c4m0 vdd 0 loadinv
+
+* DUT 3: cla8_simd Mode 1
+Xm1 a0 a1 a2 a3 a4 a5 a6 a7 b0 b1 b2 b3 b4 b5 b6 b7 cin simd1 sm1_0 sm1_1 sm1_2 sm1_3 sm1_4 sm1_5 sm1_6 sm1_7 coutm1 c4m1 vdd 0 cla8_simd
+Xlm1_0 sm1_0 vdd 0 loadinv
+Xlm1_1 sm1_1 vdd 0 loadinv
+Xlm1_2 sm1_2 vdd 0 loadinv
+Xlm1_3 sm1_3 vdd 0 loadinv
+Xlm1_4 sm1_4 vdd 0 loadinv
+Xlm1_5 sm1_5 vdd 0 loadinv
+Xlm1_6 sm1_6 vdd 0 loadinv
+Xlm1_7 sm1_7 vdd 0 loadinv
+Xlm1_c coutm1 vdd 0 loadinv
+Xlm1_c4 c4m1 vdd 0 loadinv
+
+* Golden reference
+Bina_lo ina_lo 0 V = u(v(a0)-0.9) + 2*u(v(a1)-0.9) + 4*u(v(a2)-0.9) + 8*u(v(a3)-0.9)
+Bina_hi ina_hi 0 V = u(v(a4)-0.9) + 2*u(v(a5)-0.9) + 4*u(v(a6)-0.9) + 8*u(v(a7)-0.9)
+Binb_lo inb_lo 0 V = u(v(b0)-0.9) + 2*u(v(b1)-0.9) + 4*u(v(b2)-0.9) + 8*u(v(b3)-0.9)
+Binb_hi inb_hi 0 V = u(v(b4)-0.9) + 2*u(v(b5)-0.9) + 4*u(v(b6)-0.9) + 8*u(v(b7)-0.9)
+Binc    inc    0 V = u(v(cin)-0.9)
+
+Bexp_8  wexp_8  0 V = v(ina_lo) + 16*v(ina_hi) + v(inb_lo) + 16*v(inb_hi) + v(inc)
+Bexp_lo wexp_lo 0 V = v(ina_lo) + v(inb_lo) + v(inc)
+Bc4lo   c4_exp  0 V = u(v(wexp_lo) - 15.5)
+Bexp_hi wexp_hi 0 V = v(ina_hi) + v(inb_hi)
+
+Bout_base wout_base 0 V = u(v(sb0)-0.9)+2*u(v(sb1)-0.9)+4*u(v(sb2)-0.9)+8*u(v(sb3)-0.9)+16*u(v(sb4)-0.9)+32*u(v(sb5)-0.9)+64*u(v(sb6)-0.9)+128*u(v(sb7)-0.9)+256*u(v(coutb)-0.9)
+Bout_m0   wout_m0   0 V = u(v(sm0_0)-0.9)+2*u(v(sm0_1)-0.9)+4*u(v(sm0_2)-0.9)+8*u(v(sm0_3)-0.9)+16*u(v(sm0_4)-0.9)+32*u(v(sm0_5)-0.9)+64*u(v(sm0_6)-0.9)+128*u(v(sm0_7)-0.9)+256*u(v(coutm0)-0.9)
+Bout_m1lo wout_m1lo 0 V = u(v(sm1_0)-0.9)+2*u(v(sm1_1)-0.9)+4*u(v(sm1_2)-0.9)+8*u(v(sm1_3)-0.9)+16*u(v(c4m1)-0.9)
+Bout_m1hi wout_m1hi 0 V = u(v(sm1_4)-0.9)+2*u(v(sm1_5)-0.9)+4*u(v(sm1_6)-0.9)+8*u(v(sm1_7)-0.9)+16*u(v(coutm1)-0.9)
+
+* Check window: 0.96*Tclk to 0.99*Tclk every cycle (just before next vector)
+Vgate gate 0 PULSE(0 1 {0.96*Tclk} 5p 5p {0.03*Tclk} {Tclk})
+
+Berr_base err_base 0 V = abs(v(wout_base) - v(wexp_8)) * v(gate)
+Berr_m0   err_m0   0 V = abs(v(wout_m0)   - v(wexp_8)) * v(gate)
+Berr_m1   err_m1   0 V = (abs(v(wout_m1lo) - v(wexp_lo)) + abs(v(wout_m1hi) - v(wexp_hi))) * v(gate)
+
+* Also check rail deviation on S7 / C4lo / Cout (min(v, 1.8-v) at 0.98*Tclk -> >0.18V means not settled within 10% of rail)
+Brail_base rail_base 0 V = max(min(abs(v(sb7)), abs(1.8-v(sb7))), min(abs(v(coutb)), abs(1.8-v(coutb)))) * v(gate)
+Brail_m0   rail_m0   0 V = max(min(abs(v(sm0_7)), abs(1.8-v(sm0_7))), min(abs(v(coutm0)), abs(1.8-v(coutm0)))) * v(gate)
+Brail_m1   rail_m1   0 V = max(min(abs(v(sm1_3)), abs(1.8-v(sm1_3))), max(min(abs(v(sm1_7)), abs(1.8-v(sm1_7))), min(abs(v(coutm1)), abs(1.8-v(coutm1))))) * v(gate)
+
+.tran 2p {13*Tclk}
+
+.meas tran maxerr_base MAX v(err_base) FROM={1*Tclk} TO={13*Tclk}
+.meas tran maxerr_m0   MAX v(err_m0)   FROM={1*Tclk} TO={13*Tclk}
+.meas tran maxerr_m1   MAX v(err_m1)   FROM={1*Tclk} TO={13*Tclk}
+.meas tran maxrail_base MAX v(rail_base) FROM={1*Tclk} TO={13*Tclk}
+.meas tran maxrail_m0   MAX v(rail_m0)   FROM={1*Tclk} TO={13*Tclk}
+.meas tran maxrail_m1   MAX v(rail_m1)   FROM={1*Tclk} TO={13*Tclk}
+
+.control
+  run
+  set curplottitle = "Chinta Pavanesh 2025102080 Checks each cycle k=1..11 at the end of the clock"
+  print maxerr_base maxerr_m0 maxerr_m1 maxrail_base maxrail_m0 maxrail_m1
+  quit
+.endc
+.end

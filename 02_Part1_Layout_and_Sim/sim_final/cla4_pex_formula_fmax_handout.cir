@@ -1,0 +1,257 @@
+* Chinta Pavanesh 2025102080 - cla4_tb_step6.cir -- registered 4-bit CLA (Fig. 1(i)): functional check, fmax check, power
+* cla4_tb_step6.cir -- registered 4-bit CLA (Fig. 1(i)): functional check, fmax check, power
+* Part I, Steps 6, 10, 11   (use the extracted netlist instead of cells.sp for Steps 8-11)
+* Run with: ngspice cla4_tb_step6.cir
+*
+* Timing: vector k is applied at (k+0.5)*Tclk (falling clock edge), captured by the input flip-flops at
+* (k+1)*Tclk, and captured by the output flip-flops at (k+2)*Tclk -> checked just before (k+3)*Tclk.
+*
+* ---- technology model + cell library (swap cells.sp for the extracted netlist for post-layout runs) ----
+.include ../sim/models_pex.sp
+.include cells_pex.sp
+
+* ================= EDIT THESE =================
+* Step 6 (functional): leave Tclk = 4n.
+* Steps 10/11: set the measured values below and switch to the second Tclk line.
+* PLACEHOLDER values: replace with YOUR Step 9 / Step 4 measurements.
+.param tpd_max_val = 793.5000p
+.param tsetup_val  = 0.1n
+.param thold_val   = 0.05n
+.param Tclk = 0.7935n
+* .param Tclk = {tpd_max_val + tsetup_val + thold_val}
+* ==============================================
+
+Vdd vdd 0 1.8
+Vclk clk 0 PULSE(0 1.8 0 100p 100p {Tclk/2-100p} {Tclk})
+
+Va0 a0 0 PWL(
++ 0 0 {(1+0.5)*Tclk} 0 {(1+0.5)*Tclk+100p} 1.8
++ {(2+0.5)*Tclk} 1.8 {(2+0.5)*Tclk+100p} 1.8 {(3+0.5)*Tclk} 1.8
++ {(3+0.5)*Tclk+100p} 1.8 {(4+0.5)*Tclk} 1.8 {(4+0.5)*Tclk+100p} 1.8
++ {(5+0.5)*Tclk} 1.8 {(5+0.5)*Tclk+100p} 0 {(6+0.5)*Tclk} 0
++ {(6+0.5)*Tclk+100p} 1.8 {(7+0.5)*Tclk} 1.8 {(7+0.5)*Tclk+100p} 0
++ {(8+0.5)*Tclk} 0 {(8+0.5)*Tclk+100p} 1.8 {(9+0.5)*Tclk} 1.8
++ {(9+0.5)*Tclk+100p} 1.8 {(10+0.5)*Tclk} 1.8 {(10+0.5)*Tclk+100p} 0
++ {(11+0.5)*Tclk} 0 {(11+0.5)*Tclk+100p} 1.8 {(12+0.5)*Tclk} 1.8
++ {(12+0.5)*Tclk+100p} 1.8 {(13+0.5)*Tclk} 1.8 {(13+0.5)*Tclk+100p} 0
++ {(14+0.5)*Tclk} 0 {(14+0.5)*Tclk+100p} 0 {(15+0.5)*Tclk} 0
++ {(15+0.5)*Tclk+100p} 1.8 {(16+0.5)*Tclk} 1.8 {(16+0.5)*Tclk+100p} 1.8
++ {(17+0.5)*Tclk} 1.8 {(17+0.5)*Tclk+100p} 0 {(18+0.5)*Tclk} 0
++ {(18+0.5)*Tclk+100p} 0 {(19+0.5)*Tclk} 0 {(19+0.5)*Tclk+100p} 1.8
++ )
+Va1 a1 0 PWL(
++ 0 0 {(1+0.5)*Tclk} 0 {(1+0.5)*Tclk+100p} 1.8
++ {(2+0.5)*Tclk} 1.8 {(2+0.5)*Tclk+100p} 1.8 {(3+0.5)*Tclk} 1.8
++ {(3+0.5)*Tclk+100p} 0 {(4+0.5)*Tclk} 0 {(4+0.5)*Tclk+100p} 0
++ {(5+0.5)*Tclk} 0 {(5+0.5)*Tclk+100p} 1.8 {(6+0.5)*Tclk} 1.8
++ {(6+0.5)*Tclk+100p} 1.8 {(7+0.5)*Tclk} 1.8 {(7+0.5)*Tclk+100p} 0
++ {(8+0.5)*Tclk} 0 {(8+0.5)*Tclk+100p} 1.8 {(9+0.5)*Tclk} 1.8
++ {(9+0.5)*Tclk+100p} 1.8 {(10+0.5)*Tclk} 1.8 {(10+0.5)*Tclk+100p} 1.8
++ {(11+0.5)*Tclk} 1.8 {(11+0.5)*Tclk+100p} 0 {(12+0.5)*Tclk} 0
++ {(12+0.5)*Tclk+100p} 1.8 {(13+0.5)*Tclk} 1.8 {(13+0.5)*Tclk+100p} 0
++ {(14+0.5)*Tclk} 0 {(14+0.5)*Tclk+100p} 1.8 {(15+0.5)*Tclk} 1.8
++ {(15+0.5)*Tclk+100p} 1.8 {(16+0.5)*Tclk} 1.8 {(16+0.5)*Tclk+100p} 1.8
++ {(17+0.5)*Tclk} 1.8 {(17+0.5)*Tclk+100p} 0 {(18+0.5)*Tclk} 0
++ {(18+0.5)*Tclk+100p} 0 {(19+0.5)*Tclk} 0 {(19+0.5)*Tclk+100p} 1.8
++ )
+Va2 a2 0 PWL(
++ 0 0 {(1+0.5)*Tclk} 0 {(1+0.5)*Tclk+100p} 1.8
++ {(2+0.5)*Tclk} 1.8 {(2+0.5)*Tclk+100p} 1.8 {(3+0.5)*Tclk} 1.8
++ {(3+0.5)*Tclk+100p} 0 {(4+0.5)*Tclk} 0 {(4+0.5)*Tclk+100p} 1.8
++ {(5+0.5)*Tclk} 1.8 {(5+0.5)*Tclk+100p} 0 {(6+0.5)*Tclk} 0
++ {(6+0.5)*Tclk+100p} 1.8 {(7+0.5)*Tclk} 1.8 {(7+0.5)*Tclk+100p} 0
++ {(8+0.5)*Tclk} 0 {(8+0.5)*Tclk+100p} 1.8 {(9+0.5)*Tclk} 1.8
++ {(9+0.5)*Tclk+100p} 0 {(10+0.5)*Tclk} 0 {(10+0.5)*Tclk+100p} 1.8
++ {(11+0.5)*Tclk} 1.8 {(11+0.5)*Tclk+100p} 0 {(12+0.5)*Tclk} 0
++ {(12+0.5)*Tclk+100p} 1.8 {(13+0.5)*Tclk} 1.8 {(13+0.5)*Tclk+100p} 0
++ {(14+0.5)*Tclk} 0 {(14+0.5)*Tclk+100p} 0 {(15+0.5)*Tclk} 0
++ {(15+0.5)*Tclk+100p} 1.8 {(16+0.5)*Tclk} 1.8 {(16+0.5)*Tclk+100p} 1.8
++ {(17+0.5)*Tclk} 1.8 {(17+0.5)*Tclk+100p} 0 {(18+0.5)*Tclk} 0
++ {(18+0.5)*Tclk+100p} 1.8 {(19+0.5)*Tclk} 1.8 {(19+0.5)*Tclk+100p} 0
++ )
+Va3 a3 0 PWL(
++ 0 0 {(1+0.5)*Tclk} 0 {(1+0.5)*Tclk+100p} 1.8
++ {(2+0.5)*Tclk} 1.8 {(2+0.5)*Tclk+100p} 1.8 {(3+0.5)*Tclk} 1.8
++ {(3+0.5)*Tclk+100p} 0 {(4+0.5)*Tclk} 0 {(4+0.5)*Tclk+100p} 0
++ {(5+0.5)*Tclk} 0 {(5+0.5)*Tclk+100p} 1.8 {(6+0.5)*Tclk} 1.8
++ {(6+0.5)*Tclk+100p} 0 {(7+0.5)*Tclk} 0 {(7+0.5)*Tclk+100p} 1.8
++ {(8+0.5)*Tclk} 1.8 {(8+0.5)*Tclk+100p} 1.8 {(9+0.5)*Tclk} 1.8
++ {(9+0.5)*Tclk+100p} 0 {(10+0.5)*Tclk} 0 {(10+0.5)*Tclk+100p} 0
++ {(11+0.5)*Tclk} 0 {(11+0.5)*Tclk+100p} 1.8 {(12+0.5)*Tclk} 1.8
++ {(12+0.5)*Tclk+100p} 1.8 {(13+0.5)*Tclk} 1.8 {(13+0.5)*Tclk+100p} 0
++ {(14+0.5)*Tclk} 0 {(14+0.5)*Tclk+100p} 0 {(15+0.5)*Tclk} 0
++ {(15+0.5)*Tclk+100p} 1.8 {(16+0.5)*Tclk} 1.8 {(16+0.5)*Tclk+100p} 1.8
++ {(17+0.5)*Tclk} 1.8 {(17+0.5)*Tclk+100p} 0 {(18+0.5)*Tclk} 0
++ {(18+0.5)*Tclk+100p} 1.8 {(19+0.5)*Tclk} 1.8 {(19+0.5)*Tclk+100p} 1.8
++ )
+Vb0 b0 0 PWL(
++ 0 0 {(1+0.5)*Tclk} 0 {(1+0.5)*Tclk+100p} 0
++ {(2+0.5)*Tclk} 0 {(2+0.5)*Tclk+100p} 1.8 {(3+0.5)*Tclk} 1.8
++ {(3+0.5)*Tclk+100p} 1.8 {(4+0.5)*Tclk} 1.8 {(4+0.5)*Tclk+100p} 0
++ {(5+0.5)*Tclk} 0 {(5+0.5)*Tclk+100p} 1.8 {(6+0.5)*Tclk} 1.8
++ {(6+0.5)*Tclk+100p} 0 {(7+0.5)*Tclk} 0 {(7+0.5)*Tclk+100p} 0
++ {(8+0.5)*Tclk} 0 {(8+0.5)*Tclk+100p} 1.8 {(9+0.5)*Tclk} 1.8
++ {(9+0.5)*Tclk+100p} 0 {(10+0.5)*Tclk} 0 {(10+0.5)*Tclk+100p} 0
++ {(11+0.5)*Tclk} 0 {(11+0.5)*Tclk+100p} 1.8 {(12+0.5)*Tclk} 1.8
++ {(12+0.5)*Tclk+100p} 1.8 {(13+0.5)*Tclk} 1.8 {(13+0.5)*Tclk+100p} 1.8
++ {(14+0.5)*Tclk} 1.8 {(14+0.5)*Tclk+100p} 1.8 {(15+0.5)*Tclk} 1.8
++ {(15+0.5)*Tclk+100p} 0 {(16+0.5)*Tclk} 0 {(16+0.5)*Tclk+100p} 0
++ {(17+0.5)*Tclk} 0 {(17+0.5)*Tclk+100p} 0 {(18+0.5)*Tclk} 0
++ {(18+0.5)*Tclk+100p} 1.8 {(19+0.5)*Tclk} 1.8 {(19+0.5)*Tclk+100p} 0
++ )
+Vb1 b1 0 PWL(
++ 0 0 {(1+0.5)*Tclk} 0 {(1+0.5)*Tclk+100p} 0
++ {(2+0.5)*Tclk} 0 {(2+0.5)*Tclk+100p} 1.8 {(3+0.5)*Tclk} 1.8
++ {(3+0.5)*Tclk+100p} 0 {(4+0.5)*Tclk} 0 {(4+0.5)*Tclk+100p} 1.8
++ {(5+0.5)*Tclk} 1.8 {(5+0.5)*Tclk+100p} 0 {(6+0.5)*Tclk} 0
++ {(6+0.5)*Tclk+100p} 0 {(7+0.5)*Tclk} 0 {(7+0.5)*Tclk+100p} 0
++ {(8+0.5)*Tclk} 0 {(8+0.5)*Tclk+100p} 0 {(9+0.5)*Tclk} 0
++ {(9+0.5)*Tclk+100p} 0 {(10+0.5)*Tclk} 0 {(10+0.5)*Tclk+100p} 1.8
++ {(11+0.5)*Tclk} 1.8 {(11+0.5)*Tclk+100p} 1.8 {(12+0.5)*Tclk} 1.8
++ {(12+0.5)*Tclk+100p} 1.8 {(13+0.5)*Tclk} 1.8 {(13+0.5)*Tclk+100p} 1.8
++ {(14+0.5)*Tclk} 1.8 {(14+0.5)*Tclk+100p} 0 {(15+0.5)*Tclk} 0
++ {(15+0.5)*Tclk+100p} 0 {(16+0.5)*Tclk} 0 {(16+0.5)*Tclk+100p} 0
++ {(17+0.5)*Tclk} 0 {(17+0.5)*Tclk+100p} 0 {(18+0.5)*Tclk} 0
++ {(18+0.5)*Tclk+100p} 1.8 {(19+0.5)*Tclk} 1.8 {(19+0.5)*Tclk+100p} 0
++ )
+Vb2 b2 0 PWL(
++ 0 0 {(1+0.5)*Tclk} 0 {(1+0.5)*Tclk+100p} 0
++ {(2+0.5)*Tclk} 0 {(2+0.5)*Tclk+100p} 1.8 {(3+0.5)*Tclk} 1.8
++ {(3+0.5)*Tclk+100p} 0 {(4+0.5)*Tclk} 0 {(4+0.5)*Tclk+100p} 0
++ {(5+0.5)*Tclk} 0 {(5+0.5)*Tclk+100p} 1.8 {(6+0.5)*Tclk} 1.8
++ {(6+0.5)*Tclk+100p} 0 {(7+0.5)*Tclk} 0 {(7+0.5)*Tclk+100p} 0
++ {(8+0.5)*Tclk} 0 {(8+0.5)*Tclk+100p} 0 {(9+0.5)*Tclk} 0
++ {(9+0.5)*Tclk+100p} 1.8 {(10+0.5)*Tclk} 1.8 {(10+0.5)*Tclk+100p} 1.8
++ {(11+0.5)*Tclk} 1.8 {(11+0.5)*Tclk+100p} 1.8 {(12+0.5)*Tclk} 1.8
++ {(12+0.5)*Tclk+100p} 1.8 {(13+0.5)*Tclk} 1.8 {(13+0.5)*Tclk+100p} 1.8
++ {(14+0.5)*Tclk} 1.8 {(14+0.5)*Tclk+100p} 1.8 {(15+0.5)*Tclk} 1.8
++ {(15+0.5)*Tclk+100p} 0 {(16+0.5)*Tclk} 0 {(16+0.5)*Tclk+100p} 0
++ {(17+0.5)*Tclk} 0 {(17+0.5)*Tclk+100p} 0 {(18+0.5)*Tclk} 0
++ {(18+0.5)*Tclk+100p} 0 {(19+0.5)*Tclk} 0 {(19+0.5)*Tclk+100p} 1.8
++ )
+Vb3 b3 0 PWL(
++ 0 0 {(1+0.5)*Tclk} 0 {(1+0.5)*Tclk+100p} 0
++ {(2+0.5)*Tclk} 0 {(2+0.5)*Tclk+100p} 1.8 {(3+0.5)*Tclk} 1.8
++ {(3+0.5)*Tclk+100p} 0 {(4+0.5)*Tclk} 0 {(4+0.5)*Tclk+100p} 1.8
++ {(5+0.5)*Tclk} 1.8 {(5+0.5)*Tclk+100p} 0 {(6+0.5)*Tclk} 0
++ {(6+0.5)*Tclk+100p} 1.8 {(7+0.5)*Tclk} 1.8 {(7+0.5)*Tclk+100p} 1.8
++ {(8+0.5)*Tclk} 1.8 {(8+0.5)*Tclk+100p} 0 {(9+0.5)*Tclk} 0
++ {(9+0.5)*Tclk+100p} 1.8 {(10+0.5)*Tclk} 1.8 {(10+0.5)*Tclk+100p} 0
++ {(11+0.5)*Tclk} 0 {(11+0.5)*Tclk+100p} 0 {(12+0.5)*Tclk} 0
++ {(12+0.5)*Tclk+100p} 1.8 {(13+0.5)*Tclk} 1.8 {(13+0.5)*Tclk+100p} 1.8
++ {(14+0.5)*Tclk} 1.8 {(14+0.5)*Tclk+100p} 1.8 {(15+0.5)*Tclk} 1.8
++ {(15+0.5)*Tclk+100p} 0 {(16+0.5)*Tclk} 0 {(16+0.5)*Tclk+100p} 0
++ {(17+0.5)*Tclk} 0 {(17+0.5)*Tclk+100p} 0 {(18+0.5)*Tclk} 0
++ {(18+0.5)*Tclk+100p} 0 {(19+0.5)*Tclk} 0 {(19+0.5)*Tclk+100p} 0
++ )
+Vcin cin 0 PWL(
++ 0 0 {(1+0.5)*Tclk} 0 {(1+0.5)*Tclk+100p} 1.8
++ {(2+0.5)*Tclk} 1.8 {(2+0.5)*Tclk+100p} 1.8 {(3+0.5)*Tclk} 1.8
++ {(3+0.5)*Tclk+100p} 0 {(4+0.5)*Tclk} 0 {(4+0.5)*Tclk+100p} 0
++ {(5+0.5)*Tclk} 0 {(5+0.5)*Tclk+100p} 1.8 {(6+0.5)*Tclk} 1.8
++ {(6+0.5)*Tclk+100p} 1.8 {(7+0.5)*Tclk} 1.8 {(7+0.5)*Tclk+100p} 0
++ {(8+0.5)*Tclk} 0 {(8+0.5)*Tclk+100p} 0 {(9+0.5)*Tclk} 0
++ {(9+0.5)*Tclk+100p} 1.8 {(10+0.5)*Tclk} 1.8 {(10+0.5)*Tclk+100p} 1.8
++ {(11+0.5)*Tclk} 1.8 {(11+0.5)*Tclk+100p} 0 {(12+0.5)*Tclk} 0
++ {(12+0.5)*Tclk+100p} 0 {(13+0.5)*Tclk} 0 {(13+0.5)*Tclk+100p} 1.8
++ {(14+0.5)*Tclk} 1.8 {(14+0.5)*Tclk+100p} 0 {(15+0.5)*Tclk} 0
++ {(15+0.5)*Tclk+100p} 0 {(16+0.5)*Tclk} 0 {(16+0.5)*Tclk+100p} 1.8
++ {(17+0.5)*Tclk} 1.8 {(17+0.5)*Tclk+100p} 0 {(18+0.5)*Tclk} 0
++ {(18+0.5)*Tclk+100p} 1.8 {(19+0.5)*Tclk} 1.8 {(19+0.5)*Tclk+100p} 1.8
++ )
+
+* ---- DUT and loads ----
+Xdut a0 a1 a2 a3 b0 b1 b2 b3 cin clk sq0 sq1 sq2 sq3 coq vdd 0 cla4_reg
+Xlco coq vdd 0 loadinv
+
+.tran 10p {24*Tclk}
+
+* ---- behavioural words for the annotated waveforms (1 V = 1 LSB) ----
+Bina ina 0 V = u(v(a0)-0.9) + 2*u(v(a1)-0.9) + 4*u(v(a2)-0.9) + 8*u(v(a3)-0.9)
+Binb inb 0 V = u(v(b0)-0.9) + 2*u(v(b1)-0.9) + 4*u(v(b2)-0.9) + 8*u(v(b3)-0.9)
+Binc inc 0 V = u(v(cin)-0.9)
+Bout wout 0 V = u(v(sq0)-0.9) + 2*u(v(sq1)-0.9) + 4*u(v(sq2)-0.9) + 8*u(v(sq3)-0.9) + 16*u(v(coq)-0.9)
+
+* expected sum word (a+b+cin), valid in the slot after the output flip-flops capture
+Vexp wexp 0 PWL(
++ 0 0 {(0+2)*Tclk+0.05*Tclk} 0 {(0+2)*Tclk+0.05*Tclk+100p} 0
++ {(1+2)*Tclk+0.05*Tclk} 0 {(1+2)*Tclk+0.05*Tclk+100p} 16 {(2+2)*Tclk+0.05*Tclk} 16
++ {(2+2)*Tclk+0.05*Tclk+100p} 31 {(3+2)*Tclk+0.05*Tclk} 31 {(3+2)*Tclk+0.05*Tclk+100p} 2
++ {(4+2)*Tclk+0.05*Tclk} 2 {(4+2)*Tclk+0.05*Tclk+100p} 15 {(5+2)*Tclk+0.05*Tclk} 15
++ {(5+2)*Tclk+0.05*Tclk+100p} 16 {(6+2)*Tclk+0.05*Tclk} 16 {(6+2)*Tclk+0.05*Tclk+100p} 16
++ {(7+2)*Tclk+0.05*Tclk} 16 {(7+2)*Tclk+0.05*Tclk+100p} 16 {(8+2)*Tclk+0.05*Tclk} 16
++ {(8+2)*Tclk+0.05*Tclk+100p} 16 {(9+2)*Tclk+0.05*Tclk} 16 {(9+2)*Tclk+0.05*Tclk+100p} 16
++ {(10+2)*Tclk+0.05*Tclk} 16 {(10+2)*Tclk+0.05*Tclk+100p} 13 {(11+2)*Tclk+0.05*Tclk} 13
++ {(11+2)*Tclk+0.05*Tclk+100p} 16 {(12+2)*Tclk+0.05*Tclk} 16 {(12+2)*Tclk+0.05*Tclk+100p} 30
++ {(13+2)*Tclk+0.05*Tclk} 30 {(13+2)*Tclk+0.05*Tclk+100p} 16 {(14+2)*Tclk+0.05*Tclk} 16
++ {(14+2)*Tclk+0.05*Tclk+100p} 15 {(15+2)*Tclk+0.05*Tclk} 15 {(15+2)*Tclk+0.05*Tclk+100p} 15
++ {(16+2)*Tclk+0.05*Tclk} 15 {(16+2)*Tclk+0.05*Tclk+100p} 16 {(17+2)*Tclk+0.05*Tclk} 16
++ {(17+2)*Tclk+0.05*Tclk+100p} 0 {(18+2)*Tclk+0.05*Tclk} 0 {(18+2)*Tclk+0.05*Tclk+100p} 16
++ {(19+2)*Tclk+0.05*Tclk} 16 {(19+2)*Tclk+0.05*Tclk+100p} 16
++ )
+
+* ---- automatic check: sample the output word 0.9*Tclk after each output-flop capture ----
+.meas tran w0 FIND v(wout) AT={(0+2.9)*Tclk}
+.meas tran e0 PARAM='abs(w0-0)'
+.meas tran w1 FIND v(wout) AT={(1+2.9)*Tclk}
+.meas tran e1 PARAM='abs(w1-16)'
+.meas tran w2 FIND v(wout) AT={(2+2.9)*Tclk}
+.meas tran e2 PARAM='abs(w2-31)'
+.meas tran w3 FIND v(wout) AT={(3+2.9)*Tclk}
+.meas tran e3 PARAM='abs(w3-2)'
+.meas tran w4 FIND v(wout) AT={(4+2.9)*Tclk}
+.meas tran e4 PARAM='abs(w4-15)'
+.meas tran w5 FIND v(wout) AT={(5+2.9)*Tclk}
+.meas tran e5 PARAM='abs(w5-16)'
+.meas tran w6 FIND v(wout) AT={(6+2.9)*Tclk}
+.meas tran e6 PARAM='abs(w6-16)'
+.meas tran w7 FIND v(wout) AT={(7+2.9)*Tclk}
+.meas tran e7 PARAM='abs(w7-16)'
+.meas tran w8 FIND v(wout) AT={(8+2.9)*Tclk}
+.meas tran e8 PARAM='abs(w8-16)'
+.meas tran w9 FIND v(wout) AT={(9+2.9)*Tclk}
+.meas tran e9 PARAM='abs(w9-16)'
+.meas tran w10 FIND v(wout) AT={(10+2.9)*Tclk}
+.meas tran e10 PARAM='abs(w10-13)'
+.meas tran w11 FIND v(wout) AT={(11+2.9)*Tclk}
+.meas tran e11 PARAM='abs(w11-16)'
+.meas tran w12 FIND v(wout) AT={(12+2.9)*Tclk}
+.meas tran e12 PARAM='abs(w12-30)'
+.meas tran w13 FIND v(wout) AT={(13+2.9)*Tclk}
+.meas tran e13 PARAM='abs(w13-16)'
+.meas tran w14 FIND v(wout) AT={(14+2.9)*Tclk}
+.meas tran e14 PARAM='abs(w14-15)'
+.meas tran w15 FIND v(wout) AT={(15+2.9)*Tclk}
+.meas tran e15 PARAM='abs(w15-15)'
+.meas tran w16 FIND v(wout) AT={(16+2.9)*Tclk}
+.meas tran e16 PARAM='abs(w16-16)'
+.meas tran w17 FIND v(wout) AT={(17+2.9)*Tclk}
+.meas tran e17 PARAM='abs(w17-0)'
+.meas tran w18 FIND v(wout) AT={(18+2.9)*Tclk}
+.meas tran e18 PARAM='abs(w18-16)'
+.meas tran w19 FIND v(wout) AT={(19+2.9)*Tclk}
+.meas tran e19 PARAM='abs(w19-16)'
+.meas tran errtot PARAM='e0+e1+e2+e3+e4+e5+e6+e7+e8+e9+e10+e11+e12+e13+e14+e15+e16+e17+e18+e19'
+
+* ---- average power over 10 clock cycles (2*Tclk .. 12*Tclk), PDP = Pavg*tpd_max ----
+.meas tran Iavg AVG i(Vdd) FROM={2*Tclk} TO={12*Tclk}
+.meas tran Pavg PARAM='-1.8*Iavg'
+.meas tran PDP  PARAM='Pavg*tpd_max_val'
+.meas tran EDP  PARAM='Pavg*tpd_max_val*tpd_max_val'
+
+* vectors (a,b,cin) -> expected sum: 0+0+0=0; 15+0+1=16; 15+15+1=31; 1+1+0=2; 5+10+0=15; 10+5+1=16; 7+8+1=16; 8+8+0=16; 15+1+0=16; 3+12+1=16; 6+6+1=13; 9+7+0=16; 15+15+0=30; 0+15+1=16; 2+13+0=15; 15+0+0=15; 15+0+1=16; 0+0+0=0; 12+3+1=16; 11+4+1=16
+
+.control
+  run
+  set curplottitle = "Chinta Pavanesh 2025102080 PEX-Formula-fmax-Handout"
+  echo "errtot should be < 0.5 (PASS). A wrong sum adds >= 1 to errtot."
+  print errtot
+  print Pavg PDP EDP
+  set curplottitle = "Chinta Pavanesh 2025102080 PEX-Formula-fmax-Handout"
+  plot v(clk) v(ina)+20 v(inb)+40 v(inc)+60 title "Chinta Pavanesh 2025102080 cla4_tb_step6.cir (v(clk))"
+  set curplottitle = "Chinta Pavanesh 2025102080 PEX-Formula-fmax-Handout"
+  plot v(wout) v(wexp)+0.2 v(clk)+40 title "Chinta Pavanesh 2025102080 cla4_tb_step6.cir (v(wout))"
+  set curplottitle = "Chinta Pavanesh 2025102080 PEX-Formula-fmax-Handout"
+  plot v(clk) v(sq0)+2 v(sq1)+4 v(sq2)+6 v(sq3)+8 v(coq)+10 title "Chinta Pavanesh 2025102080 cla4_tb_step6.cir (v(clk))"
+.endc
+.end

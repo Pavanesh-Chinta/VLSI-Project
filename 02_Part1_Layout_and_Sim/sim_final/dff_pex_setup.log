@@ -1,0 +1,47 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: * chinta pavanesh 2025102080 - dff setup time limit (pex)
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vdd                                        1.8
+clk                                          0
+d                                            0
+q                                            0
+xdff.tg_3/en                               1.8
+xdff.tg_2/en                       7.11597e-09
+xdff.tg_3/o                                1.8
+xdff.tg_3/i                                1.8
+xdff.tg_2/i                                1.8
+xdff.tg_1/o                        2.39315e-09
+xdff.tg_1/i                        8.31267e-09
+xlq.inv_0/y                                1.8
+vd#branch                          5.40054e-12
+vclk#branch                                  0
+vdd#branch                        -8.81046e-11
+
+ Reference value :  1.11328e-09
+ Reference value :  2.75250e-09
+ Reference value :  4.34250e-09
+ Reference value :  5.93350e-09
+ Reference value :  7.58750e-09
+No. of Data Rows : 8038
+tcq_lh              =  3.249060e-10 targ=  2.349906e-09 trig=  2.025000e-09
+tcq_hl              =  2.423487e-10 targ=  6.267349e-09 trig=  6.025000e-09
+dsu                 =  2.000000e-12 targ=  2.025000e-09 trig=  2.023000e-09
+dho                 =  3.548000e-09 targ=  5.573000e-09 trig=  2.025000e-09
+qend                =  1.800000e+00
+tcq_lh = 3.249060e-10
+tcq_hl = 2.423487e-10
+dsu = 2.000000e-12
+dho = 3.548000e-09
+qend = 1.800000e+00
+Note: Simulation executed from .control section 

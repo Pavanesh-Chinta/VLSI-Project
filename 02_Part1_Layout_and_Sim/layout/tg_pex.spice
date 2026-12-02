@@ -1,0 +1,24 @@
+* NGSPICE file created from tg.ext - technology: scmos
+
+.global Vdd Gnd 
+
+.subckt tg i o en enb vdd 0
+M1000 o en i Gnd nfet w=0.9u l=0.18u
++  ad=0.891p pd=3.78u as=0.891p ps=3.78u
+M1001 o enb i vdd pfet w=1.8u l=0.18u
++  ad=1.782p pd=5.58u as=1.782p ps=5.58u
+C0 enb vdd 0.14fF
+C1 i vdd 0.06fF
+C2 o en 0.03fF
+C3 enb o 0.03fF
+C4 i en 0.03fF
+C5 enb i 0.03fF
+C6 o vdd 0.06fF
+C7 0 Gnd 0.07fF
+C8 en Gnd 0.14fF
+C9 o Gnd 0.06fF
+C10 i Gnd 0.06fF
+C11 enb Gnd 0.00fF
+C12 vdd Gnd 2.62fF
+.ends
+

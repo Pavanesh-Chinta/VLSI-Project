@@ -1,0 +1,116 @@
+
+Subcircuit summary:
+Circuit 1: dff                             |Circuit 2: dff                             
+-------------------------------------------|-------------------------------------------
+cmosn (10)                                 |nfet (10)                                  
+cmosp (10)                                 |pfet (10)                                  
+Number of devices: 20                      |Number of devices: 20                      
+Number of nets: 12                         |Number of nets: 12                         
+---------------------------------------------------------------------------------------
+Circuits match uniquely.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: dff                             |Circuit 2: dff                             
+-------------------------------------------|-------------------------------------------
+vdd                                        |vdd                                        
+0                                          |Gnd **Mismatch**                           
+q                                          |q                                          
+d                                          |d                                          
+clk                                        |clk                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes dff and dff are equivalent.
+
+Subcircuit summary:
+Circuit 1: cla4_core                       |Circuit 2: cla4_core                       
+-------------------------------------------|-------------------------------------------
+cmosn (101)                                |nfet (101)                                 
+cmosp (101)                                |pfet (101)                                 
+Number of devices: 202                     |Number of devices: 202                     
+Number of nets: 104                        |Number of nets: 104                        
+---------------------------------------------------------------------------------------
+Circuits match uniquely.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: cla4_core                       |Circuit 2: cla4_core                       
+-------------------------------------------|-------------------------------------------
+0                                          |Gnd **Mismatch**                           
+vdd                                        |vdd                                        
+c4n                                        |c4n                                        
+a3                                         |a3                                         
+a2                                         |a2                                         
+a1                                         |a1                                         
+a0                                         |a0                                         
+b3                                         |b3                                         
+b2                                         |b2                                         
+b1                                         |b1                                         
+b0                                         |b0                                         
+cin                                        |cin                                        
+c4                                         |c4                                         
+s3                                         |s3                                         
+s2                                         |s2                                         
+s1                                         |s1                                         
+s0                                         |s0                                         
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes cla4_core and cla4_core are equivalent.
+
+Subcircuit summary:
+Circuit 1: loadinv                         |Circuit 2: loadinv                         
+-------------------------------------------|-------------------------------------------
+cmosn (1)                                  |nfet (1)                                   
+cmosp (1)                                  |pfet (1)                                   
+Number of devices: 2                       |Number of devices: 2                       
+Number of nets: 4                          |Number of nets: 4                          
+---------------------------------------------------------------------------------------
+Circuits match uniquely.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: loadinv                         |Circuit 2: loadinv                         
+-------------------------------------------|-------------------------------------------
+a                                          |a                                          
+vdd                                        |vdd                                        
+0                                          |Gnd **Mismatch**                           
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes loadinv and loadinv are equivalent.
+
+Subcircuit summary:
+Circuit 1: cla4_reg                        |Circuit 2: cla4_reg                        
+-------------------------------------------|-------------------------------------------
+dff (14)                                   |dff (14)                                   
+cla4_core (1)                              |cla4_core (1)                              
+loadinv (4)                                |loadinv (4)                                
+Number of devices: 19                      |Number of devices: 19                      
+Number of nets: 32                         |Number of nets: 32                         
+---------------------------------------------------------------------------------------
+Circuits match uniquely.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: cla4_reg                        |Circuit 2: cla4_reg                        
+-------------------------------------------|-------------------------------------------
+vdd                                        |vdd                                        
+0                                          |0                                          
+sq3                                        |sq3                                        
+sq2                                        |sq2                                        
+sq1                                        |sq1                                        
+sq0                                        |sq0                                        
+clk                                        |clk                                        
+cin                                        |cin                                        
+b3                                         |b3                                         
+b2                                         |b2                                         
+b1                                         |b1                                         
+b0                                         |b0                                         
+a3                                         |a3                                         
+a2                                         |a2                                         
+a1                                         |a1                                         
+a0                                         |a0                                         
+coq                                        |coq                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes cla4_reg and cla4_reg are equivalent.
+Circuits match uniquely.

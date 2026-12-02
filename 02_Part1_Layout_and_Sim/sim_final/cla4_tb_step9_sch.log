@@ -1,0 +1,325 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: * chinta pavanesh 2025102080 - critical path delay (schematic) -- part i, step 9
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vdd                                        1.8
+a0                                         1.8
+a1                                         1.8
+a2                                         1.8
+a3                                         1.8
+b0                                           0
+b1                                           0
+b2                                           0
+b3                                           0
+c0                                           0
+xcore.cbn                                  1.8
+xcore.c0                           1.08531e-08
+xcore.xpg0.an                      2.01426e-08
+xcore.xpg0.bn                              1.8
+xcore.xpg0.x                               1.8
+xcore.pn0                          7.12302e-09
+xcore.p0                                   1.8
+xcore.gn0                                  1.8
+xcore.xpg0.xg1.n1                      1.41513
+xcore.g0                           7.12302e-09
+xcore.xpg1.an                      2.01426e-08
+xcore.xpg1.bn                              1.8
+xcore.xpg1.x                               1.8
+xcore.pn1                          7.12302e-09
+xcore.p1                                   1.8
+xcore.gn1                                  1.8
+xcore.xpg1.xg1.n1                      1.41513
+xcore.g1                           7.12302e-09
+xcore.xpg2.an                      2.01426e-08
+xcore.xpg2.bn                              1.8
+xcore.xpg2.x                               1.8
+xcore.pn2                          7.12302e-09
+xcore.p2                                   1.8
+xcore.gn2                                  1.8
+xcore.xpg2.xg1.n1                      1.41513
+xcore.g2                           7.12302e-09
+xcore.xpg3.an                      2.01426e-08
+xcore.xpg3.bn                              1.8
+xcore.xpg3.x                               1.8
+xcore.pn3                          7.12302e-09
+xcore.p3                                   1.8
+xcore.gn3                                  1.8
+xcore.xpg3.xg1.n1                      1.41513
+xcore.g3                           7.12302e-09
+xcore.xcy.t1a                              1.8
+xcore.xcy.xa1.n1                       1.41513
+xcore.c1                           2.24805e-08
+xcore.xcy.xc1.n1                   1.12403e-08
+xcore.xcy.t2a                              1.8
+xcore.xcy.xa2.n1                       1.41513
+xcore.xcy.t2b                              1.8
+xcore.xcy.xb2.n1                       1.41345
+xcore.xcy.xb2.n2                       1.39203
+xcore.c2                           3.02611e-08
+xcore.xcy.xc2.n1                   2.01741e-08
+xcore.xcy.xc2.n2                    1.0087e-08
+xcore.xcy.t3a                              1.8
+xcore.xcy.xa3.n1                       1.41503
+xcore.xcy.t3b                              1.8
+xcore.xcy.xb3.n1                       1.41332
+xcore.xcy.xb3.n2                       1.39194
+xcore.xcy.t3c                              1.8
+xcore.xcy.xd3.n1                       1.41252
+xcore.xcy.xd3.n2                       1.39064
+xcore.xcy.xd3.n3                       1.37917
+xcore.c3                           3.86787e-08
+xcore.xcy.xc3.n1                    2.9009e-08
+xcore.xcy.xc3.n2                   1.93394e-08
+xcore.xcy.xc3.n3                   9.66968e-09
+xcore.xcy.t4a                              1.8
+xcore.xcy.xa4.n1                       1.41553
+xcore.xcy.t4b                              1.8
+xcore.xcy.xb4.n1                       1.41394
+xcore.xcy.xb4.n2                       1.39239
+xcore.xcy.t4c                              1.8
+xcore.xcy.xd4.n1                       1.41293
+xcore.xcy.xd4.n2                       1.39097
+xcore.xcy.xd4.n3                       1.37944
+xcore.xcy.g30                      2.99651e-08
+xcore.xcy.xg30.n1                  2.24738e-08
+xcore.xcy.xg30.n2                  1.49826e-08
+xcore.xcy.xg30.n3                  7.49128e-09
+xcore.xcy.p30n                     2.99651e-08
+xcore.xcy.xpn.n1                   2.24738e-08
+xcore.xcy.xpn.n2                   1.49825e-08
+xcore.xcy.xpn.n3                   7.49127e-09
+xcore.xcy.p30                              1.8
+c4n                                        1.8
+xcore.xcy.xc4.n1                       1.41716
+xcore.xcy.xc4.p1                           1.8
+c4                                 6.49779e-09
+xcore.xs0.cn                               1.8
+xcore.xs0.sx                       2.56955e-08
+s0                                         1.8
+xcore.xs1.cn                               1.8
+xcore.xs1.sx                       3.73229e-08
+s1                                         1.8
+xcore.xs2.cn                               1.8
+xcore.xs2.sx                       4.51035e-08
+s2                                         1.8
+xcore.xs3.cn                               1.8
+xcore.xs3.sx                       5.35211e-08
+s3                                         1.8
+xl0.lo                             7.11605e-09
+xl1.lo                             7.11605e-09
+xl2.lo                             7.11605e-09
+xl3.lo                             7.11605e-09
+xlc.lo                                     1.8
+vc0#branch                                   0
+vb3#branch                                   0
+vb2#branch                                   0
+vb1#branch                                   0
+vb0#branch                                   0
+va3#branch                        -2.11618e-11
+va2#branch                        -2.11618e-11
+va1#branch                         -2.1162e-11
+va0#branch                        -2.11619e-11
+vdd#branch                        -1.16969e-09
+
+
+No. of Data Rows : 14020
+
+  Measurements for Transient Analysis
+
+tphl_s0             =  2.581379e-10 targ=  2.283138e-09 trig=  2.025000e-09
+tphl_s1             =  4.268979e-10 targ=  2.451898e-09 trig=  2.025000e-09
+tphl_s2             =  5.063120e-10 targ=  2.531312e-09 trig=  2.025000e-09
+tphl_s3             =  6.077949e-10 targ=  2.632795e-09 trig=  2.025000e-09
+tplh_c4             =  2.959476e-10 targ=  2.320948e-09 trig=  2.025000e-09
+tplh_s0             =  2.516901e-10 targ=  7.326690e-09 trig=  7.075000e-09
+tplh_s1             =  4.255191e-10 targ=  7.500519e-09 trig=  7.075000e-09
+tplh_s2             =  4.992955e-10 targ=  7.574296e-09 trig=  7.075000e-09
+tplh_s3             =  5.891249e-10 targ=  7.664125e-09 trig=  7.075000e-09
+tphl_c4             =  3.113397e-10 targ=  7.386340e-09 trig=  7.075000e-09
+tpd_rise_c0         =  6.07795e-10
+tpd_fall_c0         =  5.89125e-10
+tpd_max             =  6.07795e-10
+
+Warning from checkvalid: vector tphl_s3 is not available or has zero length.
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vdd                                        1.8
+a0                                         1.8
+a1                                         1.8
+a2                                         1.8
+a3                                         1.8
+b0                                           0
+b1                                           0
+b2                                           0
+b3                                           0
+c0                                           0
+xcore.cbn                                  1.8
+xcore.c0                           1.08531e-08
+xcore.xpg0.an                      2.01426e-08
+xcore.xpg0.bn                              1.8
+xcore.xpg0.x                               1.8
+xcore.pn0                          7.12302e-09
+xcore.p0                                   1.8
+xcore.gn0                                  1.8
+xcore.xpg0.xg1.n1                      1.41513
+xcore.g0                           7.12302e-09
+xcore.xpg1.an                      2.01426e-08
+xcore.xpg1.bn                              1.8
+xcore.xpg1.x                               1.8
+xcore.pn1                          7.12302e-09
+xcore.p1                                   1.8
+xcore.gn1                                  1.8
+xcore.xpg1.xg1.n1                      1.41513
+xcore.g1                           7.12302e-09
+xcore.xpg2.an                      2.01426e-08
+xcore.xpg2.bn                              1.8
+xcore.xpg2.x                               1.8
+xcore.pn2                          7.12302e-09
+xcore.p2                                   1.8
+xcore.gn2                                  1.8
+xcore.xpg2.xg1.n1                      1.41513
+xcore.g2                           7.12302e-09
+xcore.xpg3.an                      2.01426e-08
+xcore.xpg3.bn                              1.8
+xcore.xpg3.x                               1.8
+xcore.pn3                          7.12302e-09
+xcore.p3                                   1.8
+xcore.gn3                                  1.8
+xcore.xpg3.xg1.n1                      1.41513
+xcore.g3                           7.12302e-09
+xcore.xcy.t1a                              1.8
+xcore.xcy.xa1.n1                       1.41513
+xcore.c1                           2.24805e-08
+xcore.xcy.xc1.n1                   1.12403e-08
+xcore.xcy.t2a                              1.8
+xcore.xcy.xa2.n1                       1.41513
+xcore.xcy.t2b                              1.8
+xcore.xcy.xb2.n1                       1.41345
+xcore.xcy.xb2.n2                       1.39203
+xcore.c2                           3.02611e-08
+xcore.xcy.xc2.n1                   2.01741e-08
+xcore.xcy.xc2.n2                    1.0087e-08
+xcore.xcy.t3a                              1.8
+xcore.xcy.xa3.n1                       1.41503
+xcore.xcy.t3b                              1.8
+xcore.xcy.xb3.n1                       1.41332
+xcore.xcy.xb3.n2                       1.39194
+xcore.xcy.t3c                              1.8
+xcore.xcy.xd3.n1                       1.41252
+xcore.xcy.xd3.n2                       1.39064
+xcore.xcy.xd3.n3                       1.37917
+xcore.c3                           3.86787e-08
+xcore.xcy.xc3.n1                    2.9009e-08
+xcore.xcy.xc3.n2                   1.93394e-08
+xcore.xcy.xc3.n3                   9.66968e-09
+xcore.xcy.t4a                              1.8
+xcore.xcy.xa4.n1                       1.41553
+xcore.xcy.t4b                              1.8
+xcore.xcy.xb4.n1                       1.41394
+xcore.xcy.xb4.n2                       1.39239
+xcore.xcy.t4c                              1.8
+xcore.xcy.xd4.n1                       1.41293
+xcore.xcy.xd4.n2                       1.39097
+xcore.xcy.xd4.n3                       1.37944
+xcore.xcy.g30                      2.99651e-08
+xcore.xcy.xg30.n1                  2.24738e-08
+xcore.xcy.xg30.n2                  1.49826e-08
+xcore.xcy.xg30.n3                  7.49128e-09
+xcore.xcy.p30n                     2.99651e-08
+xcore.xcy.xpn.n1                   2.24738e-08
+xcore.xcy.xpn.n2                   1.49825e-08
+xcore.xcy.xpn.n3                   7.49127e-09
+xcore.xcy.p30                              1.8
+c4n                                        1.8
+xcore.xcy.xc4.n1                       1.41716
+xcore.xcy.xc4.p1                           1.8
+c4                                 6.49779e-09
+xcore.xs0.cn                               1.8
+xcore.xs0.sx                       2.56955e-08
+s0                                         1.8
+xcore.xs1.cn                               1.8
+xcore.xs1.sx                       3.73229e-08
+s1                                         1.8
+xcore.xs2.cn                               1.8
+xcore.xs2.sx                       4.51035e-08
+s2                                         1.8
+xcore.xs3.cn                               1.8
+xcore.xs3.sx                       5.35211e-08
+s3                                         1.8
+xl0.lo                             7.11605e-09
+xl1.lo                             7.11605e-09
+xl2.lo                             7.11605e-09
+xl3.lo                             7.11605e-09
+xlc.lo                                     1.8
+vc0#branch                                   0
+vb3#branch                                   0
+vb2#branch                                   0
+vb1#branch                                   0
+vb0#branch                                   0
+va3#branch                        -2.11618e-11
+va2#branch                        -2.11618e-11
+va1#branch                         -2.1162e-11
+va0#branch                        -2.11619e-11
+vdd#branch                        -1.16969e-09
+
+
+No. of Data Rows : 14020
+
+  Measurements for Transient Analysis
+
+tphl_s0             =  2.581379e-10 targ=  2.283138e-09 trig=  2.025000e-09
+tphl_s1             =  4.268979e-10 targ=  2.451898e-09 trig=  2.025000e-09
+tphl_s2             =  5.063120e-10 targ=  2.531312e-09 trig=  2.025000e-09
+tphl_s3             =  6.077949e-10 targ=  2.632795e-09 trig=  2.025000e-09
+tplh_c4             =  2.959476e-10 targ=  2.320948e-09 trig=  2.025000e-09
+tplh_s0             =  2.516901e-10 targ=  7.326690e-09 trig=  7.075000e-09
+tplh_s1             =  4.255191e-10 targ=  7.500519e-09 trig=  7.075000e-09
+tplh_s2             =  4.992955e-10 targ=  7.574296e-09 trig=  7.075000e-09
+tplh_s3             =  5.891249e-10 targ=  7.664125e-09 trig=  7.075000e-09
+tphl_c4             =  3.113397e-10 targ=  7.386340e-09 trig=  7.075000e-09
+Netlist line no. 38:
+insertnumber: fails.
+  s = ".meas tran tpd_rise_c0 param=    6.077949211762699e-10   " u="  6.077949211762699e-10  " id=0
+tpd_rise_c0         =   failed
+Netlist line no. 39:
+insertnumber: fails.
+  s = ".meas tran tpd_fall_c0 param=    5.891248975023898e-10   " u="  5.891248975023898e-10  " id=0
+tpd_fall_c0         =   failed
+Netlist line no. 40:
+insertnumber: fails.
+  s = ".meas tran tpd_max param=    6.077949211762699e-10   " u="  6.077949211762699e-10  " id=0
+tpd_max             =   failed
+
+
+Total analysis time (seconds) = 16.105
+
+Total elapsed time (seconds) = 16.217 
+
+Total DRAM available = 5925.625 MB.
+DRAM currently available = 4241.852 MB.
+Maximum ngspice program size =   44.180 MB.
+Current ngspice program size =   28.188 MB.
+
+Shared ngspice pages =   11.430 MB.
+Text (code) pages =    6.156 MB.
+Stack = 0 bytes.
+Library pages =   24.918 MB.
+

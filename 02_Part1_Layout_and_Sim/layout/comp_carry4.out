@@ -1,0 +1,42 @@
+
+Cell carry4 disconnected node: g3
+
+Cell carry4 disconnected node: g3
+
+Subcircuit summary:
+Circuit 1: carry4                          |Circuit 2: carry4                          
+-------------------------------------------|-------------------------------------------
+cmosn (46)                                 |nfet (46)                                  
+cmosp (46)                                 |pfet (46)                                  
+Number of devices: 92                      |Number of devices: 92                      
+Number of nets: 60                         |Number of nets: 60                         
+---------------------------------------------------------------------------------------
+Circuits match uniquely.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: carry4                          |Circuit 2: carry4                          
+-------------------------------------------|-------------------------------------------
+0                                          |0                                          
+vdd                                        |vdd                                        
+c2                                         |c2                                         
+g1                                         |g1                                         
+g0                                         |g0                                         
+p1                                         |p1                                         
+p2                                         |p2                                         
+c4n                                        |c4n                                        
+c1                                         |c1                                         
+gn1                                        |gn1                                        
+gn2                                        |gn2                                        
+gn3                                        |gn3                                        
+gn0                                        |gn0                                        
+g2                                         |g2                                         
+c3                                         |c3                                         
+c0                                         |c0                                         
+p0                                         |p0                                         
+p3                                         |p3                                         
+g3                                         |g3                                         
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes carry4 and carry4 are equivalent.
+Circuits match uniquely.

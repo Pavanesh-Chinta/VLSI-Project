@@ -1,0 +1,43 @@
+* NGSPICE file created from pgbit.ext - technology: scmos
+
+.global Vdd Gnd 
+
+.subckt inv a y vdd Gnd
+M1000 y a vdd vdd pfet w=1.8u l=0.18u
++  ad=1.458p pd=5.22u as=1.458p ps=5.22u
+M1001 y a Gnd Gnd nfet w=0.9u l=0.18u
++  ad=0.729p pd=3.42u as=0.729p ps=3.42u
+.ends
+
+.subckt tgmux d0 d1 s sn y vdd Gnd
+M1000 y s d0 vdd pfet w=1.8u l=0.18u
++  ad=2.592p pd=6.48u as=1.782p ps=5.58u
+M1001 y sn d0 Gnd nfet w=0.9u l=0.18u
++  ad=1.296p pd=4.68u as=0.891p ps=3.78u
+M1002 d1 sn y vdd pfet w=1.8u l=0.18u
++  ad=1.782p pd=5.58u as=0p ps=0u
+M1003 d1 s y Gnd nfet w=0.9u l=0.18u
++  ad=0.891p pd=3.78u as=0p ps=0u
+.ends
+
+.subckt nand2 a b y vdd Gnd
+M1000 a_20_18# b Gnd Gnd nfet w=1.8u l=0.18u
++  ad=2.592p pd=6.48u as=1.782p ps=5.58u
+M1001 y a a_20_18# Gnd nfet w=1.8u l=0.18u
++  ad=1.782p pd=5.58u as=0p ps=0u
+M1002 y b vdd vdd pfet w=1.8u l=0.18u
++  ad=2.592p pd=6.48u as=3.564p ps=11.16u
+M1003 vdd a y vdd pfet w=1.8u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+.ends
+
+.subckt pgbit a b p pn g gn vdd 0
+Xinv_0 a inv_0/y vdd 0 inv
+Xinv_1 b inv_1/y vdd 0 inv
+Xinv_2 inv_2/a pn vdd 0 inv
+Xinv_3 pn p vdd 0 inv
+Xinv_4 gn g vdd 0 inv
+Xtgmux_0 a inv_0/y b inv_1/y inv_2/a vdd 0 tgmux
+Xnand2_0 a b gn vdd 0 nand2
+.ends
+

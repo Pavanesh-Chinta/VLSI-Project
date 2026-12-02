@@ -1,0 +1,26 @@
+* Chinta Pavanesh 2025102080 - DFF Hold Time Limit (PEX)
+* Part I, Step 4 (Post-Layout PEX)
+.include ../sim/models_pex.sp
+.include cells_pex.sp
+
+Vdd vdd 0 1.8
+Vclk clk 0 PULSE(0 1.8 2n 50p 50p 2n 4n)
+Vd d 0 PULSE(0 1.8 1000p 50p 50p 948p 20n)
+
+Xdff d clk q vdd 0 dff
+Xlq q vdd 0 loadinv
+
+.ic v(q)=0 v(xdff.tg_3/o)=1.8
+.tran 1p 8n
+
+.control
+  run
+  meas tran tcq_lh TRIG v(clk) VAL=0.9 RISE=1 TARG v(q) VAL=0.9 RISE=1
+  meas tran tcq_hl TRIG v(clk) VAL=0.9 RISE=2 TARG v(q) VAL=0.9 FALL=1
+  meas tran dsu    TRIG v(d)   VAL=0.9 RISE=1 TARG v(clk) VAL=0.9 RISE=1
+  meas tran dho    TRIG v(clk) VAL=0.9 RISE=1 TARG v(d)   VAL=0.9 FALL=1
+  meas tran qend   FIND v(q)   AT=3.5n
+  print tcq_lh tcq_hl dsu dho qend
+  set curplottitle = "Chinta Pavanesh 2025102080 Q1-PartI-4-DFF-PEX
+.endc
+.end

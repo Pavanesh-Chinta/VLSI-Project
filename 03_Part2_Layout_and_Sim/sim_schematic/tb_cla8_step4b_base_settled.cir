@@ -1,0 +1,37 @@
+* Chinta Pavanesh 2025102080 - tb_cla8_step4b_base_settled.cir (SCHEMATIC) -- Step 4(b) 10-cycle Pavg at 578.03 MHz (Tclk=1730p) for cla8_base
+* tb_cla8_step4b_base_settled.cir (SCHEMATIC) -- Step 4(b) 10-cycle Pavg at 578.03 MHz (Tclk=1730p) for cla8_base
+* Run with: ngspice -b -o tb_cla8_step4b_base_settled.log tb_cla8_step4b_base_settled.cir
+
+.include ../../../TSMC_180nm
+.include ../../../cells.sp
+
+.param tpd_max_val = 910.45p
+.param Tclk = 1730p
+
+.include step4b_stim.inc
+
+Xdut a0 a1 a2 a3 a4 a5 a6 a7 b0 b1 b2 b3 b4 b5 b6 b7 cin s0 s1 s2 s3 s4 s5 s6 s7 cout cla8_base
+Xl0 s0 loadinv
+Xl1 s1 loadinv
+Xl2 s2 loadinv
+Xl3 s3 loadinv
+Xl4 s4 loadinv
+Xl5 s5 loadinv
+Xl6 s6 loadinv
+Xl7 s7 loadinv
+Xlc cout loadinv
+
+.tran 2p {13*Tclk}
+
+.meas tran Iavg AVG i(Vdd) FROM={2*Tclk} TO={12*Tclk}
+.meas tran Pavg_base PARAM='-1.8*Iavg'
+.meas tran PDP_base  PARAM='Pavg_base*tpd_max_val'
+.meas tran EDP_base  PARAM='Pavg_base*tpd_max_val*tpd_max_val'
+
+.control
+  run
+  set curplottitle = "Chinta Pavanesh 2025102080 tb_cla8_step4b_base_settled.cir (SCHEMATIC)"
+  print Pavg_base PDP_base EDP_base
+  quit
+.endc
+.end

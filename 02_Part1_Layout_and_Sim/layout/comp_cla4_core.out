@@ -1,0 +1,36 @@
+
+Subcircuit summary:
+Circuit 1: cla4_core                       |Circuit 2: cla4_core                       
+-------------------------------------------|-------------------------------------------
+cmosn (101)                                |nfet (101)                                 
+cmosp (101)                                |pfet (101)                                 
+Number of devices: 202                     |Number of devices: 202                     
+Number of nets: 104                        |Number of nets: 104                        
+---------------------------------------------------------------------------------------
+Circuits match uniquely.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: cla4_core                       |Circuit 2: cla4_core                       
+-------------------------------------------|-------------------------------------------
+0                                          |0                                          
+vdd                                        |vdd                                        
+c4n                                        |c4n                                        
+a3                                         |a3                                         
+a2                                         |a2                                         
+a1                                         |a1                                         
+a0                                         |a0                                         
+b3                                         |b3                                         
+b2                                         |b2                                         
+b1                                         |b1                                         
+b0                                         |b0                                         
+cin                                        |cin                                        
+c4                                         |c4                                         
+s3                                         |s3                                         
+s2                                         |s2                                         
+s1                                         |s1                                         
+s0                                         |s0                                         
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes cla4_core and cla4_core are equivalent.
+Circuits match uniquely.

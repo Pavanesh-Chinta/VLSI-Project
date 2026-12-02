@@ -1,0 +1,6 @@
+VCD info: dumpfile tb_cla4.vcd opened for output.
+Exhaustive test : comb errors = 0, registered errors = 0 (512 vectors)
+Critical vector, Cin=0 : sum=1111 cout=0 (expect 1111, 0)
+Critical vector, Cin=1 : sum=0000 cout=1 (expect 0000, 1)
+RESULT: PASS
+../tb_cla4.v:58: $finish called at 10286000 (1ps)

@@ -1,0 +1,26 @@
+
+Subcircuit summary:
+Circuit 1: tgmux                           |Circuit 2: tgmux                           
+-------------------------------------------|-------------------------------------------
+cmosn (2)                                  |nfet (2)                                   
+cmosp (2)                                  |pfet (2)                                   
+Number of devices: 4                       |Number of devices: 4                       
+Number of nets: 7                          |Number of nets: 7                          
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+Circuits match correctly.
+
+Subcircuit pins:
+Circuit 1: tgmux                           |Circuit 2: tgmux                           
+-------------------------------------------|-------------------------------------------
+y                                          |y                                          
+vdd                                        |vdd                                        
+sn                                         |sn                                         
+s                                          |s                                          
+0                                          |0                                          
+d0                                         |d0                                         
+d1                                         |d1                                         
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes tgmux and tgmux are equivalent.
+Circuits match uniquely.
